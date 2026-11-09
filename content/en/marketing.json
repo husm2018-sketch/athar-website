@@ -7,7 +7,6 @@
   "closeMenu": "Close menu",
   "product": "Product",
   "features": "Features",
-  "coaches": "For coaches",
   "pricing": "Pricing",
   "download": "Get Athar",
   "store": "Download on the App Store",
@@ -127,61 +126,6 @@
     "gram": "g",
     "link": "Explore nutrition tracking"
   },
-  "coach": {
-    "label": "Athar for coaches",
-    "status": "By invitation",
-    "title": [
-      "A clearer view",
-      "of your trainees."
-    ],
-    "copy": "Review the workouts, nutrition, and progress a trainee chooses to share. See what they logged before you review the plan together.",
-    "link": "Explore the coaching pilot",
-    "visualLabel": "Illustrative coach workspace preview",
-    "roster": "Trainee review",
-    "samplePerson": "Example trainee",
-    "latest": "Shared activity",
-    "rows": [
-      [
-        "Workouts",
-        "Logged sessions and sets"
-      ],
-      [
-        "Nutrition",
-        "Shared meals and targets"
-      ],
-      [
-        "Progress",
-        "Measurements and performance history"
-      ]
-    ],
-    "pageTitle": "Athar for Coaches — Trainee review",
-    "pageDescription": "Explore the invitation-only Athar coaching pilot and how trainees control what they share.",
-    "pageHeading": [
-      "Coach and trainee.",
-      "A shared view."
-    ],
-    "pageCopy": "A workspace for coaches in the Athar pilot. Trainees choose what to share, and coaches review the data they have permission to see.",
-    "flowTitle": "Sharing starts with the trainee.",
-    "flow": [
-      [
-        "Open your invitation",
-        "Follow the link from your coach and sign in to your Athar account."
-      ],
-      [
-        "Choose what to share",
-        "Select the workouts, nutrition, or measurements you want to share."
-      ],
-      [
-        "Manage sharing",
-        "Change permissions or end sharing from the sharing settings page."
-      ]
-    ],
-    "toolsTitle": "Coach workspace pilot",
-    "toolsCopy": "Organize trainees and review training adherence and nutrition in the pilot. Tools for creating and assigning plans are being evaluated in the private coach workspace.",
-    "inquiry": "Ask about the coaching pilot",
-    "invite": "Manage existing sharing",
-    "inviteHelp": "For a new invitation, use the link sent by your coach."
-  },
   "ecosystem": {
     "label": "The Athar ecosystem",
     "title": "The pieces fit together.",
@@ -216,35 +160,6 @@
         "Your day, your hours",
         "Set your day start and prepare portions for your routine.",
         "note-day-start"
-      ],
-      [
-        "coach",
-        "Coaching",
-        "Share the information you choose through a coach invitation.",
-        ""
-      ]
-    ]
-  },
-  "roadmap": {
-    "label": "The roadmap",
-    "status": "Planned",
-    "title": [
-      "From individual tracking",
-      "to teams and gyms."
-    ],
-    "copy": "We want to make Athar useful for coaching teams, clubs, and fitness businesses with multiple locations.",
-    "items": [
-      [
-        "Coaching teams",
-        "Coordinate work across multiple trainers."
-      ],
-      [
-        "Fitness clubs",
-        "Track programs and trainees across a club."
-      ],
-      [
-        "Locations and operations",
-        "A shared view of locations and tools to manage the business."
       ]
     ]
   },
@@ -265,8 +180,7 @@
     "storeNote": "The App Store shows the price and terms for your storefront before confirmation.",
     "link": "View subscription details",
     "pageTitle": "Athar Pricing — Monthly membership",
-    "pageDescription": "See the monthly Athar subscription price in the Saudi App Store and how to manage it.",
-    "coachNote": "Coach access depends on an invitation and the permissions enabled for the account."
+    "pageDescription": "See the monthly Athar subscription price in the Saudi App Store and how to manage it."
   },
   "faqLabel": "Frequently asked questions",
   "faqHeading": "Before you get started.",
@@ -282,10 +196,6 @@
     [
       "How do I log food?",
       "Take a meal photo, scan a barcode, or search for food. Review the nutrition and portion before adding it to your day."
-    ],
-    [
-      "Can my coach follow my progress?",
-      "The coaching pilot is by invitation. Use your invitation to choose what to share, and end sharing whenever you need to."
     ],
     [
       "Where can I download Athar?",

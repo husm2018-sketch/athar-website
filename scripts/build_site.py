@@ -5,7 +5,7 @@ import json
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
-from marketing_pages import coach_page, feature_page, home, pricing_page
+from marketing_pages import feature_page, home, pricing_page
 from site_components import MARKETING, ORIGIN, STORE, UTILITIES, Page, site_shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,8 +45,6 @@ def render(page, content_dir, subscription):
     if page.slug == 'features':
         groups = json.loads((content_dir / 'feature-guide.json').read_text())
         return site_shell(page, d['guide']['title'], d['guide']['description'], feature_page(page, groups))
-    if page.slug == 'coaches':
-        return site_shell(page, d['coach']['pageTitle'], d['coach']['pageDescription'], coach_page(page))
     if page.slug == 'pricing':
         schema = {'@type': 'Service', 'name': d['price']['plan'], 'provider': {'@type': 'Organization', 'name': 'Athar'},
                   'offers': {'@type': 'Offer', 'price': amount, 'priceCurrency': subscription['currencyCode'],

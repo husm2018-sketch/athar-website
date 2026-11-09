@@ -1,7 +1,6 @@
-"""Product stories, guide, coach pilot, and subscription page."""
+"""Product stories, guide, and subscription page."""
 from html import escape
-from urllib.parse import quote
-from site_components import EMAIL, STORE, cta, download, eyebrow, headline, icon, phone, section_head
+from site_components import cta, download, eyebrow, headline, icon, phone, section_head
 
 
 def hero(page):
@@ -126,30 +125,6 @@ def nutrition(page):
     </section>'''
 
 
-def coach_preview(page):
-    d = page.copy['coach']
-    rows = ''.join(f'''<li>{icon(glyph)}<div><strong>{escape(title)}</strong><span>{escape(label)}</span></div><span class="coach-marker" aria-hidden="true"></span></li>'''
-                   for glyph, (title, label) in zip(('plan', 'search', 'pulse'), d['rows']))
-    return f'''<figure class="coach-preview">
-      <div class="coach-window">
-        <div class="coach-window-top"><span class="coach-window-brand"><img src="{page.asset('athar-icon.webp')}" width="28" height="28" alt="">{escape(d['label'])}</span><span class="status-tag">{escape(d['status'])}</span></div>
-        <div class="coach-window-body"><div class="coach-sidebar"><span>{escape(d['roster'])}</span><div><span class="coach-avatar" aria-hidden="true">{page.number('01')}</span>{escape(d['samplePerson'])}</div></div>
-        <div class="coach-record"><p class="coach-record-title">{escape(d['latest'])}</p><ul>{rows}</ul></div></div>
-      </div>
-      <figcaption>{escape(d['visualLabel'])}</figcaption>
-    </figure>'''
-
-
-def coaches(page):
-    d = page.copy['coach']
-    return f'''<section class="coach-section section-space" id="for-coaches">
-      <div class="container coach-grid">
-        <div class="coach-copy">{section_head(page, d, '04')}<p class="status-tag">{escape(d['status'])}</p>{cta(d['link'], page.path('coaches'))}</div>
-        <div data-reveal>{coach_preview(page)}</div>
-      </div>
-    </section>'''
-
-
 def ecosystem(page):
     d = page.copy['ecosystem']
     visuals = {
@@ -158,25 +133,14 @@ def ecosystem(page):
         'progress': f'<img class="bento-progress-image" src="{page.asset("progress.webp")}" width="660" height="654" loading="lazy" alt="">',
         'logging': '<div class="bento-icons" aria-hidden="true">' + ''.join(icon(i) for i in ('camera', 'barcode', 'search')) + '</div>',
         'personal': f'<div class="bento-time" aria-hidden="true"><bdi>{page.number("06:30")}</bdi><span></span></div>',
-        'coach': f'<span class="status-tag">{escape(page.copy["coach"]["status"])}</span>',
     }
     tiles = []
     for key, title, copy, anchor in d['items']:
-        destination = page.path('features', anchor) if anchor else page.path('coaches')
+        destination = page.path('features', anchor)
         tiles.append(f'''<a href="{destination}" class="bento-tile bento-{key}" data-reveal><span class="tile-arrow">{icon('arrow')}</span><div><h3>{escape(title)}</h3><p>{escape(copy)}</p></div>{visuals[key]}</a>''')
     return f'''<section class="ecosystem section-space" id="guide"><div class="container">
-      <div class="section-split">{section_head(page, d, '05')}{cta(page.copy['guide']['homeLink'], page.path('features'))}</div>
+      <div class="section-split">{section_head(page, d, '04')}{cta(page.copy['guide']['homeLink'], page.path('features'))}</div>
       <div class="bento-grid">{''.join(tiles)}</div>
-    </div></section>'''
-
-
-def roadmap(page):
-    d = page.copy['roadmap']
-    items = ''.join(f'''<li><span class="roadmap-dot" aria-hidden="true"></span><h3>{escape(title)}</h3><p>{escape(copy)}</p></li>'''
-                    for title, copy in d['items'])
-    return f'''<section class="roadmap section-space" id="roadmap"><div class="container">
-      <div class="section-split">{section_head(page, d, '06')}<span class="status-tag planned">{escape(d['status'])}</span></div>
-      <ol class="roadmap-track" data-reveal>{items}</ol>
     </div></section>'''
 
 
@@ -195,7 +159,7 @@ def price_card(page, amount, *, heading_level=3):
 def price_section(page, amount):
     d = page.copy['price']
     return f'''<section class="pricing-section section-space" id="pricing"><div class="container pricing-grid">
-      <div>{section_head(page, d, '07')}<p class="billing-copy">{escape(d['renewal'])}</p>{cta(d['link'], page.path('pricing'))}</div>
+      <div>{section_head(page, d, '05')}<p class="billing-copy">{escape(d['renewal'])}</p>{cta(d['link'], page.path('pricing'))}</div>
       <div data-reveal>{price_card(page, amount)}</div>
     </div></section>'''
 
@@ -208,7 +172,7 @@ def faq_list(items):
 def faq(page):
     d = page.copy
     return f'''<section class="faq-section section-space" id="faq"><div class="container faq-grid">
-      <header data-reveal>{eyebrow(d['faqLabel'], page.number('08'))}<h2>{escape(d['faqHeading'])}</h2>{cta(d['support'], page.path('support'))}</header>
+      <header data-reveal>{eyebrow(d['faqLabel'], page.number('06'))}<h2>{escape(d['faqHeading'])}</h2>{cta(d['support'], page.path('support'))}</header>
       <div class="faq-list">{faq_list(d['faq'])}</div>
     </div></section>'''
 
@@ -223,8 +187,8 @@ def closing(page):
 
 def home(page, amount):
     return '<main id="main-content" tabindex="-1"><span id="top"></span>' + '\n'.join((
-        hero(page), philosophy(page), workouts(page), nutrition(page), coaches(page), ecosystem(page),
-        roadmap(page), price_section(page, amount), faq(page), closing(page),
+        hero(page), philosophy(page), workouts(page), nutrition(page), ecosystem(page),
+        price_section(page, amount), faq(page), closing(page),
     )) + '</main>'
 
 
@@ -250,24 +214,9 @@ def feature_page(page, groups):
       {closing(page)}</main>'''
 
 
-def coach_page(page):
-    d = page.copy['coach']
-    steps = ''.join(f'<li><span class="step-index">{page.number(f"0{i}")}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></li>' for i, (title, copy) in enumerate(d['flow'], 1))
-    subject = 'استفسار عن تجربة المدربين' if page.ar else 'Athar coaching pilot inquiry'
-    inquiry = f'mailto:{EMAIL}?subject=' + quote(subject, safe='')
-    return f'''<main id="main-content" tabindex="-1">
-      <section class="coach-hero"><div class="container coach-grid"><div class="subpage-header">
-        {eyebrow(d['label'])}<h1>{headline(d['pageHeading'])}</h1><p>{escape(d['pageCopy'])}</p><div class="actions">{cta(d['inquiry'], inquiry, primary=True)}</div>
-      </div>{coach_preview(page)}</div></section>
-      <section class="section-space coach-flow"><div class="container"><h2>{escape(d['flowTitle'])}</h2><ol class="roadmap-track">{steps}</ol></div></section>
-      <section class="section-space coach-tools"><div class="container coach-grid"><div>{eyebrow(d['status'])}<h2>{escape(d['toolsTitle'])}</h2><p>{escape(d['toolsCopy'])}</p></div>
-        <div class="sharing-note">{icon('lock')}<p>{escape(d['inviteHelp'])}</p>{cta(d['invite'], page.base + 'coach-sharing/?sharing=1')}</div></div></section>
-      {closing(page)}</main>'''
-
-
 def pricing_page(page, amount):
     d = page.copy['price']
     return f'''<main id="main-content" tabindex="-1">
       <section class="pricing-hero"><div class="container pricing-grid"><div class="subpage-header">{eyebrow(d['label'])}<h1>{escape(d['title'])}</h1><p>{escape(d['copy'])}</p><p class="billing-copy">{escape(d['renewal'])}</p><a class="inline-link" href="{page.path('terms-of-service', 'section-4')}">{escape(page.copy['terms-of-service'])}</a></div>{price_card(page, amount, heading_level=2)}</div></section>
-      <section class="section-space billing-details"><div class="container faq-grid"><header>{eyebrow(page.copy['faqLabel'])}<h2>{escape(d['link'])}</h2><p>{escape(d['coachNote'])}</p>{cta(page.copy['coaches'], page.path('coaches'))}</header><div class="faq-list">{faq_list(page.copy['faq'][-3:])}</div></div></section>
+      <section class="section-space billing-details"><div class="container faq-grid"><header>{eyebrow(page.copy['faqLabel'])}<h2>{escape(d['link'])}</h2></header><div class="faq-list">{faq_list(page.copy['faq'][-3:])}</div></div></section>
       {closing(page)}</main>'''

@@ -33,9 +33,7 @@ html[lang="ar"] .eyebrow {
   color: var(--gold-hover);
 }
 .section-heading h2,
-.faq-grid h2,
-.coach-flow h2,
-.coach-tools h2 {
+.faq-grid h2 {
   font-size: clamp(36px, 4.5vw, 69px);
 }
 .section-heading p:last-child,
@@ -273,14 +271,12 @@ html[lang="ar"] .hero-copy h1 {
   color: var(--muted);
   font-size: 13px;
 }
-.training,
-.coach-section {
+.training {
   background: var(--subtle);
   border-block: 1px solid var(--line);
 }
 .training-grid,
 .nutrition-grid,
-.coach-grid,
 .pricing-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -553,14 +549,9 @@ details[open] > summary .disclosure::after {
   transform: rotate(0deg);
 }
 
-/* Coach workspace illustration and ecosystem */
-.coach-grid,
+/* Ecosystem */
 .pricing-grid {
   align-items: center;
-}
-.coach-copy .status-tag {
-  display: table;
-  margin-block: 22px 18px;
 }
 .status-tag {
   display: inline-flex;
@@ -581,107 +572,6 @@ details[open] > summary .disclosure::after {
   border-radius: 50%;
   background: var(--gold);
 }
-.coach-window {
-  border: 1px solid var(--line-strong);
-  border-radius: 13px;
-  background: #151a21;
-  overflow: hidden;
-}
-.coach-window-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 9px;
-  min-height: 59px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-}
-.coach-window-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 660;
-}
-.coach-window-brand img {
-  border-radius: 6px;
-}
-.coach-window-body {
-  display: grid;
-  grid-template-columns: minmax(120px, 0.78fr) minmax(0, 1.7fr);
-  min-height: 300px;
-}
-.coach-sidebar {
-  border-inline-end: 1px solid var(--line);
-  padding: 20px 12px;
-  color: var(--quiet);
-  font-size: 11px;
-}
-.coach-sidebar > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 8px 7px;
-  border-radius: 6px;
-  background: var(--raised);
-  color: var(--text);
-}
-.coach-avatar {
-  display: grid;
-  place-items: center;
-  width: 27px;
-  height: 27px;
-  flex-shrink: 0;
-  border: 1px solid #d6ad5240;
-  border-radius: 5px;
-  color: var(--gold-hover);
-  font-size: 10px;
-}
-.coach-record {
-  padding: 20px 16px;
-}
-.coach-record-title {
-  margin-bottom: 13px;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 630;
-}
-.coach-record ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.coach-record li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 0;
-  border-block-start: 1px solid var(--line);
-}
-.coach-record .icon {
-  color: var(--gold);
-}
-.coach-record li strong,
-.coach-record li div span {
-  display: block;
-  font-size: 11px;
-}
-.coach-record li div span {
-  color: var(--muted);
-  font-size: 10px;
-}
-.coach-marker {
-  width: 5px;
-  height: 5px;
-  margin-inline-start: auto;
-  border-radius: 50%;
-  background: #b7c694;
-}
-.coach-preview figcaption {
-  margin-top: 11px;
-}
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -691,7 +581,7 @@ details[open] > summary .disclosure::after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  grid-column: span 3;
+  grid-column: span 4;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -808,45 +698,8 @@ html[dir="rtl"] .bento-workout-image {
   font-size: 30px;
   font-variant-numeric: tabular-nums;
 }
-.bento-coach .status-tag {
-  width: fit-content;
-  margin-top: 19px;
-}
 
-/* Roadmap, pricing and guide */
-.roadmap {
-  background: #11161e;
-  border-block: 1px solid var(--line);
-}
-.roadmap-track {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 38px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid #d6ad5247;
-}
-.roadmap-track li {
-  position: relative;
-  padding: 24px 18px 8px 0;
-}
-.roadmap-track h3 {
-  font-size: 23px;
-}
-.roadmap-track p {
-  margin-top: 8px;
-  font-size: 14px;
-  max-width: 30ch;
-}
-.roadmap-dot {
-  position: absolute;
-  top: -4px;
-  inset-inline-start: 0;
-  width: 7px;
-  height: 7px;
-  background: var(--gold);
-  border-radius: 50%;
-}
+/* Pricing and guide */
 .pricing-grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
@@ -1050,32 +903,12 @@ html[lang="ar"] .price bdi {
 .anchor-alias {
   display: block;
 }
-.coach-hero,
 .pricing-hero {
   padding-block: 30px;
   border-bottom: 1px solid var(--line);
 }
-.coach-hero .coach-preview,
 .pricing-hero .price-card {
   margin-block: 20px 40px;
-}
-.coach-flow {
-  border-bottom: 1px solid var(--line);
-}
-.coach-tools p {
-  margin-top: 15px;
-}
-.coach-tools .sharing-note {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 24px;
-  background: var(--surface);
-}
-.coach-tools .sharing-note > .icon {
-  color: var(--gold);
-}
-.coach-tools .sharing-note .button {
-  margin-top: 15px;
 }
 
 /* Motion only enhances readable, already present content. */
@@ -1121,7 +954,6 @@ html[lang="ar"] .price bdi {
   }
   .training-grid,
   .nutrition-grid,
-  .coach-grid,
   .pricing-grid {
     gap: 32px;
   }
@@ -1174,7 +1006,6 @@ html[lang="ar"] .price bdi {
   }
   .training-grid,
   .nutrition-grid,
-  .coach-grid,
   .pricing-grid,
   .faq-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1197,6 +1028,9 @@ html[lang="ar"] .price bdi {
   .bento-tile {
     grid-column: span 6;
   }
+  .bento-personal {
+    grid-column: span 12;
+  }
   .bento-tile h3 {
     font-size: 22px;
   }
@@ -1213,11 +1047,9 @@ html[lang="ar"] .price bdi {
   .guide-nav p {
     width: 100%;
   }
-  .coach-hero .subpage-header,
   .pricing-hero .subpage-header {
     padding-block: 34px 0;
   }
-  .coach-hero .coach-preview,
   .pricing-hero .price-card {
     margin-top: 0;
   }
@@ -1374,27 +1206,6 @@ html[lang="ar"] .price bdi {
   .macro-row > div {
     font-size: 9px;
   }
-  .coach-window-top {
-    padding-inline: 10px;
-  }
-  .coach-window-body {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-  .coach-sidebar {
-    border: 0;
-    padding: 9px 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .coach-sidebar > div {
-    margin-top: 5px;
-  }
-  .coach-record {
-    padding: 12px;
-  }
-  .coach-record li {
-    gap: 9px;
-  }
   .bento-grid {
     gap: 9px;
   }
@@ -1438,22 +1249,6 @@ html[lang="ar"] .price bdi {
     width: 28px;
     height: 28px;
     padding: 5px;
-  }
-  .roadmap-track {
-    grid-template-columns: 1fr;
-    border-top: 0;
-    border-inline-start: 1px solid #d6ad5247;
-  }
-  .roadmap-track li {
-    padding: 8px 0 23px;
-    padding-inline-start: 19px;
-  }
-  .roadmap-track h3 {
-    font-size: 19px;
-  }
-  .roadmap-dot {
-    top: 16px;
-    inset-inline-start: -4px;
   }
   .closing-grid {
     grid-template-columns: minmax(0, 1fr);

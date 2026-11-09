@@ -7,7 +7,7 @@ ORIGIN = 'https://husm2018-sketch.github.io/athar-website/'
 STORE = 'https://apps.apple.com/app/id6775532020'
 EMAIL = 'athar.dev.app@gmail.com'
 UTILITIES = ('support', 'privacy-policy', 'terms-of-service', 'health-data', 'delete-account')
-MARKETING = ('', 'features', 'coaches', 'pricing')
+MARKETING = ('', 'features', 'pricing')
 ICONS = {
     'arrow': '<path d="M4 12h15m-6-6 6 6-6 6"/>',
     'down': '<path d="M12 4v15m-6-6 6 6 6-6"/>',
@@ -109,7 +109,7 @@ def locale_link(page, classes='language-link'):
 
 def nav_links(page):
     data = page.copy
-    routes = [('', 'product', 'product'), ('features', 'features', ''), ('coaches', 'coaches', ''), ('pricing', 'pricing', '')]
+    routes = [('', 'product', 'product'), ('features', 'features', ''), ('pricing', 'pricing', '')]
     parts = []
     for slug, key, fragment in routes:
         current = ' aria-current="page"' if page.slug == slug and slug else ''

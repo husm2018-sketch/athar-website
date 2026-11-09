@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const { chromium, webkit } = require("playwright");
 const axePath = require.resolve("axe-core/axe.min.js");
 const base = new URL(process.env.ATHAR_PREVIEW_URL || "http://127.0.0.1:8765/");
-const marketing = ["", "features/", "coaches/", "pricing/"];
+const marketing = ["", "features/", "pricing/"];
 const documents = [
   "support/",
   "privacy-policy/",
@@ -180,18 +180,8 @@ async function main() {
         language === "ar" ? /١٩ ر\.س/ : /SAR 19/,
       );
       assert.equal(await page.locator(".price-card").count(), 1);
-      await visit(page, language, "coaches/");
-      const sharing = await page
-        .locator('a[href*="coach-sharing"]')
-        .getAttribute("href");
-      assert.equal(
-        new URL(sharing, page.url()).href,
-        new URL("coach-sharing/?sharing=1", base).href,
-      );
       await verifyDeletion(page, language);
-      console.log(
-        `PASS confirmed pricing, coach consent link, and deletion message ${language}`,
-      );
+      console.log(`PASS confirmed pricing and deletion message ${language}`);
     }
 
     for (const width of [320, 390, 768, 1920]) {
