@@ -1,9 +1,93 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://husm2018-sketch.github.io/athar-website/</loc></url>
-  <url><loc>https://husm2018-sketch.github.io/athar-website/privacy-policy/</loc></url>
-  <url><loc>https://husm2018-sketch.github.io/athar-website/terms-of-service/</loc></url>
-  <url><loc>https://husm2018-sketch.github.io/athar-website/delete-account/</loc></url>
-  <url><loc>https://husm2018-sketch.github.io/athar-website/support/</loc></url>
-  <url><loc>https://husm2018-sketch.github.io/athar-website/health-data/</loc></url>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/features/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/features/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/features/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/coaches/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/coaches/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/coaches/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/support/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/support/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/support/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/terms-of-service/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/terms-of-service/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/terms-of-service/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/health-data/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/health-data/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/health-data/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/delete-account/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/delete-account/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/delete-account/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/features/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/features/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/features/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/coaches/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/coaches/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/coaches/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/pricing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/pricing/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/support/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/support/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/support/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/terms-of-service/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/terms-of-service/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/terms-of-service/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/health-data/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/health-data/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/health-data/" />
+  </url>
+  <url>
+    <loc>https://husm2018-sketch.github.io/athar-website/en/delete-account/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://husm2018-sketch.github.io/athar-website/delete-account/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://husm2018-sketch.github.io/athar-website/en/delete-account/" />
+  </url>
 </urlset>

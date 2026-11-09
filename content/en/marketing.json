@@ -1,0 +1,323 @@
+{
+  "brand": "Athar",
+  "home": "Athar — Home",
+  "skip": "Skip to content",
+  "navLabel": "Main navigation",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "product": "Product",
+  "features": "Features",
+  "coaches": "For coaches",
+  "pricing": "Pricing",
+  "download": "Get Athar",
+  "store": "Download on the App Store",
+  "locale": "العربية",
+  "languageLabel": "اقرأ هذه الصفحة بالعربية",
+  "support": "Support",
+  "contact": "Contact",
+  "privacy-policy": "Privacy",
+  "terms-of-service": "Terms of use",
+  "health-data": "Health data",
+  "delete-account": "Delete account",
+  "copyright": "All rights reserved.",
+  "footerNav": "Site links",
+  "legalGroup": "Support and privacy",
+  "footerTag": "Your workouts, food, and progress in one place.",
+  "productLabel": "Training & nutrition platform",
+  "platform": "Available for iPhone",
+  "homeTitle": "Athar — Make progress visible",
+  "homeDescription": "Plan workouts, log meals, and see your progress over time with Athar for iPhone.",
+  "heroTitle": [
+    "Make progress",
+    "visible."
+  ],
+  "heroCopy": "Plan your training, log what you eat, and see how your numbers change over time. All in one place.",
+  "explore": "Explore the features",
+  "previewLabel": "Athar app screens shown in Arabic",
+  "workoutAlt": "An Arabic Athar workout screen showing a training plan and the next workout day.",
+  "nutritionAlt": "An Arabic Athar nutrition screen showing calories, macros, and food logging tools.",
+  "progressAlt": "An Arabic Athar screen showing the calorie and macro summary.",
+  "stageIndex": [
+    "Training",
+    "Nutrition",
+    "Progress"
+  ],
+  "philosophy": {
+    "label": "The idea behind Athar",
+    "title": [
+      "Build a routine.",
+      "See what changes."
+    ],
+    "copy": "Training and food logs are easier to understand together. Record what you do today, then look back when you want to see what changed.",
+    "steps": [
+      [
+        "Record",
+        "A workout or a meal"
+      ],
+      [
+        "Review",
+        "Your history over time"
+      ],
+      [
+        "Adjust",
+        "Your plan as you progress"
+      ]
+    ]
+  },
+  "training": {
+    "label": "Workout tracking",
+    "title": [
+      "Every set",
+      "in its place."
+    ],
+    "copy": "From your weekly plan to the final rep, keep the details of each workout and see how you perform from session to session.",
+    "steps": [
+      [
+        "Plan your workout",
+        "Choose exercises and organize your days and sets before the session."
+      ],
+      [
+        "Log as you train",
+        "Record the weight and reps for each set. Check your last performance before the next one."
+      ],
+      [
+        "Look back at your numbers",
+        "Compare weights and reps in your session history to see when to increase the load."
+      ]
+    ],
+    "chartTitle": "Weight over time",
+    "chartMeta": "Illustrative data · kg",
+    "chartAlt": "An example chart showing an exercise weight increase from 55 to 68 kilograms over eight weeks.",
+    "rangeLabel": "Example chart range",
+    "ranges": [
+      "4 weeks",
+      "8 weeks"
+    ],
+    "link": "Explore workout tracking"
+  },
+  "nutrition": {
+    "label": "Smart nutrition",
+    "title": [
+      "Understand your meals",
+      "your way."
+    ],
+    "copy": "Snap or search for a meal, review the portion, and log it. Your targets, meals, and macros are together in a daily summary.",
+    "methods": [
+      [
+        "Meal photo",
+        "Take a photo and review the ingredients, portion, and estimated nutrition before you log it."
+      ],
+      [
+        "Barcode",
+        "Scan a product barcode to find its information and choose the serving you ate."
+      ],
+      [
+        "Smart search",
+        "Search for a meal or a product by name and choose the closest match."
+      ]
+    ],
+    "today": "Daily summary",
+    "example": "Illustrative data",
+    "energy": "calories logged",
+    "macros": [
+      "Protein",
+      "Carbs",
+      "Fat"
+    ],
+    "gram": "g",
+    "link": "Explore nutrition tracking"
+  },
+  "coach": {
+    "label": "Athar for coaches",
+    "status": "By invitation",
+    "title": [
+      "A clearer view",
+      "of your trainees."
+    ],
+    "copy": "Review the workouts, nutrition, and progress a trainee chooses to share. See what they logged before you review the plan together.",
+    "link": "Explore the coaching pilot",
+    "visualLabel": "Illustrative coach workspace preview",
+    "roster": "Trainee review",
+    "samplePerson": "Example trainee",
+    "latest": "Shared activity",
+    "rows": [
+      [
+        "Workouts",
+        "Logged sessions and sets"
+      ],
+      [
+        "Nutrition",
+        "Shared meals and targets"
+      ],
+      [
+        "Progress",
+        "Measurements and performance history"
+      ]
+    ],
+    "pageTitle": "Athar for Coaches — Trainee review",
+    "pageDescription": "Explore the invitation-only Athar coaching pilot and how trainees control what they share.",
+    "pageHeading": [
+      "Coach and trainee.",
+      "A shared view."
+    ],
+    "pageCopy": "A workspace for coaches in the Athar pilot. Trainees choose what to share, and coaches review the data they have permission to see.",
+    "flowTitle": "Sharing starts with the trainee.",
+    "flow": [
+      [
+        "Open your invitation",
+        "Follow the link from your coach and sign in to your Athar account."
+      ],
+      [
+        "Choose what to share",
+        "Select the workouts, nutrition, or measurements you want to share."
+      ],
+      [
+        "Manage sharing",
+        "Change permissions or end sharing from the sharing settings page."
+      ]
+    ],
+    "toolsTitle": "Coach workspace pilot",
+    "toolsCopy": "Organize trainees and review training adherence and nutrition in the pilot. Tools for creating and assigning plans are being evaluated in the private coach workspace.",
+    "inquiry": "Ask about the coaching pilot",
+    "invite": "Manage existing sharing",
+    "inviteHelp": "For a new invitation, use the link sent by your coach."
+  },
+  "ecosystem": {
+    "label": "The Athar ecosystem",
+    "title": "The pieces fit together.",
+    "copy": "From your first meal to your last set, keep a record you can use to plan the next day.",
+    "items": [
+      [
+        "training",
+        "Training",
+        "Plan your days and revisit your weights and reps.",
+        "guide-workouts"
+      ],
+      [
+        "fuel",
+        "Nutrition",
+        "Calories, macros, and meals in one daily summary.",
+        "guide-nutrition"
+      ],
+      [
+        "progress",
+        "Progress",
+        "See how your performance and measurements change.",
+        "guide-progress"
+      ],
+      [
+        "logging",
+        "Faster logging",
+        "Use a photo, barcode, or search to log a meal.",
+        "note-scan"
+      ],
+      [
+        "personal",
+        "Your day, your hours",
+        "Set your day start and prepare portions for your routine.",
+        "note-day-start"
+      ],
+      [
+        "coach",
+        "Coaching",
+        "Share the information you choose through a coach invitation.",
+        ""
+      ]
+    ]
+  },
+  "roadmap": {
+    "label": "The roadmap",
+    "status": "Planned",
+    "title": [
+      "From individual tracking",
+      "to teams and gyms."
+    ],
+    "copy": "We want to make Athar useful for coaching teams, clubs, and fitness businesses with multiple locations.",
+    "items": [
+      [
+        "Coaching teams",
+        "Coordinate work across multiple trainers."
+      ],
+      [
+        "Fitness clubs",
+        "Track programs and trainees across a club."
+      ],
+      [
+        "Locations and operations",
+        "A shared view of locations and tools to manage the business."
+      ]
+    ]
+  },
+  "price": {
+    "label": "Athar membership",
+    "title": "A simple monthly plan.",
+    "copy": "Subscribe in the app. Review the price and renewal terms for your storefront before you pay.",
+    "plan": "Athar Premium",
+    "period": "per month",
+    "currency": "SAR",
+    "region": "Saudi App Store",
+    "features": [
+      "Workout planning and set, rep, and weight logs",
+      "Calorie and macro tracking with food logging tools",
+      "Workout history and progress tracking"
+    ],
+    "renewal": "Your subscription renews monthly. Manage or cancel it from your Apple subscriptions.",
+    "storeNote": "The App Store shows the price and terms for your storefront before confirmation.",
+    "link": "View subscription details",
+    "pageTitle": "Athar Pricing — Monthly membership",
+    "pageDescription": "See the monthly Athar subscription price in the Saudi App Store and how to manage it.",
+    "coachNote": "Coach access depends on an invitation and the permissions enabled for the account."
+  },
+  "faqLabel": "Frequently asked questions",
+  "faqHeading": "Before you get started.",
+  "faq": [
+    [
+      "What is Athar?",
+      "Athar is an iPhone app that brings your training plan, meals, and progress history together."
+    ],
+    [
+      "How do I log a workout?",
+      "Open your workout plan or start a session. Record weights, reps, and sets, then find the completed session in your history."
+    ],
+    [
+      "How do I log food?",
+      "Take a meal photo, scan a barcode, or search for food. Review the nutrition and portion before adding it to your day."
+    ],
+    [
+      "Can my coach follow my progress?",
+      "The coaching pilot is by invitation. Use your invitation to choose what to share, and end sharing whenever you need to."
+    ],
+    [
+      "Where can I download Athar?",
+      "Choose Get Athar to download the iPhone app from the App Store."
+    ],
+    [
+      "How does billing work?",
+      "Subscribe monthly in the app. The App Store shows the price before payment, and renewal is managed in your Apple subscriptions."
+    ],
+    [
+      "Is there a free trial?",
+      "Athar offers a paid subscription. The App Store displays the price before you confirm."
+    ]
+  ],
+  "closing": {
+    "label": "Your next step",
+    "title": "Make your progress count.",
+    "copy": "Start with a workout or a meal. Give yourself a record you can build on."
+  },
+  "guide": {
+    "title": "Athar Feature Guide",
+    "description": "See how Athar’s features work and where to find them in the app.",
+    "heading": [
+      "Every feature,",
+      "in its place."
+    ],
+    "copy": "Choose a category and open the feature you want to learn about. Each entry tells you how it works and where to find it.",
+    "browse": "Browse guide categories",
+    "topics": "features",
+    "homeLink": "Open the feature guide"
+  },
+  "onThisPage": "On this page",
+  "missing": "Page not found",
+  "missingCopy": "Return to the homepage to continue exploring Athar."
+}

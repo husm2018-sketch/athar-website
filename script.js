@@ -1,151 +1,175 @@
 (() => {
   "use strict";
-
-  const SUPPORT_EMAIL = "athar.dev.app@gmail.com";
-
-  document.documentElement.classList.add("js");
-
-  document.querySelectorAll("[data-current-year]").forEach((element) => {
-    element.textContent = String(new Date().getFullYear());
+  const root = document.documentElement;
+  const ar = root.lang === "ar";
+  const email = "athar.dev.app@gmail.com";
+  root.classList.add("js");
+  document.querySelectorAll("[data-current-year]").forEach((el) => {
+    el.textContent = new Date().getFullYear();
   });
 
-  document.querySelectorAll("[data-support-email]").forEach((element) => {
-    element.textContent = SUPPORT_EMAIL;
-    if (element instanceof HTMLAnchorElement) {
-      element.href = `mailto:${SUPPORT_EMAIL}`;
-    }
-  });
+  const header = document.querySelector(".site-header");
+  function syncHeader() {
+    header?.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
 
-  document.querySelectorAll("[data-support-subject]").forEach((element) => {
-    if (!(element instanceof HTMLAnchorElement)) return;
-    const subject = element.dataset.supportSubject || "دعم تطبيق أثر";
-    element.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}`;
-  });
-
-  const menuButton = document.querySelector("[data-menu-button]");
-  const siteNav = document.querySelector("[data-site-nav]");
-
-  const isMenuOpen = () =>
-    menuButton?.getAttribute("aria-expanded") === "true";
-
-  const closeMenu = ({ returnFocus = false } = {}) => {
-    if (!menuButton || !siteNav) return;
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "فتح قائمة التنقل");
-    siteNav.dataset.open = "false";
-    document.body.classList.remove("menu-open");
-    if (returnFocus) menuButton.focus();
-  };
-
-  if (menuButton && siteNav) {
-    const navLinks = Array.from(siteNav.querySelectorAll("a[href]"));
-
-    menuButton.addEventListener("click", () => {
-      const shouldOpen = !isMenuOpen();
-      menuButton.setAttribute("aria-expanded", String(shouldOpen));
-      menuButton.setAttribute(
-        "aria-label",
-        shouldOpen ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل"
-      );
-      siteNav.dataset.open = String(shouldOpen);
-      document.body.classList.toggle("menu-open", shouldOpen);
-      if (shouldOpen) {
-        window.requestAnimationFrame(() => navLinks[0]?.focus());
-      }
+  const menu = document.querySelector("[data-menu-button]");
+  const nav = document.querySelector("[data-site-nav]");
+  const labels = ar
+    ? ["فتح القائمة", "إغلاق القائمة"]
+    : ["Open menu", "Close menu"];
+  function setMenu(open, restoreFocus = false) {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", labels[Number(open)]);
+    nav.dataset.open = String(open);
+    if (open) nav.querySelector("a").focus({ preventScroll: true });
+    else if (restoreFocus) menu.focus({ preventScroll: true });
+  }
+  if (menu && nav) {
+    menu.hidden = false;
+    menu.addEventListener("click", () => setMenu(nav.dataset.open !== "true"));
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
     });
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 981px)").matches) closeMenu();
-    });
-
     document.addEventListener("keydown", (event) => {
-      if (!isMenuOpen()) return;
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeMenu({ returnFocus: true });
-        return;
-      }
-
-      if (event.key === "Tab" && navLinks.length > 0) {
-        const focusCycle = [menuButton, ...navLinks];
-        const currentIndex = focusCycle.indexOf(document.activeElement);
-        const direction = event.shiftKey ? -1 : 1;
-        const nextIndex =
-          currentIndex === -1
-            ? 1
-            : (currentIndex + direction + focusCycle.length) % focusCycle.length;
-
-        event.preventDefault();
-        focusCycle[nextIndex].focus();
-      }
+      if (event.key === "Escape" && nav.dataset.open === "true")
+        setMenu(false, true);
     });
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target) && nav.dataset.open === "true")
+        setMenu(false);
+    });
+    document.addEventListener("focusin", (event) => {
+      if (!header.contains(event.target) && nav.dataset.open === "true")
+        setMenu(false);
+    });
+    matchMedia("(min-width: 861px)").addEventListener("change", () =>
+      setMenu(false),
+    );
   }
 
-  const deletionForm = document.querySelector("[data-delete-form]");
-  const reasonInput = document.querySelector("[data-delete-reason]");
-  const reasonCounter = document.querySelector("[data-reason-counter]");
-  const formStatus = document.querySelector("[data-form-status]");
-  const repeatEmailLink = document.querySelector("[data-repeat-email]");
-
-  const updateReasonCounter = () => {
-    if (!reasonInput || !reasonCounter) return;
-    reasonCounter.textContent = `${reasonInput.value.length}/500`;
-  };
-
-  const buildDeletionMailto = () => {
-    if (!(deletionForm instanceof HTMLFormElement)) return "";
-
-    const emailField = deletionForm.elements.namedItem("account-email");
-    const reasonField = deletionForm.elements.namedItem("deletion-reason");
-    const accountEmail =
-      emailField instanceof HTMLInputElement ? emailField.value.trim() : "";
-    const reason =
-      reasonField instanceof HTMLTextAreaElement ? reasonField.value.trim() : "";
-
-    const subject = "طلب حذف حساب أثر";
-    const body = [
-      "مرحبًا فريق أثر،",
-      "",
-      "أرغب في بدء طلب حذف حسابي وبياناتي.",
-      `البريد المرتبط بالحساب: ${accountEmail}`,
-      `السبب (اختياري): ${reason || "لم يُذكر"}`,
-      "",
-      "أفهم أن تنفيذ الطلب يتطلب التحقق من ملكية الحساب، وأن حذف حساب أثر لا يلغي اشتراك متجر التطبيقات تلقائيًا.",
-      "",
-      "شكرًا.",
-    ].join("\n");
-
-    return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-  };
-
-  if (reasonInput) {
-    reasonInput.addEventListener("input", updateReasonCounter);
-    updateReasonCounter();
+  function readHash() {
+    try {
+      return decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return "";
+    }
   }
+  const formerSections = {
+    "day-start": "note-day-start",
+    "meal-prep": "note-prep",
+    "calorie-cycling": "note-cycling",
+    "athar-chat": "note-chat-start",
+  };
+  function revealHash() {
+    const id = readHash();
+    if (!id) return;
+    const target = document.getElementById(id);
+    const guide = document.body.dataset.featureGuide;
+    if (
+      !target &&
+      guide &&
+      (Object.hasOwn(formerSections, id) ||
+        /^(note|guide)-[a-z0-9-]+$/.test(id))
+    ) {
+      const destination = new URL(guide, location.href);
+      destination.hash = formerSections[id] || id;
+      location.replace(destination);
+      return;
+    }
+    if (!target) return;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    if (
+      target.classList.contains("anchor-alias") &&
+      target.nextElementSibling instanceof HTMLDetailsElement
+    ) {
+      target.nextElementSibling.open = true;
+    }
+    let parent = target.parentElement;
+    while (parent) {
+      if (parent instanceof HTMLDetailsElement) parent.open = true;
+      parent = parent.parentElement;
+    }
+    if (target.matches("details, .anchor-alias")) {
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    }
+  }
+  window.addEventListener("hashchange", revealHash);
+  revealHash();
 
-  if (deletionForm instanceof HTMLFormElement) {
-    deletionForm.action = `mailto:${SUPPORT_EMAIL}`;
-    deletionForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!deletionForm.reportValidity()) return;
+  function activeFragment() {
+    const line = (header?.offsetHeight ?? 74) + 52;
+    const topic = Array.from(
+      document.querySelectorAll(".guide-topic[open]"),
+    ).find((entry) => {
+      const rect = entry.getBoundingClientRect();
+      return rect.top < innerHeight * 0.68 && rect.bottom > line;
+    });
+    if (topic) return topic.id;
+    const explicit = document.getElementById(readHash());
+    if (explicit && Math.abs(explicit.getBoundingClientRect().top - line) < 80)
+      return explicit.id;
+    let section = "";
+    for (const candidate of document.querySelectorAll(
+      "main section[id], main #progress",
+    )) {
+      if (candidate.getBoundingClientRect().top > line) break;
+      section = candidate.id;
+    }
+    return section;
+  }
+  document.querySelectorAll("[data-language-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const destination = new URL(link.getAttribute("href"), location.href);
+      destination.hash = activeFragment();
+      link.href = destination.href;
+    });
+  });
 
-      const mailto = buildDeletionMailto();
-      if (!mailto) return;
-
-      deletionForm.dataset.prepared = "true";
-      if (formStatus) formStatus.hidden = false;
-      if (repeatEmailLink instanceof HTMLAnchorElement) {
-        repeatEmailLink.href = mailto;
-      }
-
-      window.location.href = mailto;
+  const form = document.querySelector("[data-delete-form]");
+  if (form) {
+    const reason = form.querySelector("[data-delete-reason]");
+    const counter = form.querySelector("[data-reason-counter]");
+    reason.addEventListener("input", () => {
+      counter.textContent = `${reason.value.length}/500`;
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const account = form.elements.namedItem("account-email").value.trim();
+      const subject = ar
+        ? "طلب حذف حساب أثر"
+        : "Athar account deletion request";
+      const body = ar
+        ? [
+            "مرحبًا فريق أثر،",
+            "",
+            "أرغب في بدء طلب حذف حسابي وبياناتي.",
+            `البريد المرتبط بالحساب: ${account}`,
+            `السبب (اختياري): ${reason.value.trim() || "لم يُذكر"}`,
+            "",
+            "أفهم أن تنفيذ الطلب يتطلب التحقق من ملكية الحساب، وأن حذف حساب أثر لا يلغي اشتراك متجر التطبيقات تلقائيًا.",
+            "",
+            "شكرًا.",
+          ]
+        : [
+            "Hello Athar team,",
+            "",
+            "I would like to request deletion of my account and data.",
+            `Account email: ${account}`,
+            `Reason (optional): ${reason.value.trim() || "Not provided"}`,
+            "",
+            "I understand that account ownership must be verified and deleting my Athar account does not automatically cancel my app-store subscription.",
+            "",
+            "Thank you.",
+          ];
+      const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.join("\n"))}`;
+      form.querySelector("[data-repeat-email]").href = href;
+      form.querySelector("[data-form-status]").hidden = false;
+      form.dataset.prepared = "true";
+      form.querySelector("[data-repeat-email]").click();
     });
   }
 })();

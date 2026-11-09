@@ -1,0 +1,16 @@
+{
+  "name": "athar-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bilingual static marketing website for Athar",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "check": "python3 scripts/verify_site.py && node --check script.js && node --check product.js",
+    "test:browser": "node scripts/verify_browser.cjs",
+    "assets:social": "node scripts/render_social.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.65.0"
+  }
+}
