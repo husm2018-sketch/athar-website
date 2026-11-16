@@ -1,0 +1,243 @@
+import type { NodeId } from "./treeNodes";
+import type { Language } from "../i18n/site";
+
+export type Artwork =
+  | "meal"
+  | "barcode"
+  | "search"
+  | "label"
+  | "cycling"
+  | "plan"
+  | "performance"
+  | "fatigue"
+  | "comparison"
+  | "chat"
+  | "import"
+  | "edit"
+  | "fasting"
+  | "day"
+  | "progress";
+export type Story = {
+  id: Artwork;
+  text: Record<Language, { title: string; description: string; hint: string }>;
+};
+function story(
+  id: Artwork,
+  ar: [string, string, string],
+  en: [string, string, string],
+): Story {
+  const local = ([title, description, hint]: [string, string, string]) => ({
+    title,
+    description,
+    hint,
+  });
+  return { id, text: { ar: local(ar), en: local(en) } };
+}
+
+export const featureStories: Record<NodeId, readonly Story[]> = {
+  nutrition: [
+    story(
+      "meal",
+      [
+        "صوّر وجبتك",
+        "صورة لوجبتك، وأثر يقدّر السعرات والماكروز بالذكاء الاصطناعي. راجع المكوّنات والكمية، وعدّلها قبل ما تسجّلها.",
+        "قرّب الماوس وشوف كيف تتوزّع المكوّنات.",
+      ],
+      [
+        "Meal photo",
+        "Take a photo and Athar estimates calories and macros with AI. Review the ingredients and portion, then adjust before logging.",
+        "Hover over the plate to explore the ingredients.",
+      ],
+    ),
+    story(
+      "barcode",
+      [
+        "امسح الباركود",
+        "امسح باركود المنتج للوصول إلى معلوماته الغذائية، وحدّد الكمية اللي أكلتها عشان تضيفها ليومك.",
+        "من المنتج إلى سجلّك.",
+      ],
+      [
+        "Scan a barcode",
+        "Scan a product barcode to find its nutrition information, then choose the amount you ate and add it to your day.",
+        "From the product to your food log.",
+      ],
+    ),
+    story(
+      "search",
+      [
+        "ابحث بذكاء",
+        "اكتب اسم منتج أو وجبة. البحث الذكي يساعدك تحصل على معلوماتها الغذائية، وتراجع النتيجة والكمية قبل التسجيل.",
+        "جرّب تبدّل بين وجبة ومنتج.",
+      ],
+      [
+        "Smart search",
+        "Search for a product or meal. AI helps find its nutrition information so you can review the result and portion before logging.",
+        "Switch between a meal and a product.",
+      ],
+    ),
+    story(
+      "label",
+      [
+        "صوّر الملصق",
+        "وجّه الكاميرا للملصق الغذائي. أثر يقرأ القيم بالذكاء الاصطناعي ويساعدك تحوّلها لتسجيل واضح للسعرات والماكروز.",
+        "المعلومات المكتوبة تصير أسهل للتسجيل.",
+      ],
+      [
+        "Nutrition label",
+        "Photograph the nutrition label. Athar reads its values with AI and helps turn them into a calorie and macro entry.",
+        "Turn the printed values into a food entry.",
+      ],
+    ),
+    story(
+      "cycling",
+      [
+        "كالوري سايكل",
+        "هدفك على مستوى الأسبوع، للسعرات والماكروز. تقدر تزيد في يوم وتوازنها بأيام ثانية، وتعرف كم باقي عشان تكمل الأسبوع على هدفك.",
+        "حرّك المؤشر. توزيع الأيام يتغيّر والمجموع ثابت.",
+      ],
+      [
+        "Calorie cycling",
+        "Work with a weekly calorie and macro budget. Eat more on one day and balance it across the others, with the remaining budget in view.",
+        "Move the slider. Daily amounts change; the total stays fixed.",
+      ],
+    ),
+  ],
+  training: [
+    story(
+      "plan",
+      [
+        "جدول على مقاسك",
+        "رتّب أيامك وأضف تمارينك والمجموعات. وقت التمرين، سجّل الوزن والعدات عشان يكون عندك سجل ترجع له.",
+        "كل جلسة تضيف خطوة.",
+      ],
+      [
+        "Your own routine",
+        "Build your training days, exercises, and sets. Log the weight and reps during your workout to keep a record you can revisit.",
+        "Every session adds another step.",
+      ],
+    ),
+    story(
+      "performance",
+      [
+        "أرقامك تتحرّك",
+        "تابع تطوّرك بالوزن أو العدات أو الفوليوم. تقدر تراجع أداء تمرين محدد أو يوم كامل وتشوف الفرق مع الوقت.",
+        "بدّل المقياس وشوف كيف يتغيّر الرسم.",
+      ],
+      [
+        "See your performance",
+        "Track weight, reps, or training volume. Review an individual exercise or a whole training day to see how your performance changes.",
+        "Switch the metric to change the chart.",
+      ],
+    ),
+    story(
+      "fatigue",
+      [
+        "من مجموعة للثانية",
+        "أثر يوضّح نسبة هبوط الأداء بين المجموعة الأولى واللي بعدها. مؤشر يساعدك تراجع الوزن وحجم التمرين وتلاحظ المجموعات قليلة العائد، مع مراعاة الراحة والتكنيك.",
+        "قارن العدات بين المجموعات.",
+      ],
+      [
+        "Between sets",
+        "See the performance drop from your first set to later sets. Use it to review load and training volume, alongside your rest and technique, and spot potentially low-value sets.",
+        "Compare reps across the sets.",
+      ],
+    ),
+    story(
+      "comparison",
+      [
+        "قارن بالطريقة اللي تناسبك",
+        "تمرّنت بنش في يوم ١ ويوم ٣؟ اختر التتبّع حسب التمرين عشان تقارن بآخر بنش حتى لو كان بيوم مختلف، أو حسب اليوم عشان تقارن بآخر مرة لعبت فيها يوم ٣.",
+        "بدّل بين «حسب التمرين» و«حسب اليوم».",
+      ],
+      [
+        "Choose your comparison",
+        "Bench press on day 1 and day 3? Track by exercise to see your latest bench session across days, or by day to compare with the last time you trained day 3.",
+        "Switch between exercise history and training-day history.",
+      ],
+    ),
+  ],
+  ai: [
+    story(
+      "chat",
+      [
+        "كل الطرق في محادثة",
+        "اسأل عن وجبة أو منتج مباشرة، أو أرفق صورة وجبة أو ملصق أو باركود. أثر يوجّه طلبك للطريقة المناسبة ويعرض النتيجة عشان تراجعها.",
+        "اختر نوع المرفق وشوف مثال الطلب.",
+      ],
+      [
+        "Every method, one chat",
+        "Ask about a meal or product, or attach a meal photo, nutrition label, or barcode. Athar uses the right tool and presents the result for your review.",
+        "Choose an attachment to see an example request.",
+      ],
+    ),
+    story(
+      "import",
+      [
+        "جدولك يصير خطة",
+        "عندك جدول بصورة أو ملف Excel أو PDF؟ ارفعه في أثر شات، وخله يحوّله لخطة جديدة تراجعها وتستخدمها داخل التطبيق.",
+        "اختَر صيغة الجدول.",
+      ],
+      [
+        "Turn your file into a plan",
+        "Upload a workout image, Excel file, or PDF in Athar Chat. Turn it into a new plan that you can review and use in the app.",
+        "Choose the format of your workout plan.",
+      ],
+    ),
+    story(
+      "edit",
+      [
+        "عدّلها بالكلام",
+        "اطلب من أثر شات يعدّل جدولك. وضّح الأيام أو التمارين اللي تبي تغيّرها، وراجع التعديل المقترح قبل اعتماده.",
+        "المثال يوضّح فكرة التعديل.",
+      ],
+      [
+        "Adjust it in conversation",
+        "Ask Athar Chat to edit your routine. Explain which days or exercises you want to change, then review the proposed update.",
+        "An example of editing a plan.",
+      ],
+    ),
+  ],
+  progress: [
+    story(
+      "progress",
+      [
+        "شوف أثر الاستمرار",
+        "ارجع لسجل وزنك وقياساتك وأدائك في التمارين. الأرقام عبر الوقت تساعدك تشوف التغيّر وتفهم رحلتك بشكل أوضح.",
+        "صورة أوسع لتقدّمك.",
+      ],
+      [
+        "See your consistency",
+        "Revisit your weight, measurements, and workout performance. Your history makes it easier to see changes and understand your progress over time.",
+        "A broader view of your progress.",
+      ],
+    ),
+  ],
+  rhythm: [
+    story(
+      "fasting",
+      [
+        "ساعات الصيام",
+        "حدّد ساعات الصيام المتقطع اللي تناسب نظامك، وأثر يتابع وقتها عشان تعرف متى تكون داخل فترة الصيام.",
+        "غيّر مدة المثال.",
+      ],
+      [
+        "Fasting hours",
+        "Choose the intermittent fasting hours that suit your routine. Athar tracks the timing so you can see when you are in your fasting window.",
+        "Change the example duration.",
+      ],
+    ),
+    story(
+      "day",
+      [
+        "يومك يبدأ معك",
+        "إذا تصحى ٥ العصر بسبب الشفتات، خلّ بداية يومك من هذا الوقت. وجباتك تُحسب ضمن يومك المختار، وتصفير السعرات يصير عند بدايته.",
+        "حرّك الساعة وحدّد بداية يوم المثال.",
+      ],
+      [
+        "Your day starts with you",
+        "Wake up at 5 p.m. for shift work? Set that as your day start. Meals belong to your chosen day, and the calorie reset follows that boundary.",
+        "Move the clock to choose the example day boundary.",
+      ],
+    ),
+  ],
+};

@@ -18,6 +18,13 @@ export function createTreeRenderer(
   const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx || typeof Path2D === "undefined") return null;
 
+  const palette: Record<NodeId, string> = {
+    nutrition: "#a6dfb7",
+    training: "#f4b898",
+    ai: "#c2b6f6",
+    progress: "#95d6df",
+    rhythm: "#f0cb85",
+  };
   const paths = strokes.map((stroke) => ({
     ...stroke,
     path: new Path2D(pathData(stroke.curve)),
@@ -127,6 +134,7 @@ export function createTreeRenderer(
             : stroke.layer === "leaf"
               ? "#a5a87b"
               : "#969c71";
+      if (stroke.owner && !trunk) ctx.strokeStyle = palette[stroke.owner];
       if (growth < 0.997 && (trunk || limb || detail)) {
         const length = trunk ? 710 : limb ? 470 : 112;
         ctx.setLineDash([length, length]);
@@ -139,8 +147,8 @@ export function createTreeRenderer(
       const [px, py] = node.geometry.anchor;
       const selected = node.id === active;
       ctx.globalAlpha = intro ? Math.min(1, Math.max(0, (t - 0.44) * 3)) : 1;
-      ctx.strokeStyle = selected ? "#f5d386" : "#9d885b";
-      ctx.fillStyle = selected ? "#f5d386" : "#c2a16a";
+      ctx.strokeStyle = palette[node.id];
+      ctx.fillStyle = palette[node.id];
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(px, py, selected ? 10 : 8, 0, Math.PI * 2);

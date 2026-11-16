@@ -1,7 +1,7 @@
 import type { Language } from "../i18n/site";
 
 export type Point = readonly [number, number];
-export type NodeId = "nutrition" | "training" | "ai" | "progress" | "business";
+export type NodeId = "nutrition" | "training" | "ai" | "progress" | "rhythm";
 type Localized = {
   title: string;
   headline: string;
@@ -14,7 +14,6 @@ export type TreeNode = {
   childNodes: readonly string[];
   route: string;
   guide?: string;
-  image?: string;
   geometry: { join: Point; bend: Point; anchor: Point };
   text: Record<Language, Localized>;
 };
@@ -25,8 +24,7 @@ export const treeNodes: readonly TreeNode[] = [
     parentId: "trunk",
     route: "features/nutrition",
     guide: "guide-nutrition",
-    childNodes: ["needs", "logging", "macros", "history"],
-    image: "nutrition.webp",
+    childNodes: ["meal", "barcode", "search", "label", "cycling"],
     geometry: { join: [498, 470], bend: [365, 275], anchor: [207, 187] },
     text: {
       ar: {
@@ -60,8 +58,7 @@ export const treeNodes: readonly TreeNode[] = [
     parentId: "trunk",
     route: "features/training",
     guide: "guide-workouts",
-    childNodes: ["plan", "sets", "history"],
-    image: "workouts.webp",
+    childNodes: ["plan", "performance", "fatigue", "comparison"],
     geometry: { join: [513, 417], bend: [668, 240], anchor: [799, 164] },
     text: {
       ar: {
@@ -93,7 +90,7 @@ export const treeNodes: readonly TreeNode[] = [
     parentId: "trunk",
     route: "features/ai",
     guide: "note-chat-start",
-    childNodes: ["ask", "review", "confirm"],
+    childNodes: ["chat", "import", "edit"],
     geometry: { join: [514, 474], bend: [731, 386], anchor: [886, 336] },
     text: {
       ar: {
@@ -125,8 +122,7 @@ export const treeNodes: readonly TreeNode[] = [
     parentId: "trunk",
     route: "features/progress",
     guide: "guide-progress",
-    childNodes: ["measurements", "trends", "sessions"],
-    image: "progress.webp",
+    childNodes: ["progress"],
     geometry: { join: [492, 526], bend: [305, 401], anchor: [149, 362] },
     text: {
       ar: {
@@ -154,31 +150,24 @@ export const treeNodes: readonly TreeNode[] = [
     },
   },
   {
-    id: "business",
+    id: "rhythm",
     parentId: "trunk",
-    route: "business",
-    childNodes: ["locations", "reporting"],
+    route: "features/rhythm",
+    childNodes: ["fasting", "day"],
     geometry: { join: [504, 570], bend: [678, 518], anchor: [820, 504] },
     text: {
       ar: {
-        title: "أثر للأعمال",
-        headline: "رؤية لأثر داخل المنشآت الرياضية.",
-        description:
-          "نتصوّر أدوات للأندية والمنشآت الرياضية تربط الفروع وتجمع مؤشرات التشغيل.",
-        steps: [
-          "إدارة الفروع في مساحة موحّدة.",
-          "ملخّصات تشغيلية على مستوى المنشأة.",
-        ],
+        title: "على وقتك",
+        headline: "يومك يشبهك.",
+        description: "بداية يوم تناسب شفتاتك، وساعات صيام تمشي مع روتينك.",
+        steps: ["حدد بداية يومك.", "تابع ساعات صيامك."],
       },
       en: {
-        title: "Athar Business",
-        headline: "A vision for fitness organizations.",
+        title: "Your rhythm",
+        headline: "A day that feels like you.",
         description:
-          "We envision tools that connect gym locations and give organizations a shared view of their operations.",
-        steps: [
-          "Manage locations in one workspace.",
-          "Review operational summaries across the organization.",
-        ],
+          "A day boundary that fits your shifts, and fasting hours that suit your routine.",
+        steps: ["Set your own day boundary.", "Follow your fasting window."],
       },
     },
   },

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { GrowthScene } from "../../../components/scene/GrowthScene";
+import { FeatureArtwork } from "../../../components/features/FeatureArtwork";
 import { GuideAnchors } from "../../../components/features/GuideAnchors";
-import { FeaturePanel } from "../../../components/features/FeaturePanel";
-import { treeNodes, type NodeId } from "../../../data/treeNodes";
+
+import { treeNodes } from "../../../data/treeNodes";
 import {
   copy,
   href,
@@ -127,10 +128,10 @@ function Header({ lang, path }: { lang: Language; path: string }) {
           aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"}
         >
           <a
-            href={href(localized(lang, "features"))}
+            href={href(localized(lang)) + "#nutrition"}
             aria-current={path === "features" ? "page" : undefined}
           >
-            {t.features}
+            {lang === "ar" ? "استكشف أثر" : "Explore Athar"}
           </a>
           <a
             className="language"
@@ -144,7 +145,7 @@ function Header({ lang, path }: { lang: Language; path: string }) {
           </a>
           <a
             className="header-action"
-            href={href(localized(lang, "download"))}
+            href={store}
             aria-current={path === "download" ? "page" : undefined}
           >
             {t.get}
@@ -236,12 +237,7 @@ function Download({ lang }: { lang: Language }) {
           {t.viewPrice} <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <Image
-        src={href("assets/nutrition.webp")}
-        alt={t.screenshot}
-        width={690}
-        height={1501}
-      />
+      <FeatureArtwork kind="meal" lang={lang} />
     </div>
   );
 }
@@ -283,14 +279,6 @@ export default async function Page({ params }: Props) {
                   {t.explore}
                 </p>
               </>
-            }
-            panels={
-              Object.fromEntries(
-                treeNodes.map((node) => [
-                  node.id,
-                  <FeaturePanel lang={lang} node={node} key={node.id} />,
-                ]),
-              ) as Record<NodeId, React.ReactNode>
             }
           />
         ) : path === "features" ? (

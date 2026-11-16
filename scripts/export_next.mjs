@@ -40,3 +40,12 @@ for (const alias of ["", "features/"]) {
     html.replace("</head>", normalize + "</head>"),
   );
 }
+
+// Keep the former public URL usable while the explorer presents daily rhythm.
+for (const lang of ["ar", "en"]) {
+  await mkdir(`out/${lang}/business`, { recursive: true });
+  await cp(
+    `out/${lang}/features/rhythm/index.html`,
+    `out/${lang}/business/index.html`,
+  );
+}
