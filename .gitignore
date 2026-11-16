@@ -3,3 +3,8 @@ node_modules/
 __pycache__/
 playwright-report/
 test-results/
+.next/
+out/
+public/
+next-env.d.ts
+*.tsbuildinfo
