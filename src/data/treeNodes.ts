@@ -1,6 +1,5 @@
 import type { Language } from "../i18n/site";
 
-export type Point = readonly [number, number];
 export type NodeId = "nutrition" | "training" | "ai" | "progress" | "rhythm";
 type Localized = {
   title: string;
@@ -10,22 +9,16 @@ type Localized = {
 };
 export type TreeNode = {
   id: NodeId;
-  parentId: "trunk";
-  childNodes: readonly string[];
   route: string;
   guide?: string;
-  geometry: { join: Point; bend: Point; anchor: Point };
   text: Record<Language, Localized>;
 };
 
 export const treeNodes: readonly TreeNode[] = [
   {
     id: "nutrition",
-    parentId: "trunk",
     route: "features/nutrition",
     guide: "guide-nutrition",
-    childNodes: ["meal", "barcode", "search", "label", "cycling"],
-    geometry: { join: [498, 470], bend: [365, 275], anchor: [207, 187] },
     text: {
       ar: {
         title: "التغذية",
@@ -55,11 +48,8 @@ export const treeNodes: readonly TreeNode[] = [
   },
   {
     id: "training",
-    parentId: "trunk",
     route: "features/training",
     guide: "guide-workouts",
-    childNodes: ["plan", "performance", "fatigue", "comparison"],
-    geometry: { join: [513, 417], bend: [668, 240], anchor: [799, 164] },
     text: {
       ar: {
         title: "التمارين",
@@ -87,11 +77,8 @@ export const treeNodes: readonly TreeNode[] = [
   },
   {
     id: "ai",
-    parentId: "trunk",
     route: "features/ai",
     guide: "note-chat-start",
-    childNodes: ["chat", "import", "edit"],
-    geometry: { join: [514, 474], bend: [731, 386], anchor: [886, 336] },
     text: {
       ar: {
         title: "أثر شات",
@@ -119,11 +106,8 @@ export const treeNodes: readonly TreeNode[] = [
   },
   {
     id: "progress",
-    parentId: "trunk",
     route: "features/progress",
     guide: "guide-progress",
-    childNodes: ["progress"],
-    geometry: { join: [492, 526], bend: [305, 401], anchor: [149, 362] },
     text: {
       ar: {
         title: "التقدّم",
@@ -151,10 +135,7 @@ export const treeNodes: readonly TreeNode[] = [
   },
   {
     id: "rhythm",
-    parentId: "trunk",
     route: "features/rhythm",
-    childNodes: ["fasting", "day"],
-    geometry: { join: [504, 570], bend: [678, 518], anchor: [820, 504] },
     text: {
       ar: {
         title: "على وقتك",

@@ -15,10 +15,10 @@ try {
     await page.addStyleTag({
       content: `
       .site-bar, .site-foot, .scene-actions, .explore-hint { display: none; }
-      .growth-scene { height: 630px; min-height: unset; }
-      .growth-scene::before { opacity: .065; }
-      .growth-field { align-self: center; }
-      .growth-scene h1 { font-size: 68px; }
+      .orbital-scene { --stage-height: 630px; height: 630px; }
+      .sky-toggle { display: none; }
+      .orbit-intro { padding-top: 240px; }
+      .orbit-intro h1 { font-size: 54px; }
     `,
     });
     await page.evaluate(

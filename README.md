@@ -14,9 +14,9 @@ python3 -m http.server 61543 --bind 127.0.0.1 --directory out
 
 ## أين تعدّل
 
-- `src/data/featureStories.ts` يجمع تفاصيل المزايا التي أكّدها صاحب المنتج. `src/data/treeNodes.ts` يربط عناوين الفروع وخطوات الميزات ومساراتها وإحداثياتها. النصوص العامة للغتين في `src/i18n/site.ts`.
-- `src/engine/geometry/tree.ts` يحسب مسارات Bézier مرة واحدة ببذرة ثابتة. `src/engine/motion/` يضبط حالة المشهد والكاميرا. `src/engine/rendering/treeCanvas.ts` يدير Canvas ودورة رسم واحدة تتوقف عند السكون أو اختفاء المشهد.
-- `src/components/scene/` يربط المشهد بعناوين وروابط HTML. يرسم SVG الشجرة الأساسية عند تعذّر Canvas، وتعمل روابطه العادية مع تعطيل JavaScript.
+- `src/data/featureStories.ts` يجمع تفاصيل المزايا التي أكّدها صاحب المنتج. `src/data/treeNodes.ts` يربط عناوين الفروع وخطوات الميزات ومساراتها. النصوص العامة للغتين في `src/i18n/site.ts`.
+- `scripts/render_space_art.mjs` يرسم الشجرة البلورية وصور المزايا في `assets/space/`. يمكن إعادة توليدهما بـ `node scripts/render_space_art.mjs`.
+- `src/components/scene/` يربط الشجرة والأغصان بروابط HTML. يحتوي `src/styles/orbital-scene.css` على حركة الكاميرا والسماء وظهور الصور. يمكن إيقاف حركة السماء، ويظل دليل النصوص متاحًا عند تعطيل JavaScript.
 - `src/components/features/` يجمع رسوم المفاهيم التفاعلية وصور الوجبات المرسومة بـCSS وأمثلة التمارين. يحتفظ `content/{ar,en}/feature-guide.json` بدليل الاستخدام. تُوسم الرسوم باعتبارها توضيحات للمفهوم. تظهر الشروح بحركة كتابة تدعم العربية المتصلة وتخفيف الحركة.
 - `src/app/` يحتوي الصفحات والبيانات الوصفية وخريطة الموقع. `src/styles/growth.css` يحتوي الهوية والتخطيط واستجابة الجوال وتقليل الحركة. صور المشاركة في `assets/social/growth-*.jpg`، ويمكن إعادة إنشائها بتشغيل `node scripts/render_growth_social.mjs` أثناء المعاينة.
 

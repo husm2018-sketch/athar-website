@@ -75,6 +75,22 @@ async function main() {
       await page.goto(url(lang + "/"));
       await page.waitForSelector('[data-phase="overview"]');
       await inspect(page);
+      const tree = page.locator(".tree-silhouette img");
+      assert(
+        await tree.evaluate((img) => img.complete && img.naturalWidth > 0),
+      );
+      if (lang === "ar") {
+        const sky = page.locator(".sky-toggle");
+        await sky.click();
+        assert.equal(
+          await page
+            .locator(".meteor-field i")
+            .first()
+            .evaluate((el) => getComputedStyle(el).animationPlayState),
+          "paused",
+        );
+        await sky.click();
+      }
       const before = documents.length;
       const originalPath = new URL(page.url()).pathname;
       for (const [group, stories] of Object.entries(groups)) {
@@ -84,9 +100,34 @@ async function main() {
         await link.click();
         await page.waitForSelector(`[data-active="${group}"] .subbranch-node`);
         await fit(page);
+        if (group === "nutrition") {
+          const camera = page.locator(".orbit-camera");
+          await page.waitForFunction(() => {
+            const matrix = new DOMMatrix(
+              getComputedStyle(
+                document.querySelector(".orbit-camera"),
+              ).transform,
+            );
+            return matrix.m41 < -100 && matrix.a > 1.08;
+          });
+          assert(
+            (await camera.evaluate((el) => el.getBoundingClientRect().x)) < 0,
+          );
+          assert.match(
+            await page
+              .locator('[data-story="label"] .crystal-image')
+              .evaluate((el) => getComputedStyle(el).filter),
+            /blur\(2px\)/,
+          );
+        }
         for (const story of stories) {
           await page.locator(`[data-story="${story}"]`).hover();
           await page.locator(`.art-${story}`).waitFor();
+          await page
+            .locator(
+              `[data-story="${story}"][data-preview="true"] .crystal-annotation .typed-ink`,
+            )
+            .waitFor();
           await page.locator(`[data-story="${story}"]`).click();
           assert.equal(new URL(page.url()).hash, `#${group}/${story}`);
           if (story === "cycling") {
@@ -128,7 +169,14 @@ async function main() {
         before,
         "Exploration navigated to another document",
       );
-      assert.equal(await page.locator('main img[src*=".webp"]').count(), 0);
+      assert.equal(
+        await page
+          .locator(
+            'main img[src*="nutrition.webp"], main img[src*="workouts.webp"], main img[src*="progress.webp"]',
+          )
+          .count(),
+        0,
+      );
       await page.goBack();
       await page.waitForSelector(".art-fasting");
       await page.goForward();
@@ -139,6 +187,12 @@ async function main() {
       await page.locator('[data-node="nutrition"]').focus();
       await page.keyboard.press("Enter");
       await page.locator(".art-meal").waitFor();
+      assert.equal(
+        await page.evaluate(() =>
+          document.activeElement?.getAttribute("data-story"),
+        ),
+        "meal",
+      );
     }
     await page.locator("[data-scene-language]").click();
     await page.waitForSelector('[data-active="nutrition"]');

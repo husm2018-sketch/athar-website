@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "../../styles/growth.css";
+import "../../styles/orbital-scene.css";
 
 export function generateStaticParams() {
   return languages.map((lang) => ({ lang }));

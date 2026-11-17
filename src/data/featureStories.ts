@@ -241,3 +241,84 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
     ),
   ],
 };
+
+export const storyArtIndex: readonly Artwork[] = [
+  "meal",
+  "barcode",
+  "search",
+  "label",
+  "cycling",
+  "plan",
+  "performance",
+  "fatigue",
+  "comparison",
+  "chat",
+  "import",
+  "edit",
+  "progress",
+  "fasting",
+  "day",
+];
+
+export const crystalCaptions: Record<Artwork, Record<Language, string>> = {
+  meal: {
+    ar: "تقدير السعرات من صورة وجبتك.",
+    en: "Estimate a meal from its photo.",
+  },
+  barcode: {
+    ar: "الباركود يوصلك لمعلومات المنتج.",
+    en: "Find nutrition from the barcode.",
+  },
+  search: {
+    ar: "ابحث باسم الوجبة أو المنتج.",
+    en: "Look up a meal or product.",
+  },
+  label: {
+    ar: "أثر يقرأ القيم من صورة الملصق.",
+    en: "Read nutrition from the label photo.",
+  },
+  cycling: {
+    ar: "وزّع هدفك الأسبوعي بين الأيام.",
+    en: "Spread your weekly target across days.",
+  },
+  plan: {
+    ar: "رتّب تمارينك وسجّل مجموعاتك.",
+    en: "Plan your workouts and log your sets.",
+  },
+  performance: {
+    ar: "تابع الوزن والعدات والفوليوم.",
+    en: "Track weight, reps and volume.",
+  },
+  fatigue: {
+    ar: "قارن المجموعات بأدائك في الأولى.",
+    en: "Compare later sets with your first.",
+  },
+  comparison: {
+    ar: "اختر المقارنة حسب التمرين أو اليوم.",
+    en: "Compare by exercise or by training day.",
+  },
+  chat: {
+    ar: "اسأل أثر أو أرفق صورة في الشات.",
+    en: "Ask Athar or attach an image in chat.",
+  },
+  import: {
+    ar: "حوّل صورة أو ملف إلى خطة تمرين.",
+    en: "Turn an image or file into a routine.",
+  },
+  edit: {
+    ar: "اطلب من أثر تعديل خطتك.",
+    en: "Ask Athar to edit your routine.",
+  },
+  progress: {
+    ar: "راجع تغيّر قياساتك وأدائك مع الوقت.",
+    en: "See how your measurements and workouts change.",
+  },
+  fasting: {
+    ar: "حدّد مدة الصيام وتابع ساعاتها.",
+    en: "Set and track your fasting window.",
+  },
+  day: {
+    ar: "اختر متى تبدأ حسابات يومك.",
+    en: "Choose when your daily totals reset.",
+  },
+};
