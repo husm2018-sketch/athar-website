@@ -1,0 +1,4 @@
+GSAP and ScrollTrigger 3.13.0
+Copyright 2025 GreenSock, Inc. All rights reserved.
+License: https://gsap.com/standard-license/
+Original copyright and license notices are retained in both distribution files.

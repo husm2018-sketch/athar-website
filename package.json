@@ -1,0 +1,12 @@
+{
+  "name": "athar-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static bilingual Athar website. Node is used only for browser verification.",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "check": "python3 scripts/verify_site.py && node --check script.js && node --check story.js && node --check scene-renderer.js && node --check eclipse-scene.js",
+    "test:browser": "node scripts/verify_browser.cjs"
+  },
+  "devDependencies": { "playwright": "1.65.0" }
+}
