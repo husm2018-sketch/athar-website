@@ -24,6 +24,10 @@ export default async function Layout({
   const { lang } = await params;
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+      <head>
+        <meta name="color-scheme" content="only dark" />
+        <meta name="darkreader-lock" />
+      </head>
       <body>{children}</body>
     </html>
   );

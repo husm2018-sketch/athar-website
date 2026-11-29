@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  useCallback,
+  useLayoutEffect,
   useEffect,
   useRef,
   useState,
@@ -9,21 +11,17 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
+import crown from "../../../assets/space/botanical-tree.webp";
+import meadow from "../../../assets/space/botanical-ground.webp";
 import { treeNodes, type NodeId } from "../../data/treeNodes";
-import { featureStories, type Story } from "../../data/featureStories";
+import { featureStories } from "../../data/featureStories";
 import { copy, href, type Language } from "../../i18n/site";
-import { FeatureArtwork } from "../features/FeatureArtwork";
-import { TypedText } from "../features/TypedText";
 import { BranchCanopy } from "./BranchCanopy";
 import { SpaceBackdrop } from "./SpaceBackdrop";
-
-const rootPositions: Record<NodeId, { x: number; y: number }> = {
-  nutrition: { x: 36, y: 38 },
-  training: { x: 65, y: 30 },
-  ai: { x: 34, y: 55 },
-  progress: { x: 64, y: 49 },
-  rhythm: { x: 60, y: 63 },
-};
+import { ports, groundLine } from "./botanicalGeometry";
+import { RootResources } from "./RootResources";
+import { IntroBough } from "./IntroBough";
+import { StoryViewer } from "./StoryViewer";
 
 function readSelection(initial: NodeId | null) {
   const [raw, topic] = location.hash.slice(1).split("/");
@@ -34,7 +32,7 @@ function readSelection(initial: NodeId | null) {
     "day-start": { group: "rhythm", topic: "day" },
   };
   if (Object.hasOwn(aliases, raw)) return aliases[raw];
-  if (raw === "overview") return { group: null, topic: "" };
+  if (raw === "overview" || raw === "roots") return { group: null, topic: "" };
   const group = treeNodes.find((node) => node.id === raw)?.id ?? initial;
   return {
     group,
@@ -58,25 +56,71 @@ export function GrowthScene({
   const [selection, setSelection] = useState<{
     group: NodeId | null;
     topic: string;
-  }>({ group: initial, topic: "" });
-  const [preview, setPreview] = useState<Story | null>(null);
-  const [motionPaused, setMotionPaused] = useState(false);
-  const heading = useRef<HTMLHeadingElement>(null);
+    branch: NodeId | null;
+  }>({ group: initial, topic: "", branch: initial });
+  const [viewerSource, setViewerSource] = useState<HTMLElement | null>(null);
   const treeNav = useRef<HTMLElement>(null);
   const camera = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const lastGroup = useRef<NodeId | null>(null);
-  const focusNext = useRef<"heading" | "branch" | "tree" | null>(null);
+  const focusNext = useRef<"branch" | "tree" | null>(null);
   const active = selection.group;
+  const branch = selection.branch;
+  const returning = branch !== null && branch !== active;
   const node = treeNodes.find((item) => item.id === active);
   const stories = active ? featureStories[active] : [];
   const selected = stories.find((item) => item.id === selection.topic);
-  const current = preview ?? selected ?? stories[0];
   const ar = lang === "ar";
+  const port = active ? ports[active] : null;
+
+  const changeSelection = useCallback((next: { group: NodeId | null; topic: string }) => {
+    // Keep the bough mounted until it folds back into its attachment point.
+    setSelection(previous => ({ ...next, branch: previous.branch ?? next.group }));
+  }, []);
+
+  const finishReturn = useCallback(() => {
+    setSelection(previous => ({ ...previous, branch: previous.group }));
+  }, []);
+
+  const closeViewer = useCallback(() => {
+    setSelection(previous => ({ ...previous, topic: "" }));
+    if (history.state?.atharViewer) history.back();
+    else history.replaceState(null, "", `#${active ?? "overview"}`);
+  }, [active]);
+
+  useLayoutEffect(() => {
+    const viewport = stage.current;
+    const world = camera.current;
+    if (!viewport || !world) return;
+    function frame() {
+      if (!viewport || !world) return;
+      const { width, height } = viewport.getBoundingClientRect();
+      const mobile = width < 761;
+      const scale = port
+        ? Math.min((width - (mobile ? 30 : 100)) / (mobile ? 820 : 1340), height / 850)
+        : Math.min((width - 24) / 720, height / 900);
+      const cx = port ? port.x + port.side * (mobile ? 310 : 245) : 700;
+      const cy = port ? port.y - (mobile ? 155 : 105) : 450;
+      viewport.closest<HTMLElement>(".orbital-scene")?.style.setProperty("--root-top", `${height / 2 + (groundLine - cy) * scale}px`);
+      world.style.setProperty("--world-scale", String(scale));
+      world.style.setProperty("--world-x", `${-cx * scale}px`);
+      world.style.setProperty("--world-y", `${-cy * scale}px`);
+      world.style.setProperty("--label-size", `${Math.max(18, 12 / scale)}px`);
+    }
+    frame();
+    if (!world.dataset.ready) {
+      world.getBoundingClientRect();
+      world.dataset.ready = "true";
+    }
+    const observer = new ResizeObserver(frame);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [port]);
 
   useEffect(() => {
     function restore() {
-      setSelection(readSelection(initial));
-      setPreview(null);
+      setViewerSource(null);
+      changeSelection(readSelection(initial));
     }
     if (location.hash) restore();
     window.addEventListener("popstate", restore);
@@ -85,7 +129,7 @@ export function GrowthScene({
       window.removeEventListener("popstate", restore);
       window.removeEventListener("hashchange", restore);
     };
-  }, [initial]);
+  }, [initial, changeSelection]);
 
   useEffect(() => {
     document.title = node
@@ -94,12 +138,13 @@ export function GrowthScene({
     const link = document.querySelector<HTMLAnchorElement>(
       "[data-scene-language]",
     );
-    if (link)
-      link.href = href(
-        `${lang === "ar" ? "en" : "ar"}/#${active ?? "overview"}${selection.topic ? "/" + selection.topic : ""}`,
-      );
-    if (focusNext.current === "heading")
-      heading.current?.focus({ preventScroll: true });
+    if (link) {
+      const target = !active && location.hash.startsWith("#roots/")
+        ? location.hash
+        : `#${active ?? "overview"}${selection.topic ? "/" + selection.topic : ""}`;
+      link.href = href(`${lang === "ar" ? "en" : "ar"}/${target}`);
+    }
+    if (focusNext.current === "branch" && branch !== active) return;
     if (focusNext.current === "branch")
       camera.current
         ?.querySelector<HTMLElement>("[data-story]")
@@ -109,7 +154,7 @@ export function GrowthScene({
         ?.querySelector<HTMLElement>(`[data-node="${lastGroup.current}"]`)
         ?.focus({ preventScroll: true });
     focusNext.current = null;
-  }, [active, node, lang, selection.topic, t.brand, t.tagline]);
+  }, [active, branch, node, lang, selection.topic, t.brand, t.tagline]);
 
   function select(
     event: MouseEvent<HTMLAnchorElement>,
@@ -125,14 +170,16 @@ export function GrowthScene({
     )
       return;
     event.preventDefault();
+    if (group === active && !topic) group = null;
+    setViewerSource(topic ? event.currentTarget.querySelector<HTMLElement>(".crystal-image") : null);
     const target = `#${group ?? "overview"}${topic ? "/" + topic : ""}`;
-    if (location.hash !== target) history.pushState(null, "", target);
+    if (location.hash !== target) history.pushState({ atharViewer: Boolean(topic) }, "", target);
     if (group) lastGroup.current = group;
+    else if (active) lastGroup.current = active;
     if (!group) focusNext.current = "tree";
     else if (group !== active)
-      focusNext.current = event.detail === 0 ? "branch" : "heading";
-    setSelection({ group, topic });
-    setPreview(null);
+      focusNext.current = event.detail === 0 ? "branch" : null;
+    changeSelection({ group, topic });
   }
 
   return (
@@ -140,22 +187,26 @@ export function GrowthScene({
       className="orbital-scene"
       data-active={active ?? ""}
       data-tone={active ?? "overview"}
-      data-paused={motionPaused}
+      data-side={port?.side ?? 0}
+      data-returning={returning}
       style={
         {
-          "--crystal-sheet": `url("${href("assets/space/crystal-stories.webp")}")`,
+          "--ground-line": `${groundLine}px`,
+          "--ground-art": `url("${meadow.src}")`,
         } as CSSProperties
       }
     >
+      {active && node && <h1 className="scene-reader-title">{node.text[lang].title}</h1>}
       <SpaceBackdrop />
-      <div className="orbit-stage" data-phase={active ? "detail" : "overview"}>
+      <div className="orbit-stage" ref={stage} data-phase={active ? "detail" : "overview"}>
         <div className="orbit-camera" ref={camera}>
+          <div className="space-ground" aria-hidden="true" />
           <div className="tree-silhouette">
             <Image
               className="growth-fallback"
-              src={href("assets/space/crystal-tree.webp")}
-              width={840}
-              height={1000}
+              src={crown}
+              width={2800}
+              height={1800}
               alt=""
               priority
             />
@@ -164,58 +215,42 @@ export function GrowthScene({
             className="tree-links tree-roots"
             ref={treeNav}
             aria-label={t.branches}
-            hidden={active !== null}
           >
             {treeNodes.map((item) => (
               <a
                 key={item.id}
                 className="tree-link"
+                hidden={branch !== null && branch !== item.id}
+                data-side={ports[item.id].side}
+                aria-current={active === item.id ? "true" : undefined}
                 data-node={item.id}
-                href={`#${item.id}`}
+                href={`#${active === item.id ? "overview" : item.id}`}
+                aria-expanded={active === item.id}
                 style={
                   {
-                    "--x": `${rootPositions[item.id].x}%`,
-                    "--y": `${rootPositions[item.id].y}%`,
+                    left: ports[item.id].x + ports[item.id].side * 76,
+                    top: ports[item.id].y - 16,
                   } as CSSProperties
                 }
                 onClick={(event) => select(event, item.id)}
               >
-                <span className="root-point" aria-hidden="true" />
                 <span>{item.text[lang].title}</span>
               </a>
             ))}
           </nav>
-          {active && (
+          {branch && (
             <BranchCanopy
-              key={active}
-              group={active}
+              key={branch}
+              group={branch}
+              expanded={!returning}
+              onCollapsed={finishReturn}
               lang={lang}
-              stories={stories}
-              selected={selected}
-              preview={preview}
-              onPreview={setPreview}
+              stories={featureStories[branch]}
+              selected={returning ? undefined : selected}
               onSelect={select}
             />
           )}
         </div>
-        {active && (
-          <nav
-            dir={ar ? "rtl" : "ltr"}
-            className="section-switcher"
-            aria-label={t.branches}
-          >
-            {treeNodes.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                aria-current={active === item.id ? "true" : undefined}
-                onClick={(event) => select(event, item.id)}
-              >
-                {item.text[lang].title}
-              </a>
-            ))}
-          </nav>
-        )}
         {active && (
           <a
             className="back-link"
@@ -225,40 +260,15 @@ export function GrowthScene({
             ↶ {t.back}
           </a>
         )}
-        <button
-          type="button"
-          className="sky-toggle"
-          onClick={() => setMotionPaused(!motionPaused)}
-        >
-          {motionPaused
-            ? ar
-              ? "تشغيل حركة السماء"
-              : "Resume sky motion"
-            : ar
-              ? "إيقاف حركة السماء"
-              : "Pause sky motion"}
-        </button>
       </div>
-      {active && node && current ? (
-        <div dir={ar ? "rtl" : "ltr"} className="orbit-panel">
-          <h1 ref={heading} tabIndex={-1} className="orbit-heading">
-            {node.text[lang].title}
-          </h1>
-          <div className="orbit-story" key={current.id}>
-            <h2>
-              <TypedText text={current.text[lang].title} />
-            </h2>
-            <p className="orbit-description">
-              <TypedText text={current.text[lang].description} />
-            </p>
-            <FeatureArtwork kind={current.id} lang={lang} />
-          </div>
-        </div>
-      ) : (
+      {!active && (
         <div dir={ar ? "rtl" : "ltr"} className="orbit-intro">
           {landing}
         </div>
       )}
+      {!active && !returning && <IntroBough />}
+      {selected && !returning && <StoryViewer key={selected.id} story={selected} lang={lang} source={viewerSource} onClose={closeViewer} />}
+      <RootResources lang={lang} group={active} />
       <noscript>
         <div dir={ar ? "rtl" : "ltr"} className="static-explorer">
           {treeNodes.map((group) => (

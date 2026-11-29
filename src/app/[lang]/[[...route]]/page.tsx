@@ -287,7 +287,7 @@ export default async function Page({ params }: Props) {
           <Download lang={lang} />
         )}
       </main>
-      <Footer lang={lang} />
+      {!isScene(path) && <Footer lang={lang} />}
     </>
   );
 }

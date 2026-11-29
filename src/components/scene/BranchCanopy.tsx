@@ -1,158 +1,100 @@
-import type { CSSProperties, MouseEvent } from "react";
-import {
-  crystalCaptions,
-  storyArtIndex,
-  type Story,
-} from "../../data/featureStories";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import Image from "next/image";
+import leaves from "../../../assets/space/botanical-leaves.webp";
+import goldLeaves from "../../../assets/space/botanical-gold-leaves.webp";
+import { type Story } from "../../data/featureStories";
 import type { NodeId } from "../../data/treeNodes";
-import type { Language } from "../../i18n/site";
-import { TypedText } from "../features/TypedText";
+import { href, type Language } from "../../i18n/site";
+import { branchPoint, ports, stemPath, storyPoint, toWorld } from "./botanicalGeometry";
 
-type Point = readonly [number, number];
-
-const desktop: readonly Point[] = [
-  [608, 301],
-  [688, 228],
-  [776, 185],
-  [865, 212],
-  [947, 278],
+// Fixed asymmetric clusters keep the same silhouette while the clock reverses.
+const clusters = [
+  [.045, 45, -12], [.073, 61, 6], [.096, 41, -23], [.14, 32, 4],
+  [.21, 53, -9], [.236, 46, -25], [.263, 31, 4], [.296, 48, -6],
+  [.35, 24, 5], [.411, 39, -18], [.436, 48, -6], [.49, 25, 4],
+  [.586, 33, -15], [.604, 26, 3], [.632, 21, -8], [.745, 28, -14],
+  [.769, 21, 3], [.852, 16, 2], [.918, 12, -6], [.957, 9, -1],
 ];
-const mobile: readonly Point[] = [
-  [655, 254],
-  [911, 229],
-  [664, 410],
-  [915, 383],
-  [732, 559],
-];
-const origin: Point = [518, 403];
 
-function GrowingBranch({
-  points,
-  stories,
-}: {
-  points: readonly Point[];
-  stories: readonly Story[];
-}) {
-  const [tipX, tipY] = points[stories.length - 1];
-  const edge = tipX - 24;
-  const middleY = tipY + 16;
-  const main = `M${origin.join(" ")} Q${origin[0] + 44} ${origin[1] - 54} ${edge} ${middleY}`;
+function GrowingBranch({ group, stories, growth }: { group: NodeId; stories: readonly Story[]; growth: number }) {
+  const port = ports[group];
   return (
-    <>
-      <path className="branch-stem-glow" pathLength="1" d={main} />
-      <path className="branch-stem" pathLength="1" d={main} />
-      {stories.map(({ id }, index) => {
-        const [x, y] = points[index];
-        const t = (index + 1) / (stories.length + 1);
-        const startX =
-          (1 - t) ** 2 * origin[0] +
-          2 * t * (1 - t) * (origin[0] + 44) +
-          t * t * edge;
-        const startY =
-          (1 - t) ** 2 * origin[1] +
-          2 * t * (1 - t) * (origin[1] - 54) +
-          t * t * middleY;
-        const offshoot = `M${startX} ${startY} C${startX + 28} ${startY - 16} ${x - 31} ${y + 20} ${x} ${y}`;
-        return (
-          <g
-            key={id}
-            style={
-              { "--branch-delay": `${160 + index * 105}ms` } as CSSProperties
-            }
-          >
-            <path className="branch-glow" pathLength="1" d={offshoot} />
-            <path className="growing-limb" pathLength="1" d={offshoot} />
-            <path
-              className="twig-glass"
-              d={`M${x - 26} ${y + 20} q4 -19 24 -22 q-2 13 -24 22 M${x - 18} ${y + 15} q13 -3 25 6 q-14 6 -25 -6`}
-            />
-            <circle cx={x} cy={y} r="4" />
-          </g>
-        );
-      })}
-    </>
+    <svg viewBox="0 0 1400 900" className="botanical-bough" aria-hidden="true">
+      <g transform={`translate(${port.x} ${port.y}) scale(${port.side} 1)`}>
+        <path className="living-stem" d={stemPath(growth)} />
+        {clusters.map(([t, size, lift], i) => {
+          const point = branchPoint(Math.min(t, growth));
+          const unfurl = Math.min(1, Math.max(0, (growth - t + .055) / .09));
+          const lean = Math.sin(i * 5.1) * 17;
+          return <g key={t} transform={`translate(${point.x} ${point.y}) scale(${unfurl})`}>
+            <path className="living-twig" d={`M0 0 q${lean*.3} ${lift*.7} ${lean} ${lift}`} />
+            <image className="living-leaves" href={(i % 4 === 1 || i % 7 === 3 ? goldLeaves : leaves).src}
+              x={lean-size*.48} y={lift-size*.45} width={size} height={size*.74}
+              transform={`rotate(${lean} ${lean} ${lift})`} />
+          </g>;
+        })}
+        {stories.map((story, i) => {
+          const {base, tip, unfold} = storyPoint(i, stories.length, growth);
+          return <path key={story.id} className="living-twig" d={`M${base.x} ${base.y} Q${base.x+7*unfold} ${tip.y+18*unfold} ${tip.x} ${tip.y}`} />;
+        })}
+      </g>
+    </svg>
   );
 }
 
-export function BranchCanopy({
-  group,
-  lang,
-  stories,
-  selected,
-  preview,
-  onPreview,
-  onSelect,
-}: {
+export function BranchCanopy({ group, expanded, onCollapsed, lang, stories, selected, onSelect }: {
   group: NodeId;
+  expanded: boolean;
+  onCollapsed: () => void;
   lang: Language;
   stories: readonly Story[];
   selected: Story | undefined;
-  preview: Story | null;
-  onPreview: (story: Story | null) => void;
-  onSelect: (
-    event: MouseEvent<HTMLAnchorElement>,
-    group: NodeId,
-    topic: string,
-  ) => void;
+  onSelect: (event: MouseEvent<HTMLAnchorElement>, group: NodeId, topic: string) => void;
 }) {
-  const activeArt = preview ?? selected;
+  const clock = useRef(0);
+  const [growth, setGrowth] = useState(0);
+  useLayoutEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let last = performance.now();
+    function advance(now: number) {
+      const target = expanded ? 1 : 0;
+      const step = (now-last) / (expanded ? 1250 : 860);
+      last = now;
+      const t = reduced.matches ? target : Math.max(0, Math.min(1, clock.current + (expanded ? step : -step)));
+      clock.current = t;
+      setGrowth(t*t*(3-2*t));
+      if (t !== target) frame = requestAnimationFrame(advance);
+      else if (!expanded) onCollapsed();
+    }
+    frame = requestAnimationFrame(advance);
+    return () => cancelAnimationFrame(frame);
+  }, [expanded, onCollapsed]);
+
   return (
-    <div className="branch-canopy">
-      <svg
-        viewBox="0 0 1000 650"
-        preserveAspectRatio="none"
-        className="continuing-trunk"
-        aria-hidden="true"
-      >
-        <g className="desktop-branches">
-          <GrowingBranch points={desktop} stories={stories} />
-        </g>
-        <g className="mobile-branches">
-          <GrowingBranch points={mobile} stories={stories} />
-        </g>
-      </svg>
+    <div className="branch-canopy" data-expanded={expanded} inert={!expanded} aria-hidden={!expanded || undefined}>
+      <GrowingBranch group={group} stories={stories} growth={growth} />
       {stories.map((story, index) => {
-        const artIndex = storyArtIndex.indexOf(story.id);
+        const {tip, unfold} = storyPoint(index, stories.length, growth);
+        const point = toWorld(group, tip);
         return (
-          <a
-            key={story.id}
-            className="subbranch-node"
-            data-story={story.id}
-            data-preview={activeArt === story ? "true" : undefined}
-            href={`#${group}/${story.id}`}
-            aria-current={selected === story ? "true" : undefined}
-            style={
-              {
-                "--x": `${desktop[index][0] / 10}%`,
-                "--y": `${desktop[index][1] / 6.5}%`,
-                "--mobile-x": `${mobile[index][0] / 10}%`,
-                "--mobile-y": `${mobile[index][1] / 6.5}%`,
-                "--branch-delay": `${160 + index * 105}ms`,
-                "--tile-x": `${(artIndex % 5) * 25}%`,
-                "--tile-y": `${Math.floor(artIndex / 5) * 50}%`,
-              } as CSSProperties
-            }
-            onPointerEnter={(event) => {
-              if (event.pointerType !== "touch") onPreview(story);
-            }}
-            onPointerLeave={() => onPreview(null)}
-            onFocus={() => onPreview(story)}
-            onBlur={() => onPreview(null)}
-            onClick={(event) => onSelect(event, group, story.id)}
-          >
-            <span className="crystal-image" aria-hidden="true" />
-            <span className="crystal-title">
-              {activeArt === story ? (
-                <TypedText key={story.id} text={story.text[lang].title} />
-              ) : (
-                story.text[lang].title
-              )}
+          <a key={story.id} className="subbranch-node" data-story={story.id}
+            href={`#${group}/${story.id}`} aria-current={selected === story ? "true" : undefined}
+            aria-haspopup="dialog"
+            style={{ left: point.x, top: point.y, opacity: unfold, scale: String(unfold), "--photo-angle": `${index%2 ? 4 : -5}deg` } as CSSProperties}
+            onClick={(event) => onSelect(event, group, story.id)}>
+            <span className="crystal-image" aria-hidden="true">
+              <Image
+                className="branch-photo"
+                src={href(`assets/space/stories/${story.id}-${lang}.webp`)}
+                width={284}
+                height={245}
+                alt=""
+                loading="eager"
+                draggable={false}
+              />
             </span>
-            {activeArt === story && (
-              <span className="crystal-annotation" aria-hidden="true">
-                <TypedText text={crystalCaptions[story.id][lang]} />
-              </span>
-            )}
+            <span className="crystal-title">{story.text[lang].title}</span>
           </a>
         );
       })}

@@ -18,10 +18,6 @@ const files = [
   "support.html",
   "guidelines.html",
   "logo.png",
-  "styles.css",
-  "documents.css",
-  "marketing.css",
-  "script.js",
   "robots.txt",
 ];
 for (const file of files) await cp(file, `out/${file}`, { recursive: true });

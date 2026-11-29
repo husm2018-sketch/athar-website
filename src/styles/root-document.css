@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("./manrope-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: only dark;
+  --bg: #090a0b;
+  --surface: #ded1bb0b;
+  --raised: #ded1bb15;
+  --text: #e6e1e9;
+  --muted: #c5bccb;
+  --quiet: #bdb3c3;
+  --gold: #e8c875;
+  --gold-hover: #f4dea3;
+  --line: #c9bdad26;
+  --line-strong: #c9bdad57;
+  --gutter: clamp(20px, 4vw, 44px);
+  --font: "Manrope Variable", sans-serif;
+}
+html[lang="ar"] {
+  --font: "IBM Plex Sans Arabic", "Manrope Variable", sans-serif;
+}
+
+html, body, main {
+  background: transparent !important;
+  height: auto;
+  min-height: 0 !important;
+}
+:root:has(#main-content), body:has(#main-content), #main-content,
+#main-content :where(.container, .page-hero, .page-hero-inner, .content-section,
+  .pricing-hero, .subpage-header, .content-stack, .billing-details, .closing,
+  .legal-article, .legal-article section, .toc, .permission-steps, .permission-step, h1, h2, h3, p, ul, ol, li) {
+  background-color: transparent !important;
+}
+body > header, body > footer, .skip-link { display: none !important; }
+
+#main-content {
+  padding-block-start: 0;
+  color: var(--text) !important;
+}
+#main-content :where(.page-hero, .pricing-hero) {
+  padding-block: clamp(18px, 3vw, 32px) 26px;
+  margin-block-end: clamp(16px, 3vw, 32px);
+}
+#main-content h1 {
+  margin-block-end: 12px;
+  font-size: clamp(28px, 4.4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+html[lang="ar"] #main-content h1 {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+#main-content :where(h1, h2, h3, strong) { color: var(--text) !important; }
+#main-content :where(h2, h3) { font-weight: 500; }
+#main-content :where(p, li) { color: var(--muted) !important; }
+#main-content :where(.updated, .eyebrow, .toc-title, .inline-link, .legal-article a:not(.button), .content-section a:not(.button)) {
+  color: var(--gold) !important;
+}
+#main-content :is(.page-lead, .subpage-header > p:not(.eyebrow)) {
+  max-width: 62ch;
+  font-size: clamp(14px, 1.9vw, 16px);
+  line-height: 1.9;
+}
+#main-content .updated {
+  margin-block-end: 12px;
+  font-size: 12px;
+}

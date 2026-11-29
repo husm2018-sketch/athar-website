@@ -242,24 +242,6 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
   ],
 };
 
-export const storyArtIndex: readonly Artwork[] = [
-  "meal",
-  "barcode",
-  "search",
-  "label",
-  "cycling",
-  "plan",
-  "performance",
-  "fatigue",
-  "comparison",
-  "chat",
-  "import",
-  "edit",
-  "progress",
-  "fasting",
-  "day",
-];
-
 export const crystalCaptions: Record<Artwork, Record<Language, string>> = {
   meal: {
     ar: "تقدير السعرات من صورة وجبتك.",
