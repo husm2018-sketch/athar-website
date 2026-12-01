@@ -125,7 +125,7 @@ def site_shell(page, title, description, content, *, schema=None):
     schema = {'@context': 'https://schema.org', **schema, 'url': page.canonical(), 'inLanguage': page.lang}
     structured = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
     social = f'{ORIGIN}assets/social/athar-{page.lang}.png'
-    branding = f'<img src="{page.asset("athar-icon.webp")}" width="36" height="36" alt=""><span>{escape(d["brand"])}</span>'
+    branding = f'<img class="brand-mark" src="{page.asset("athar-mark.webp")}" width="38" height="38" alt=""><span>{escape(d["brand"])}</span>'
     utility_links = ''.join(f'<a href="{page.path(slug)}">{escape(d[slug])}</a>' for slug in UTILITIES)
     marketing = page.slug in MARKETING
     page_style = f'<link rel="stylesheet" href="{base}{"marketing" if marketing else "documents"}.css">'
@@ -155,8 +155,8 @@ def site_shell(page, title, description, content, *, schema=None):
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{escape(d['previewLabel'], quote=True)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="{page.asset('athar-icon.webp')}" type="image/webp">
-  <link rel="apple-touch-icon" href="{page.asset('athar-icon.png')}">
+  <link rel="icon" href="{page.asset('athar-favicon.png')}" type="image/png">
+  <link rel="apple-touch-icon" href="{page.asset('athar-favicon.png')}">
   <link rel="stylesheet" href="{page.asset('fonts/fonts.css')}">
   <link rel="stylesheet" href="{base}styles.css">
   {page_style}

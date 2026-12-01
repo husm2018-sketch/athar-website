@@ -1322,3 +1322,319 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+
+/* ---------- Additional interactive concepts ---------- */
+.art-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.art-button {
+  flex: none;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s var(--ease);
+}
+.art-button:hover { background: #e8c87526; }
+.art-button:active { transform: scale(.95); }
+
+/* Meal prep */
+.prep-boxes {
+  display: grid;
+  grid-template-columns: repeat(min(var(--count), 4), 1fr);
+  gap: 8px;
+  padding: 14px 0 10px;
+}
+.prep-boxes span {
+  position: relative;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #e8c87566;
+  background:
+    radial-gradient(circle at 30% 45%, #f1ead6 0 18%, transparent 19%),
+    radial-gradient(circle at 68% 50%, #d9a86a 0 20%, transparent 21%),
+    radial-gradient(circle at 48% 70%, #8fb68f 0 13%, transparent 14%),
+    #2a2f38;
+  animation: leaf-appear .35s both;
+  transition: opacity .35s, filter .35s, transform .35s var(--ease);
+}
+.prep-boxes span[data-eaten="true"] {
+  opacity: .28;
+  filter: grayscale(1);
+  transform: scale(.9);
+  background: #2a2f38;
+  border-style: dashed;
+}
+.prep-macros {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.prep-macros b { color: var(--text); font-weight: 600; margin-inline-start: 3px; }
+.prep-left { font-weight: 600; color: var(--text); }
+
+/* Scientific plan */
+.science-week {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  direction: ltr;
+  padding: 6px 4px 14px;
+}
+html[lang="ar"] .science-week { direction: rtl; }
+.science-week span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.science-week i {
+  width: 100%;
+  max-width: 30px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px dashed #c6c8d233;
+  transition: background .35s var(--ease), border-color .35s, height .35s var(--ease);
+  transition-delay: calc(var(--i) * 40ms);
+}
+.science-week span[data-on="true"] i {
+  height: 58px;
+  border: 1px solid var(--accent);
+  background: linear-gradient(#e9c18b, #a58655);
+  box-shadow: 0 6px 18px -8px #e8c875aa;
+}
+.science-week small { font-size: 10px; color: var(--muted); }
+.science-gauge { margin-bottom: 14px; }
+.gauge-track {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  background: #151d27;
+  border: 1px solid #c6c8d222;
+}
+.gauge-zone {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(10 / 24 * 100%);
+  width: calc(10 / 24 * 100%);
+  border-radius: 99px;
+  background: #e8c87540;
+  box-shadow: inset 0 0 0 1px #e8c87599;
+}
+.gauge-mark {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--at);
+  width: 16px;
+  height: 16px;
+  margin-inline-start: -8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #e8c87533;
+  transform: translateY(-50%);
+  transition: inset-inline-start .45s var(--ease);
+}
+.gauge-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.gauge-legend b { color: var(--accent); font-weight: 600; }
+
+/* Ghost metrics */
+.ghost-previous {
+  display: grid;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px dashed #c6c8d244;
+  border-radius: 16px;
+  background: #151d2766;
+  font-size: 11px;
+  color: var(--muted);
+  opacity: .85;
+}
+.ghost-previous small { color: #9da3ad; font-size: 10px; }
+.ghost-previous span { display: flex; justify-content: space-between; }
+.ghost-previous b { color: var(--text); font-weight: 600; }
+.ghost-now {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.ghost-now > div {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.ghost-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ghost-stepper strong {
+  min-width: 52px;
+  text-align: center;
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ghost-stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e8c87555;
+  background: #151d27;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s var(--ease);
+}
+.ghost-stepper button:hover { border-color: var(--accent); }
+.ghost-stepper button:active { transform: scale(.9); }
+.ghost-delta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--muted);
+  background: #151d2788;
+  transition: color .3s, background .3s;
+}
+.ghost-delta[data-trend="up"] { color: #a7dabb; background: #5c9d8922; }
+.ghost-delta[data-trend="down"] { color: #efbc9c; background: #b27f6c22; }
+.ghost-arrow { font-size: 15px; font-weight: 700; }
+
+/* Weight tracker */
+.weight-scene svg { width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.weight-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.weight-scene circle { fill: var(--accent); transition: cx .4s var(--ease), cy .4s var(--ease); }
+.weight-target {
+  stroke: #a7dabb;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  transition: y1 .3s, y2 .3s;
+}
+.weight-change {
+  display: block;
+  font-style: normal;
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+.weight-change[data-sign="down"] { color: #a7dabb; }
+.weight-change[data-sign="up"] { color: #efbc9c; }
+.weight-focus { max-width: 62%; }
+
+/* Daily steps */
+.steps-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.steps-side { min-width: 0; }
+.steps-ring {
+  position: relative;
+  flex: none;
+  width: min(132px, 42%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.steps-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.ring-track { fill: none; stroke: #151d27; stroke-width: 10; }
+.ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: var(--p) 1;
+  transition: stroke-dasharray .45s var(--ease), stroke .3s;
+}
+.steps-ring[data-reached="true"] .ring-fill { stroke: #a7dabb; }
+.steps-ring strong {
+  display: block;
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+.steps-ring small { font-size: 10px; color: var(--muted); }
+.steps-side {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.steps-side > span { color: var(--text); font-weight: 600; }
+.steps-side b { color: var(--accent); font-weight: 600; }
+.steps-week {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 56px;
+  direction: ltr;
+}
+html[lang="ar"] .steps-week { direction: rtl; }
+.steps-week i {
+  flex: 1;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(#b1c3ea, #748cae);
+  opacity: .7;
+  transition: height .4s var(--ease);
+}
+.steps-week i[data-today="true"] { background: linear-gradient(#e9c18b, #a58655); opacity: 1; }
+.steps-note { margin-top: 10px; font-size: 10.5px; color: var(--muted); text-align: center; }
+@media (max-width: 760px) {
+  .steps-main { gap: 12px; }
+  .weight-focus { max-width: 58%; }
+}
+
+/* The sprout mark sits directly on the page with no tile behind it. */
+.brand .brand-mark {
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px #e8c87533);
+  transition: filter .35s var(--ease), transform .35s var(--ease);
+}
+.brand:hover .brand-mark {
+  filter: drop-shadow(0 0 14px #e8c87566);
+  transform: rotate(-4deg) scale(1.04);
+}
+@media (max-width: 760px) {
+  .brand .brand-mark { width: 32px; height: 32px; }
+}

@@ -465,3 +465,19 @@ html[dir="rtl"] .icon-arrow {
     animation-duration: 0.18s;
   }
 }
+
+/* The sprout mark sits directly on the page with no tile behind it. */
+.brand .brand-mark {
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px #e8c87533);
+  transition: filter .35s ease, transform .35s ease;
+}
+.brand:hover .brand-mark {
+  filter: drop-shadow(0 0 14px #e8c87566);
+  transform: rotate(-4deg) scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand .brand-mark { transition: none; }
+}

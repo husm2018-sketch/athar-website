@@ -16,7 +16,12 @@ export type Artwork =
   | "edit"
   | "fasting"
   | "day"
-  | "progress";
+  | "progress"
+  | "mealprep"
+  | "science"
+  | "ghost"
+  | "weight"
+  | "steps";
 export type Story = {
   id: Artwork;
   text: Record<Language, { title: string; description: string; hint: string }>;
@@ -101,6 +106,19 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "Move the slider. Daily amounts change; the total stays fixed.",
       ],
     ),
+    story(
+      "mealprep",
+      [
+        "جهّز وجباتك",
+        "اطبخ كمية كبيرة مرة وحدة وقسّمها على وجبات جاهزة. أثر يحسب السعرات والماكروز لكل وجبة، وكل ما سجّلت وحدة ينقص المتبقي. وإذا خلصت، تقدر تعيد تعبئتها أو تعيد تقسيم الكمية المتبقية.",
+        "غيّر عدد الوجبات وسجّل وحدة.",
+      ],
+      [
+        "Meal prep",
+        "Batch cook once and divide it into ready-to-eat portions. Athar works out the calories and macros per portion, counts down as you log them, and lets you refill or repartition what’s left.",
+        "Change the portion count and log one.",
+      ],
+    ),
   ],
   training: [
     story(
@@ -153,6 +171,32 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "Choose your comparison",
         "Bench press on day 1 and day 3? Track by exercise to see your latest bench session across days, or by day to compare with the last time you trained day 3.",
         "Switch between exercise history and training-day history.",
+      ],
+    ),
+    story(
+      "science",
+      [
+        "خطة علمية",
+        "حدّد كم يوم تقدر تلتزم فيه بالأسبوع واختر مستواك، وأثر يجهّز لك خطة مبنية على مبادئ واضحة: تمرين العضلة مرتين بالأسبوع، ومن ١٠ إلى ٢٠ مجموعة صعبة لكل عضلة أسبوعيًا.",
+        "اختر عدد الأيام والمستوى.",
+      ],
+      [
+        "Scientific plan",
+        "Choose how many days a week you can commit to and your experience level. Athar sets up a plan around clear principles: each muscle twice a week, and 10–20 hard sets per muscle each week.",
+        "Pick your training days and level.",
+      ],
+    ),
+    story(
+      "ghost",
+      [
+        "جلستك السابقة قدامك",
+        "وأنت تسجّل المجموعة، يظهر لك أعلى وزن وأفضل مجموعة من الجلسة السابقة. تعرف وش تحتاج عشان تتجاوزها، وتشوف الفرق مباشرة.",
+        "غيّر الوزن أو العدات وقارن.",
+      ],
+      [
+        "Last session, in view",
+        "While you log a set, your top weight and best set from the previous session stay in view, so you know what it takes to beat them and see the difference right away.",
+        "Adjust weight or reps and compare.",
       ],
     ),
   ],
@@ -209,6 +253,32 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "See your consistency",
         "Revisit your weight, measurements, and workout performance. Your history makes it easier to see changes and understand your progress over time.",
         "A broader view of your progress.",
+      ],
+    ),
+    story(
+      "weight",
+      [
+        "متتبع الوزن",
+        "سجّل وزنك وشوف الفرق عن وزنك الابتدائي. حدّد وزنك المستهدف، وأثر يوضّح إذا كان تركيزك على النزول أو الزيادة أو الثبات.",
+        "حرّك الوزن المستهدف وسجّل وزن جديد.",
+      ],
+      [
+        "Weight tracker",
+        "Log your weight and see the change from your starting weight. Set a target, and Athar shows whether your focus is losing, gaining, or maintaining.",
+        "Move the target and log a new weight.",
+      ],
+    ),
+    story(
+      "steps",
+      [
+        "خطواتك اليومية",
+        "بعد موافقتك، يقرأ أثر عدد خطواتك فقط من Apple Health. تشوف خطوات اليوم وكم باقي على هدفك، ومتوسط خطواتك اليومي.",
+        "حرّك خطوات اليوم وشوف الهدف.",
+      ],
+      [
+        "Daily steps",
+        "With your permission, Athar reads only your step count from Apple Health. See today’s steps, how many remain to your goal, and your daily average.",
+        "Move today’s steps to see the goal.",
       ],
     ),
   ],
@@ -302,5 +372,25 @@ export const crystalCaptions: Record<Artwork, Record<Language, string>> = {
   day: {
     ar: "اختر متى تبدأ حسابات يومك.",
     en: "Choose when your daily totals reset.",
+  },
+  mealprep: {
+    ar: "قسّم طبختك على وجبات جاهزة.",
+    en: "Split one batch into ready portions.",
+  },
+  science: {
+    ar: "خطة حسب أيامك ومستواك.",
+    en: "A plan built on your days and level.",
+  },
+  ghost: {
+    ar: "أرقام الجلسة السابقة وقت التسجيل.",
+    en: "Previous-session numbers as you log.",
+  },
+  weight: {
+    ar: "تابع وزنك مقارنة بالبداية والهدف.",
+    en: "Track weight against start and target.",
+  },
+  steps: {
+    ar: "خطوات اليوم من Apple Health.",
+    en: "Today’s steps from Apple Health.",
   },
 };

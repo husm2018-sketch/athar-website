@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Artwork } from "../../data/featureStories";
 import type { Language } from "../../i18n/site";
 import { TypedText } from "./TypedText";
+import { ExtraArt, extraArtworks, extraWhispers, type ExtraArtwork } from "./MoreArtwork";
 
 export function FeatureArtwork({
   kind,
@@ -40,7 +41,10 @@ export function FeatureArtwork({
     );
   }
   let art;
-  if (kind === "meal") {
+  const extra = (extraArtworks as readonly string[]).includes(kind) ? (kind as ExtraArtwork) : null;
+  if (extra) {
+    art = <ExtraArt kind={extra} lang={lang} />;
+  } else if (kind === "meal") {
     art = (
       <div
         className="plate-scene"
@@ -391,7 +395,9 @@ export function FeatureArtwork({
         <div className="art-whisper" aria-hidden="true">
           <TypedText
             text={
-              kind === "meal"
+              extra
+                ? extraWhispers[extra][lang]
+                : kind === "meal"
                 ? label(
                     "وجبتك تتوزّع إلى سعرات وبروتين وكارب ودهون.",
                     "Your meal, broken down into calories and macros.",

@@ -6,10 +6,10 @@ const base = new URL(
 );
 const url = (path) => new URL(path, base).href;
 const groups = {
-  nutrition: ["meal", "barcode", "search", "label", "cycling"],
-  training: ["plan", "performance", "fatigue", "comparison"],
+  nutrition: ["meal", "barcode", "search", "label", "cycling", "mealprep"],
+  training: ["plan", "performance", "fatigue", "comparison", "science", "ghost"],
   ai: ["chat", "import", "edit"],
-  progress: ["progress"],
+  progress: ["progress", "weight", "steps"],
   rhythm: ["fasting", "day"],
 };
 
@@ -86,7 +86,7 @@ async function verifyBranchReturn(page) {
   await page.locator('[data-story="label"]').waitFor();
   await page.waitForTimeout(2100);
   assert(await page.locator(".branch-photo").evaluateAll(images =>
-    images.length === 5 && images.every(img => img.complete && img.naturalWidth > 0),
+    images.length === 6 && images.every(img => img.complete && img.naturalWidth > 0),
   ), "Every square must contain a loaded picture");
   const picture = page.locator('[data-story="label"] .branch-photo');
   const filter = () => picture.evaluate(el => getComputedStyle(el).filter);
@@ -345,10 +345,10 @@ async function main() {
     await staticPage.goto(url("ar/"));
     assert.equal(
       await staticPage.locator(".static-explorer article").count(),
-      15,
+      20,
     );
     console.log(
-      "PASS all 15 bilingual feature stories, same-document navigation, hover, history, keyboard, reload, sliders, comparison, axe, mobile layouts, reduced motion and fallbacks.",
+      "PASS all 20 bilingual feature stories, same-document navigation, hover, history, keyboard, reload, sliders, comparison, axe, mobile layouts, reduced motion and fallbacks.",
     );
   } finally {
     await browser.close();

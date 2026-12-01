@@ -35,41 +35,169 @@
 }
 .night-glow {
   background:
-    radial-gradient(ellipse at 48% 42%, #bbb09b0c, transparent 65%),
-    radial-gradient(ellipse at 82% 82%, #b2935108, transparent 60%),
-    #090a0b;
+    radial-gradient(120% 70% at 50% 108%, #3a2c1366 0%, #1d18102e 38%, transparent 64%),
+    radial-gradient(70% 55% at 50% 46%, #e8c8750e, transparent 70%),
+    radial-gradient(60% 50% at 12% 18%, #1b2a3a40, transparent 70%),
+    radial-gradient(55% 45% at 90% 8%, #2a223a38, transparent 70%),
+    linear-gradient(180deg, #05070c 0%, #0a0e16 34%, #0e1119 62%, #14120e 84%, #0a0a0b 100%);
 }
 .night-glow::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .12;
+  opacity: .14;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+.milky-way,
+.aurora,
+.aurora i,
+.horizon-mist,
+.firefly-field,
+.sky-vignette {
+  position: absolute;
+  pointer-events: none;
+}
+/* A soft diagonal band of light; the dust stars cluster along it. */
+.milky-way {
+  inset: -20% -10%;
+  background:
+    radial-gradient(closest-side, #d9cdb224, transparent),
+    linear-gradient(162deg, transparent 30%, #cbbfa612 42%, #e8d6aa22 49%, #b9c3d012 56%, transparent 68%);
+  background-size: 60% 40%, 100% 100%;
+  background-position: 40% 32%, 0 0;
+  background-repeat: no-repeat;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+  translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -6px);
+}
+/* Slow drifting veils of gold and deep teal, like a faint aurora. */
+.aurora {
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -10px);
+}
+.aurora i {
+  width: 70vw;
+  height: 46vh;
+  border-radius: 50%;
+  opacity: .55;
+  will-change: transform;
+  animation: aurora-drift 34s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(1) {
+  left: -12vw;
+  top: 4vh;
+  background: radial-gradient(closest-side, #d6ad5c3d, #c9a35a14 55%, transparent);
+}
+.aurora i:nth-child(2) {
+  right: -16vw;
+  top: 12vh;
+  width: 62vw;
+  background: radial-gradient(closest-side, #3a7c7a33, #24505a12 55%, transparent);
+  animation-duration: 42s;
+  animation-delay: -12s;
+}
+.aurora i:nth-child(3) {
+  left: 22vw;
+  top: 30vh;
+  width: 56vw;
+  height: 40vh;
+  background: radial-gradient(closest-side, #7a66a026, transparent 70%);
+  animation-duration: 50s;
+  animation-delay: -24s;
+}
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(6vw, 3vh, 0) scale(1.12) rotate(6deg); }
+  100% { transform: translate3d(-4vw, -2vh, 0) scale(.94) rotate(-4deg); }
 }
 .starfield {
   transition: transform 1.05s var(--flight);
+  translate: calc(var(--px, 0) * -34px * var(--depth, .5)) calc(var(--py, 0) * -22px * var(--depth, .5));
 }
 .starfield i {
   position: absolute;
   width: var(--star-size);
   height: var(--star-size);
   border-radius: 50%;
-  background: #e6dfce;
+  background: var(--star-color, #ece6d8);
 }
-.starfield i:nth-child(9n + 1) {
-  box-shadow: 0 0 4px #e8c87530;
-  animation: star-breathe 6s var(--glow-delay) ease-in-out infinite alternate;
+.starfield[data-layer="1"] i:nth-child(3n + 1),
+.starfield[data-layer="0"] i:nth-child(7n + 2) {
+  animation: star-breathe var(--twinkle, 6s) var(--glow-delay) ease-in-out infinite alternate;
 }
-.starfield i:nth-child(23n + 1) {
-  width: 5px;
-  height: 5px;
-  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+.starfield[data-layer="2"] i {
+  box-shadow: 0 0 6px 1px #f3e3b855, 0 0 16px 2px #e8c8751c;
+  animation: star-breathe var(--twinkle, 6s) var(--glow-delay) ease-in-out infinite alternate;
+}
+.starfield[data-layer="2"] i:nth-child(4n + 1) {
+  width: 9px;
+  height: 9px;
+  margin: -3px;
+  border-radius: 0;
+  background: radial-gradient(circle, #fff6df 0 14%, transparent 15%);
+  box-shadow: none;
+}
+.starfield[data-layer="2"] i:nth-child(4n + 1)::before,
+.starfield[data-layer="2"] i:nth-child(4n + 1)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, #f6e3b4cc 50%, transparent) center / 100% 1px no-repeat,
+    linear-gradient(0deg, transparent, #f6e3b4cc 50%, transparent) center / 1px 100% no-repeat;
+}
+.starfield[data-layer="2"] i:nth-child(4n + 1)::after {
+  inset: -6px;
+  opacity: .5;
+  rotate: 45deg;
+  scale: .5;
 }
 @keyframes star-breathe {
   to {
-    scale: 0.65;
-    opacity: 0.22;
+    scale: 0.6;
+    opacity: 0.2;
   }
+}
+/* Warm haze that sits on the horizon behind the meadow. */
+.horizon-mist {
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 46%;
+  background:
+    radial-gradient(60% 55% at 50% 100%, #e8c87524, transparent 70%),
+    radial-gradient(90% 45% at 30% 100%, #a8916014, transparent 70%),
+    radial-gradient(90% 45% at 72% 100%, #8fa3a80f, transparent 70%);
+  animation: mist-sway 26s ease-in-out infinite alternate;
+}
+@keyframes mist-sway {
+  to { transform: translateX(3%) scaleY(1.08); opacity: .8; }
+}
+.firefly-field { inset: 0; }
+.firefly-field i {
+  position: absolute;
+  width: var(--fly-size);
+  height: var(--fly-size);
+  border-radius: 50%;
+  background: #ffe7a6;
+  box-shadow: 0 0 6px 2px #f3cd6f99, 0 0 18px 4px #e8c87533;
+  opacity: 0;
+  animation: firefly var(--fly-time) var(--fly-delay) ease-in-out infinite;
+}
+@keyframes firefly {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: .95; }
+  45%  { opacity: .35; }
+  60%  { opacity: .9; }
+  100% { transform: translate(var(--fly-x), var(--fly-y)); opacity: 0; }
+}
+.sky-vignette {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 110% 90% at 50% 45%, transparent 55%, #030406b3 100%),
+    linear-gradient(180deg, #05070ccc 0, transparent 120px);
 }
 .meteor-field i {
   position: absolute;
@@ -340,8 +468,7 @@ html[lang="ar"] .crystal-title { direction: rtl; }
 
 .scene-reader-title { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
-.space-backdrop[data-idle="true"] .starfield i,
-.space-backdrop[data-idle="true"] .meteor-field i { animation-play-state: paused; }
+.space-backdrop[data-idle="true"] :is(.starfield i, .meteor-field i, .aurora i, .horizon-mist, .firefly-field i) { animation-play-state: paused; }
 
 .story-viewer {
   position: fixed;
@@ -572,16 +699,18 @@ body:has(#main-content .orbital-scene) .site-bar {
 
 /* Some automatic dark themes paint every transparent HTML layer opaque.
    The stage, camera, navigation and SVG sit on top of the same night sky. */
-#main-content .orbital-scene { background-color: #090a0b !important; }
+#main-content .orbital-scene { background-color: #07090e !important; }
 #main-content .orbital-scene :is(.orbit-stage,.orbit-camera,.tree-silhouette,.growth-fallback,.tree-roots,
 .tree-link,.tree-link span,.branch-canopy,.botanical-bough,.space-ground,.space-backdrop,.sky-window,.meteor-field,
 .starfield,.subbranch-node,.orbit-intro,.orbit-intro h1,.orbit-intro em,.orbit-intro p,.orbit-intro .scene-actions,
 .root-resources,.root-document,.underground,.underground a,.roots-drawing,.intro-bough,.crystal-title) {
   background-color: transparent !important;
 }
-#main-content .space-backdrop .night-glow { background-color: #090a0b !important; }
+#main-content .space-backdrop .night-glow { background-color: #07090e !important; }
 #main-content .orbital-scene .meteor-field i { background-color: transparent !important; }
-#main-content .starfield i { background-color: #e6dfce !important; }
+#main-content .starfield i { background-color: var(--star-color, #ece6d8) !important; }
+#main-content .starfield[data-layer="2"] i:nth-child(4n + 1) { background-color: transparent !important; }
+#main-content .firefly-field i { background-color: #ffe7a6 !important; }
 body:has(#main-content .orbital-scene) .site-bar :is(div,nav,a,span) { background-color: transparent !important; }
 
 .orbit-camera:not([data-ready]) { transition: none; }
@@ -591,3 +720,172 @@ body:has(#main-content .orbital-scene) .site-bar :is(div,nav,a,span) { backgroun
 #main-content .orbit-intro .cta svg { background-color: transparent !important; color: inherit !important; }
 #main-content .orbital-scene :is(.story-viewer,.viewer-content,.viewer-toolbar,.viewer-zoom,.viewer-copy,.viewer-art) { background-color: transparent !important; }
 #main-content .viewer-card { background-color: #191a18 !important; }
+
+
+/* ---------- Visual polish ---------- */
+/* Soft luminous aura behind the crown so the tree reads as the light source. */
+.tree-silhouette::before {
+  content: "";
+  position: absolute;
+  left: 380px;
+  top: -40px;
+  width: 640px;
+  height: 820px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #f3e3bb1f, #e8c87512 45%, transparent 75%);
+  animation: crown-aura 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes crown-aura {
+  to { opacity: .65; transform: scale(1.05); }
+}
+.tree-silhouette .growth-fallback {
+  position: relative;
+  filter: drop-shadow(0 0 18px #f3e7c81c);
+}
+
+/* Intro copy */
+.orbit-intro .scene-kicker {
+  color: #e8c875;
+  letter-spacing: .02em;
+  font-size: 12px;
+}
+.orbit-intro .scene-kicker::before {
+  width: 28px;
+  background: linear-gradient(90deg, transparent, #e8c875);
+}
+.orbit-intro h1 {
+  font-size: clamp(32px, 2.7vw, 42px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f6f1e6;
+  text-shadow: 0 2px 24px #0009;
+}
+.orbit-intro h1 em {
+  color: transparent;
+  background: linear-gradient(100deg, #f7e4b0 0%, #e8c875 45%, #c99a45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px #e8c87533);
+}
+.orbit-intro .scene-description {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #cfc8bb;
+}
+.orbit-intro .explore-hint span {
+  color: #e8c875;
+  animation: hint-spin 6s linear infinite;
+  display: inline-block;
+}
+@keyframes hint-spin { to { rotate: 360deg; } }
+
+/* Gold call-to-action with a light sweep */
+.orbital-scene .orbit-intro .cta,
+body:has(#main-content .orbital-scene) .header-action {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+#main-content .orbit-intro .cta {
+  min-height: 46px;
+  padding: 10px 22px;
+  font-size: 13px;
+  background-image: linear-gradient(135deg, #f8e6b4 0%, #e8c875 48%, #c9984a 100%) !important;
+  color: #1a140a !important;
+  box-shadow: 0 10px 30px -8px #e8c87566, inset 0 1px 0 #fff6, inset 0 -1px 0 #0002;
+  transition: transform .3s var(--flight), box-shadow .3s;
+}
+.orbit-intro .cta::after,
+body:has(#main-content .orbital-scene) .header-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, #ffffff70 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .8s var(--flight);
+}
+.orbit-intro .cta:hover::after,
+body:has(#main-content .orbital-scene) .header-action:hover::after { transform: translateX(120%); }
+#main-content .orbit-intro .cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -8px #e8c87599, inset 0 1px 0 #fff6;
+}
+
+/* Header over the sky */
+body:has(#main-content .orbital-scene) .header-action {
+  border: 1px solid #e8c87555;
+  background-image: linear-gradient(135deg, #e8c8751f, #e8c87505) !important;
+  box-shadow: 0 0 0 1px #0000, 0 8px 24px -10px #e8c87555;
+  backdrop-filter: blur(8px);
+  transition: border-color .3s, box-shadow .3s;
+}
+body:has(#main-content .orbital-scene) .header-action::after { background: linear-gradient(110deg, transparent 30%, #e8c87533 50%, transparent 70%); }
+body:has(#main-content .orbital-scene) .header-action:hover { border-color: #e8c875; box-shadow: 0 8px 28px -8px #e8c87588; }
+
+body:has(#main-content .orbital-scene) .top-nav a:not(.header-action) { color: #d3cdc2; transition: color .25s; }
+body:has(#main-content .orbital-scene) .top-nav a:not(.header-action):hover { color: #f2d59c; }
+
+/* Branch labels glow gold on hover */
+.tree-roots .tree-link {
+  text-shadow: 0 1px 10px #000, 0 0 2px #000;
+  transition: color .25s, text-shadow .25s;
+}
+.tree-roots .tree-link:is(:hover, :focus-visible, [aria-current]) {
+  color: #f6dfa4;
+  text-decoration-color: #e8c87599;
+  text-shadow: 0 0 18px #e8c87566, 0 1px 10px #000;
+}
+
+/* Feature frames */
+.crystal-image {
+  border-color: #c9b07a;
+  box-shadow: 0 10px 30px -10px #000c, 0 0 0 1px #0006, 0 0 22px -6px #e8c87533;
+}
+.subbranch-node:is(:hover,[aria-current],:focus-visible) .crystal-image {
+  border-color: #f2d59c;
+  box-shadow: 0 14px 36px -10px #000c, 0 0 30px -4px #e8c87577;
+}
+
+/* Floating controls */
+.orbit-stage .back-link,
+.root-close {
+  backdrop-filter: blur(10px);
+  border-color: #e8c87544;
+  transition: border-color .25s, color .25s, box-shadow .25s;
+}
+.orbit-stage .back-link:hover,
+.root-close:hover {
+  border-color: #e8c875;
+  color: #f2d59c;
+  box-shadow: 0 0 22px -6px #e8c87577;
+}
+
+/* Root links */
+.underground a { transition: color .25s, text-shadow .25s; }
+.underground a::before { box-shadow: 0 0 8px 1px #e8c87588; }
+#main-content .underground a:is(:hover,:focus-visible,[aria-expanded="true"]) { text-shadow: 0 0 16px #e8c87566; }
+
+/* Story viewer card */
+#main-content .viewer-card {
+  background-color: #14151a !important;
+  background-image: radial-gradient(120% 80% at 100% 0%, #e8c87512, transparent 60%);
+  border-color: #e8c87540;
+  border-radius: 14px;
+  box-shadow: 0 40px 120px #000b, 0 0 0 1px #0008, 0 0 60px -20px #e8c87544;
+}
+.viewer-viewport { border-radius: 8px; border-width: 2px; }
+.viewer-toolbar button { border-radius: 8px; }
+
+@media (max-width: 760px) {
+  .aurora i { width: 110vw; }
+  .firefly-field i:nth-child(n + 13) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tree-silhouette::before,
+  .orbit-intro .explore-hint span { animation: none !important; }
+}
+.space-backdrop[data-idle="true"] ~ .orbit-stage .tree-silhouette::before { animation-play-state: paused; }

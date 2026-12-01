@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    icons: href("assets/athar-icon.webp"),
+    icons: { icon: href("assets/athar-favicon.png"), apple: href("assets/athar-favicon.png") },
     alternates: {
       canonical: url,
       languages: {
@@ -116,9 +116,10 @@ function Header({ lang, path }: { lang: Language; path: string }) {
       <div className="bar-inner">
         <a className="brand" href={href(localized(lang))}>
           <Image
-            src={href("assets/athar-icon.webp")}
-            width={38}
-            height={38}
+            className="brand-mark"
+            src={href("assets/athar-mark.webp")}
+            width={40}
+            height={40}
             alt=""
           />
           <span>{t.brand}</span>

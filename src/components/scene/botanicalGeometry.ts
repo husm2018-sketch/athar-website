@@ -28,7 +28,10 @@ export function storyPoint(index: number, count: number, growth = 1) {
   const base = branchPoint(Math.min(growth, t));
   const unfold = Math.min(1, Math.max(0, (growth - t + .15) / .15));
   const height = index % 2 ? 220 : -62;
-  return { base, tip: { x: base.x + 24*unfold, y: base.y + height*unfold }, unfold };
+  // On longer branches the hanging pictures lean a little further out so they
+  // stay clear of the section title.
+  const lean = index % 2 && count > 5 ? 46 : 24;
+  return { base, tip: { x: base.x + lean*unfold, y: base.y + height*unfold }, unfold };
 }
 export function toWorld(group: NodeId, point: Point): Point {
   const port = ports[group];
