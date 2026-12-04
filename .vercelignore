@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+public
+.claude
+.vercel
+test-results
+playwright-report
+*.tsbuildinfo
+.env*
