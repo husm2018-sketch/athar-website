@@ -4,6 +4,7 @@ const support = [
   "privacy-policy",
   "terms-of-service",
   "health-data",
+  "health-methodology",
   "delete-account",
   "support",
   "pricing",

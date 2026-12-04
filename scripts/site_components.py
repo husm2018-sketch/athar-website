@@ -3,10 +3,10 @@ from dataclasses import dataclass
 from html import escape
 import json
 
-ORIGIN = 'https://husm2018-sketch.github.io/athar-website/'
+ORIGIN = 'https://athargroup.online/'
 STORE = 'https://apps.apple.com/app/id6775532020'
 EMAIL = 'athar.dev.app@gmail.com'
-UTILITIES = ('support', 'privacy-policy', 'terms-of-service', 'health-data', 'delete-account')
+UTILITIES = ('support', 'privacy-policy', 'terms-of-service', 'health-data', 'health-methodology', 'delete-account')
 MARKETING = ('', 'features', 'pricing')
 ICONS = {
     'arrow': '<path d="M4 12h15m-6-6 6 6-6 6"/>',

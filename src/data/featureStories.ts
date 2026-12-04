@@ -21,7 +21,11 @@ export type Artwork =
   | "science"
   | "ghost"
   | "weight"
-  | "steps";
+  | "steps"
+  | "voice"
+  | "web"
+  | "walking"
+  | "widget";
 export type Story = {
   id: Artwork;
   text: Record<Language, { title: string; description: string; hint: string }>;
@@ -58,12 +62,12 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
       "barcode",
       [
         "امسح الباركود",
-        "امسح باركود المنتج للوصول إلى معلوماته الغذائية، وحدّد الكمية اللي أكلتها عشان تضيفها ليومك.",
+        "امسح باركود المنتج للوصول إلى معلوماته الغذائية، وحدّد الكمية اللي أكلتها عشان تضيفها ليومك. وإذا ما لقيت المنتج، تقدر تضيفه أو تقترح تصحيح، وتتابع اعتماد مساهماتك.",
         "من المنتج إلى سجلّك.",
       ],
       [
         "Scan a barcode",
-        "Scan a product barcode to find its nutrition information, then choose the amount you ate and add it to your day.",
+        "Scan a product barcode to find its nutrition information, then choose the amount you ate and add it to your day. If a product is missing, add it or suggest a correction and follow your contributions’ review.",
         "From the product to your food log.",
       ],
     ),
@@ -125,12 +129,12 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
       "plan",
       [
         "جدول على مقاسك",
-        "رتّب أيامك وأضف تمارينك والمجموعات. وقت التمرين، سجّل الوزن والعدات عشان يكون عندك سجل ترجع له.",
+        "رتّب أيامك وأضف تمارينك والمجموعات، أو أضف تمرين مخصص. وقت التمرين، سجّل الوزن والعدات عشان يكون عندك سجل ترجع له، وأرشف الخطة القديمة بدون ما تضيع سجلاتها.",
         "كل جلسة تضيف خطوة.",
       ],
       [
         "Your own routine",
-        "Build your training days, exercises, and sets. Log the weight and reps during your workout to keep a record you can revisit.",
+        "Build your training days, exercises, and sets, or add a custom exercise. Log the weight and reps during your workout to keep a record you can revisit, and archive an old plan without losing its history.",
         "Every session adds another step.",
       ],
     ),
@@ -240,18 +244,44 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "An example of editing a plan.",
       ],
     ),
+    story(
+      "voice",
+      [
+        "المساعد الصوتي",
+        "تكلّم براحتك وأثر يفهمك: أضف وجبة، أو صحّح كمية، أو سجّل مجموعة تمرين بصوتك. يعرض لك اللي فهمه عشان تراجعه قبل الحفظ.",
+        "اختر مثال واضغط المايك.",
+      ],
+      [
+        "Voice assistant",
+        "Just speak: add a meal, correct a portion, or log a workout set with your voice. Athar shows what it understood so you can review it before saving.",
+        "Pick an example and tap the mic.",
+      ],
+    ),
+    story(
+      "web",
+      [
+        "البحث في الويب",
+        "أثر شات يقدر يبحث في الويب عن منتج أو معلومة غذائية، ويقارن بين المنتجات، ويعرض لك المصادر اللي اعتمد عليها.",
+        "بدّل المقارنة وافتح المصادر.",
+      ],
+      [
+        "Web search",
+        "Athar Chat can search the web for a product or nutrition fact, compare products side by side, and show the sources it used.",
+        "Switch the comparison and open the sources.",
+      ],
+    ),
   ],
   progress: [
     story(
       "progress",
       [
         "شوف أثر الاستمرار",
-        "ارجع لسجل وزنك وقياساتك وأدائك في التمارين. الأرقام عبر الوقت تساعدك تشوف التغيّر وتفهم رحلتك بشكل أوضح.",
+        "ارجع لسجل وزنك وقياساتك وأدائك في التمارين، وسجل تغذيتك أسبوع بأسبوع. الأرقام عبر الوقت تساعدك تشوف التغيّر وتفهم رحلتك بشكل أوضح.",
         "صورة أوسع لتقدّمك.",
       ],
       [
         "See your consistency",
-        "Revisit your weight, measurements, and workout performance. Your history makes it easier to see changes and understand your progress over time.",
+        "Revisit your weight, measurements, workout performance, and your nutrition history week by week. Your history makes it easier to see changes and understand your progress over time.",
         "A broader view of your progress.",
       ],
     ),
@@ -281,6 +311,19 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "Move today’s steps to see the goal.",
       ],
     ),
+    story(
+      "walking",
+      [
+        "سبورة المشي",
+        "اضغط القلم وامشِ، ومسارك يترسم على الخريطة. ارفع القلم للتنقّل بين الحروف بدون خط بينها، واحفظ صورة المسار بخلفية شفافة أو مع الخريطة.",
+        "ارسم بإصبعك، وارفع القلم بين الرسمات.",
+      ],
+      [
+        "Walking board",
+        "Tap the pen and walk, and your route draws on the map. Lift the pen to move between letters without a connecting line, then save the route image with a transparent background or the map.",
+        "Draw with your finger and lift the pen between strokes.",
+      ],
+    ),
   ],
   rhythm: [
     story(
@@ -307,6 +350,19 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "Your day starts with you",
         "Wake up at 5 p.m. for shift work? Set that as your day start. Meals belong to your chosen day, and the calorie reset follows that boundary.",
         "Move the clock to choose the example day boundary.",
+      ],
+    ),
+    story(
+      "widget",
+      [
+        "ويدجت أثر",
+        "دوائر التغذية على شاشتك الرئيسية، واختصارات للكاميرا والبحث، وتسجيل جولات التمرين مباشرة من الويدجت بدون ما تفتح التطبيق.",
+        "غيّر حجم الويدجت وجرّب الأزرار.",
+      ],
+      [
+        "Athar widget",
+        "Nutrition rings on your Home Screen, shortcuts to the camera and search, and workout sets you can log right from the widget without opening the app.",
+        "Change the widget size and try the buttons.",
       ],
     ),
   ],
@@ -392,5 +448,21 @@ export const crystalCaptions: Record<Artwork, Record<Language, string>> = {
   steps: {
     ar: "خطوات اليوم من Apple Health.",
     en: "Today’s steps from Apple Health.",
+  },
+  voice: {
+    ar: "أضف أو صحّح بصوتك.",
+    en: "Add or correct by voice.",
+  },
+  web: {
+    ar: "قارن المنتجات مع المصادر.",
+    en: "Compare products with sources.",
+  },
+  walking: {
+    ar: "ارسم بمشيك على الخريطة.",
+    en: "Draw on the map as you walk.",
+  },
+  widget: {
+    ar: "أثر على شاشتك الرئيسية.",
+    en: "Athar on your Home Screen.",
   },
 };

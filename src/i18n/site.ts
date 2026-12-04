@@ -16,6 +16,7 @@ export const copy = {
     privacy: "الخصوصية",
     terms: "الشروط",
     health: "البيانات الصحية",
+    methodology: "السلامة الصحية والمنهجية",
     deletion: "حذف الحساب",
     price: "الاشتراك",
     language: "English",
@@ -46,6 +47,7 @@ export const copy = {
     privacy: "Privacy",
     terms: "Terms",
     health: "Health data",
+    methodology: "Health safety & methodology",
     deletion: "Delete account",
     price: "Membership",
     language: "العربية",
@@ -65,7 +67,7 @@ export const copy = {
 } as const;
 
 export const store = "https://apps.apple.com/app/id6775532020";
-export const origin = "https://husm2018-sketch.github.io/athar-website/";
+export const origin = "https://athargroup.online/";
 export function href(path = "") {
   return `${process.env.NEXT_PUBLIC_ATHAR_BASE_PATH ?? ""}/${path}`;
 }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://husm2018-sketch.github.io/athar-website/sitemap.xml
+Sitemap: https://athargroup.online/sitemap.xml

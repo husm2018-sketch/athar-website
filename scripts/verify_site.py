@@ -96,7 +96,12 @@ def verify():
     assert languages[0] == languages[1] and len(languages[0]) == 49
     for script in ('script.js', 'product.js'):
         assert 'fetch(' not in (ROOT / script).read_text(), f'Unexpected marketing API in {script}'
-    subprocess.run(['git', 'diff', '--quiet', '9453c6a', '--', 'coach-sharing', 'privacy.html', 'terms.html', 'support.html', 'guidelines.html', 'robots.txt'], cwd=ROOT, check=True)
+    subprocess.run(['git', 'diff', '--quiet', '9453c6a', '--', 'coach-sharing'], cwd=ROOT, check=True)
+    # Old entry points keep sending visitors to the same pages on the current domain.
+    for name, target in {'privacy.html': 'privacy-policy/', 'terms.html': 'terms-of-service/',
+                         'support.html': 'support/', 'guidelines.html': 'health-methodology/'}.items():
+        html = (ROOT / name).read_text()
+        assert f'url=./{target}' in html and f'{ORIGIN}{target}' in html, f'{name} must redirect to {target}'
     print(f'PASS: {len(expected)} pages, {checked} local references, 49 guide entries per language, original consent/redirect files and SEO metadata.')
 
 

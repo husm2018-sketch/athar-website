@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "privacy-policy",
     "terms-of-service",
     "health-data",
+    "health-methodology",
     "delete-account",
   ]) {
     const ar = origin + slug + "/";

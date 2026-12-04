@@ -174,6 +174,7 @@ function Footer({ lang }: { lang: Language }) {
               [t.privacy, "privacy-policy"],
               [t.terms, "terms-of-service"],
               [t.health, "health-data"],
+              [t.methodology, "health-methodology"],
               [t.deletion, "delete-account"],
             ] as const
           ).map(([label, target]) => (

@@ -28,7 +28,7 @@ const base = process.env.ATHAR_BASE_PATH ?? "";
 
 // The embedded editions use the same content and interactions as the public
 // documents. Style them before first paint, including in the dev preview.
-const pages = ["support", "pricing", "privacy-policy", "terms-of-service", "health-data", "delete-account"];
+const pages = ["support", "pricing", "privacy-policy", "terms-of-service", "health-data", "health-methodology", "delete-account"];
 for (const file of ["styles.css", "documents.css", "marketing.css", "script.js", "product.js"]) {
   await cp(file, `public/${file}`);
 }

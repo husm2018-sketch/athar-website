@@ -1,0 +1,320 @@
+"use client";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import type { Language } from "../../i18n/site";
+import { TypedText } from "./TypedText";
+
+type Props = { lang: Language };
+
+function useCopy(lang: Language) {
+  const ar = lang === "ar";
+  return {
+    ar,
+    n: (value: number) => new Intl.NumberFormat(lang).format(value),
+    label: (arabic: string, english: string) => (ar ? arabic : english),
+  };
+}
+
+function Options({ items, value, onChange, name }: { items: string[]; value: number; onChange: (i: number) => void; name: string }) {
+  return (
+    <div className="art-options" role="group" aria-label={name}>
+      {items.map((item, i) => (
+        <button key={item} type="button" aria-pressed={value === i} onClick={() => onChange(i)}>
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* Voice assistant: speak, see what Athar understood, review before saving. */
+export function VoiceArt({ lang }: Props) {
+  const { label } = useCopy(lang);
+  const [example, setExample] = useState(0);
+  const [phase, setPhase] = useState<"idle" | "listening" | "done">("idle");
+  const timer = useRef<number>(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const examples = [
+    {
+      said: label("أضف لي بيضتين وتوست للفطور", "Add two eggs and toast for breakfast"),
+      result: label("الفطور · بيض ×٢، توست ×١", "Breakfast · Eggs ×2, Toast ×1"),
+      detail: label("≈ ٢٨٠ سعرة · راجعها قبل الحفظ", "≈ 280 kcal · review before saving"),
+    },
+    {
+      said: label("خلّ الرز ١٥٠ غرام بدل ٢٠٠", "Make the rice 150 g instead of 200"),
+      result: label("تعديل الكمية · رز ١٥٠غ", "Portion updated · Rice 150 g"),
+      detail: label("السعرات تتحدّث مع الكمية", "Calories update with the portion"),
+    },
+    {
+      said: label("سجّل بنش ٦٠ كيلو ٨ عدات", "Log bench press 60 kilos for 8 reps"),
+      result: label("بنش بريس · ٦٠ كجم × ٨", "Bench press · 60 kg × 8"),
+      detail: label("انضافت للجلسة الحالية", "Added to the current session"),
+    },
+  ];
+  const listen = () => {
+    clearTimeout(timer.current);
+    setPhase("listening");
+    timer.current = window.setTimeout(() => setPhase("done"), 1300);
+  };
+  const current = examples[example];
+  return (
+    <div className="voice-scene">
+      <Options
+        items={[label("وجبة", "Meal"), label("تصحيح", "Correction"), label("تمرين", "Workout")]}
+        value={example}
+        onChange={(i) => { setExample(i); setPhase("idle"); clearTimeout(timer.current); }}
+        name={label("أمثلة الطلب الصوتي", "Voice request examples")}
+      />
+      <div className="voice-stage" data-phase={phase}>
+        <button
+          type="button"
+          className="voice-mic"
+          onClick={listen}
+          aria-label={label("اضغط وتكلّم", "Tap and speak")}
+          aria-pressed={phase === "listening"}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+          </svg>
+        </button>
+        <div className="voice-wave" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ "--i": i } as CSSProperties} />
+          ))}
+        </div>
+      </div>
+      <div className="voice-output" aria-live="polite">
+        {phase === "idle" && <p className="voice-hint">{label("تكلّم براحتك…", "Speak naturally…")}</p>}
+        {phase === "listening" && <p className="voice-hint">{label("أسمعك…", "Listening…")}</p>}
+        {phase === "done" && (
+          <>
+            <p className="voice-said">
+              “<TypedText key={example} text={current.said} />”
+            </p>
+            <div className="voice-result">
+              <span className="mini-spark">✧</span>
+              <div>
+                <strong>{current.result}</strong>
+                <small>{current.detail}</small>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* Web search: compare products and open the sources behind the answer. */
+export function WebArt({ lang }: Props) {
+  const { n, label } = useCopy(lang);
+  const [pair, setPair] = useState(0);
+  const [sources, setSources] = useState(false);
+  const pairs = [
+    {
+      names: [label("زبادي يوناني", "Greek yogurt"), label("زبادي عادي", "Plain yogurt")],
+      rows: [
+        { name: label("بروتين", "Protein"), unit: label("غ", "g"), values: [10, 4] },
+        { name: label("سكر", "Sugar"), unit: label("غ", "g"), values: [4, 5] },
+        { name: label("سعرات", "Calories"), unit: label("سعرة", "kcal"), values: [97, 61] },
+      ],
+    },
+    {
+      names: [label("شوفان", "Oats"), label("رقائق ذرة", "Corn flakes")],
+      rows: [
+        { name: label("ألياف", "Fiber"), unit: label("غ", "g"), values: [10, 3] },
+        { name: label("سكر", "Sugar"), unit: label("غ", "g"), values: [1, 8] },
+        { name: label("بروتين", "Protein"), unit: label("غ", "g"), values: [13, 7] },
+      ],
+    },
+  ];
+  const current = pairs[pair];
+  return (
+    <div className="web-scene">
+      <Options
+        items={[label("زبادي", "Yogurt"), label("فطور", "Cereal")]}
+        value={pair}
+        onChange={setPair}
+        name={label("نوع المقارنة", "Comparison")}
+      />
+      <div className="web-query">
+        <span className="web-globe" aria-hidden="true">◍</span>
+        <TypedText key={pair} text={label(`قارن ${current.names[0]} مع ${current.names[1]}`, `Compare ${current.names[0]} and ${current.names[1]}`)} />
+      </div>
+      <div className="web-compare" key={pair}>
+        <div className="web-heads">
+          <span />
+          <b>{current.names[0]}</b>
+          <b>{current.names[1]}</b>
+        </div>
+        {current.rows.map((row) => {
+          const max = Math.max(...row.values);
+          return (
+            <div className="web-row" key={row.name}>
+              <span>{row.name}</span>
+              {row.values.map((v, i) => (
+                <div key={i} className="web-cell">
+                  <i style={{ width: `${(v / max) * 100}%` }} />
+                  <small>{n(v)} {row.unit}</small>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+        <small className="web-per">{label("لكل ١٠٠ غرام · أرقام توضيحية", "Per 100 g · illustrative values")}</small>
+      </div>
+      <button type="button" className="art-button web-toggle" aria-expanded={sources} onClick={() => setSources(!sources)}>
+        {sources ? label("إخفاء المصادر", "Hide sources") : label("إظهار المصادر", "Show sources")}
+      </button>
+      {sources && (
+        <ul className="web-sources">
+          {[label("موقع الشركة المصنّعة", "Manufacturer site"), label("قاعدة بيانات غذائية", "Food database"), label("ملصق المنتج", "Product label")].map((s, i) => (
+            <li key={s} style={{ "--i": i } as CSSProperties}>
+              <span>{n(i + 1)}</span>
+              {s}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/* Walking board: draw with the pen down, lift it between letters. */
+// A heart and a sprout: two strokes with the pen lifted between them.
+const sampleRoute = [
+  "M100 150 C52 118 40 90 58 70 C74 52 96 60 100 80 C104 60 126 52 142 70 C160 90 148 118 100 150",
+  "M214 156 C212 130 214 112 222 96 M218 120 C200 118 186 106 184 88 C202 88 214 100 218 120 M222 96 C226 76 240 64 258 62 C258 82 244 96 222 96",
+];
+export function WalkingArt({ lang }: Props) {
+  const { label } = useCopy(lang);
+  const [strokes, setStrokes] = useState<string[]>(sampleRoute);
+  const [pen, setPen] = useState(true);
+  const [background, setBackground] = useState(1);
+  const drawing = useRef(false);
+  const toPoint = (event: PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    return `${(((event.clientX - box.left) / box.width) * 300).toFixed(1)} ${(((event.clientY - box.top) / box.height) * 190).toFixed(1)}`;
+  };
+  const down = (event: PointerEvent<SVGSVGElement>) => {
+    event.stopPropagation();
+    if (!pen) return;
+    drawing.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const start = `M${toPoint(event)}`;
+    setStrokes((all) => [...all, start]);
+  };
+  const move = (event: PointerEvent<SVGSVGElement>) => {
+    if (!drawing.current) return;
+    event.stopPropagation();
+    const point = toPoint(event);
+    setStrokes((all) => [...all.slice(0, -1), `${all.at(-1)} L${point}`]);
+  };
+  const up = () => { drawing.current = false; };
+  return (
+    <div className="walk-scene">
+      <svg
+        className="walk-board"
+        data-background={background === 0 ? "clear" : "map"}
+        viewBox="0 0 300 190"
+        role="img"
+        aria-label={label("سبورة مشي: ارسم بإصبعك", "Walking board: draw with your finger")}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+      >
+        <g className="walk-map" aria-hidden="true">
+          <path d="M0 40H300M0 98H300M0 160H300M44 0V190M140 0V190M222 0V190" />
+          <path className="walk-park" d="M150 108h64v44h-64z" />
+          <path className="walk-river" d="M0 20 C80 34 120 6 190 18 S280 30 300 14" />
+        </g>
+        {strokes.map((d, i) => (
+          <path key={i} className="walk-stroke" d={d} />
+        ))}
+      </svg>
+      <div className="art-actions">
+        <button type="button" className="art-button" aria-pressed={pen} onClick={() => setPen(!pen)}>
+          {pen ? label("✎ القلم نازل", "✎ Pen down") : label("القلم مرفوع", "Pen lifted")}
+        </button>
+        <button type="button" className="art-button quiet" onClick={() => setStrokes([])}>
+          {label("امسح", "Clear")}
+        </button>
+      </div>
+      <Options
+        items={[label("خلفية شفافة", "Transparent"), label("مع الخريطة", "With map")]}
+        value={background}
+        onChange={setBackground}
+        name={label("خلفية صورة المسار", "Route image background")}
+      />
+    </div>
+  );
+}
+
+/* Home Screen widget: rings, shortcuts and workout sets at a glance. */
+export function WidgetArt({ lang }: Props) {
+  const { n, label } = useCopy(lang);
+  const [size, setSize] = useState(1);
+  const [sets, setSets] = useState(2);
+  const [toast, setToast] = useState("");
+  const timer = useRef<number>(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const say = (text: string) => {
+    clearTimeout(timer.current);
+    setToast(text);
+    timer.current = window.setTimeout(() => setToast(""), 1600);
+  };
+  const ring = (value: number, name: string, amount: string) => (
+    <div className="widget-ring" style={{ "--p": value } as CSSProperties}>
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" className="ring-track" />
+        <circle cx="22" cy="22" r="18" className="ring-fill" pathLength="1" />
+      </svg>
+      <b>{amount}</b>
+      <small>{name}</small>
+    </div>
+  );
+  return (
+    <div className="widget-scene">
+      <Options
+        items={[label("صغير", "Small"), label("متوسط", "Medium"), label("كبير", "Large")]}
+        value={size}
+        onChange={setSize}
+        name={label("حجم الويدجت", "Widget size")}
+      />
+      <div className="widget-home">
+        <div className="widget-card" data-size={["small", "medium", "large"][size]}>
+          <div className="widget-rings">
+            {ring(0.64, label("سعرات", "kcal"), n(1280))}
+            {size > 0 && ring(0.72, label("بروتين", "protein"), `${n(108)}${label("غ", "g")}`)}
+          </div>
+          {size > 0 && (
+            <div className="widget-shortcuts">
+              <button type="button" onClick={() => say(label("يفتح الكاميرا مباشرة", "Opens the camera"))} aria-label={label("الكاميرا", "Camera")}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+              </button>
+              <button type="button" onClick={() => say(label("يفتح البحث الذكي", "Opens smart search"))} aria-label={label("البحث", "Search")}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>
+              </button>
+            </div>
+          )}
+          {size > 1 && (
+            <div className="widget-sets">
+              <div>
+                <small>{label("بنش بريس · ٦٠ كجم", "Bench press · 60 kg")}</small>
+                <strong>{label(`جولة ${n(sets)} من ${n(4)}`, `Set ${sets} of 4`)}</strong>
+              </div>
+              <button type="button" className="art-button" onClick={() => setSets(sets >= 4 ? 1 : sets + 1)}>
+                {sets >= 4 ? label("ابدأ من جديد", "Restart") : label("+ سجّل جولة", "+ Log set")}
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="widget-apps" aria-hidden="true">
+          {Array.from({ length: size === 2 ? 0 : size === 1 ? 4 : 6 }, (_, i) => <i key={i} />)}
+        </div>
+        <p className="widget-toast" aria-live="polite">{toast}</p>
+      </div>
+    </div>
+  );
+}
