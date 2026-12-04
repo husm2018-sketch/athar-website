@@ -318,3 +318,143 @@ export function WidgetArt({ lang }: Props) {
     </div>
   );
 }
+
+/* Walking board simulation: a walker traces the Athar sprout, lifting the pen
+   between strokes, while distance, time and pen state update live. */
+const simStrokes = [
+  "M150 182 C148 154 150 130 158 106",
+  "M152 142 C128 142 104 126 98 100 C124 100 146 116 152 142",
+  "M158 106 C164 78 188 58 222 54 C222 84 196 104 158 106",
+];
+const simGaps = ["M158 106 L152 142", "M152 142 L158 106"];
+const simPlan = [
+  { draw: 0 }, { gap: 0 }, { draw: 1 }, { gap: 1 }, { draw: 2 },
+] as ({ draw: number } | { gap: number })[];
+
+export function WalkSimArt({ lang }: Props) {
+  const { n, label } = useCopy(lang);
+  const strokeRefs = useRef<(SVGPathElement | null)[]>([]);
+  const gapRefs = useRef<(SVGPathElement | null)[]>([]);
+  // Points sampled once per unit of length along each part of the walk.
+  const [samples, setSamples] = useState<{ strokes: number[]; plan: { x: number; y: number }[][] } | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [speed, setSpeed] = useState(0);
+  const progressRef = useRef(0);
+
+  useEffect(() => {
+    const sample = (path: SVGPathElement | null) => {
+      if (!path) return [];
+      const length = path.getTotalLength();
+      return Array.from({ length: Math.ceil(length) + 1 }, (_, i) => {
+        const point = path.getPointAtLength(Math.min(i, length));
+        return { x: point.x, y: point.y };
+      });
+    };
+    setSamples({
+      strokes: strokeRefs.current.map((p) => p?.getTotalLength() ?? 0),
+      plan: simPlan.map((s) => sample("draw" in s ? strokeRefs.current[s.draw] : gapRefs.current[s.gap])),
+    });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      progressRef.current = 1;
+      setProgress(1);
+      setPlaying(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !samples) return;
+    let frame = 0;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      const next = Math.min(1, progressRef.current + (dt / 14000) * [1, 2, 4][speed]);
+      progressRef.current = next;
+      setProgress(next);
+      if (next < 1) frame = requestAnimationFrame(step);
+      else setPlaying(false);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, speed, samples]);
+
+  const lengths = samples ? { strokes: samples.strokes } : null;
+  const segments = samples ? samples.plan.map((points) => Math.max(0, points.length - 1)) : [];
+  const total = segments.reduce((a, b) => a + b, 0) || 1;
+  let remaining = progress * total;
+  let walker = { x: 150, y: 182, angle: -90 };
+  let penDown = true;
+  const drawn = simStrokes.map(() => 0);
+  simPlan.forEach((s, i) => {
+    const length = segments[i] ?? 0;
+    const along = Math.max(0, Math.min(length, remaining));
+    if ("draw" in s) drawn[s.draw] = along;
+    const points = samples?.plan[i];
+    if (points?.length && remaining >= 0 && remaining <= length + 0.001) {
+      const a = points[Math.min(points.length - 2, Math.floor(along))] ?? points[0];
+      const b = points[Math.min(points.length - 1, Math.floor(along) + 1)] ?? a;
+      walker = { x: a.x, y: a.y, angle: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI };
+      penDown = "draw" in s;
+    }
+    remaining -= length;
+  });
+  const meters = Math.round(progress * total * 1.6);
+  const seconds = Math.round(meters / 1.4);
+  const time = `${n(Math.floor(seconds / 60))}:${n(seconds % 60).padStart(2, n(0))}`;
+  const strokesDone = drawn.filter((d, i) => lengths && d >= lengths.strokes[i] - 1).length;
+  const done = progress >= 1;
+
+  return (
+    <div className="walksim-scene">
+      <div className="walksim-hud">
+        <span className="walksim-pen" data-down={penDown && !done}>
+          {done ? label("✓ اكتملت الرسمة", "✓ Drawing complete") : penDown ? label("✎ القلم نازل", "✎ Pen down") : label("القلم مرفوع", "Pen lifted")}
+        </span>
+        <span>{n(meters)} {label("م", "m")}</span>
+        <span>{time}</span>
+        <span>{label(`${n(strokesDone)}/${n(3)} خطوط`, `${strokesDone}/3 strokes`)}</span>
+      </div>
+      <svg className="walk-board walksim-board" data-background="map" viewBox="0 0 300 200" role="img"
+        aria-label={label("محاكاة مشي يرسم شعار أثر على الخريطة", "Simulated walk drawing the Athar sprout on the map")}>
+        <g className="walk-map" aria-hidden="true">
+          <path d="M0 44H300M0 104H300M0 166H300M48 0V200M146 0V200M226 0V200" />
+          <path className="walk-park" d="M58 112h78v46H58z" />
+          <path className="walk-river" d="M0 20 C80 34 120 6 190 18 S280 30 300 14" />
+        </g>
+        {simStrokes.map((d, i) => (
+          <path key={`ghost-${i}`} className="walksim-ghost" d={d} />
+        ))}
+        {simGaps.map((d, i) => (
+          <path key={`gap-${i}`} ref={(el) => { gapRefs.current[i] = el; }} className="walksim-gap" d={d} />
+        ))}
+        {simStrokes.map((d, i) => (
+          <path
+            key={`stroke-${i}`}
+            ref={(el) => { strokeRefs.current[i] = el; }}
+            className="walk-stroke"
+            d={d}
+            style={lengths ? { strokeDasharray: lengths.strokes[i], strokeDashoffset: lengths.strokes[i] - drawn[i] } : { opacity: 0 }}
+          />
+        ))}
+        {lengths && !done && (
+          <g transform={`translate(${walker.x} ${walker.y})`}>
+            <circle className="walksim-pulse" r="9" />
+            <g transform={`rotate(${walker.angle})`}>
+              <path className="walksim-arrow" data-down={penDown} d="M7 0 L-4 -5 L-2 0 L-4 5 Z" />
+            </g>
+          </g>
+        )}
+      </svg>
+      <div className="art-actions">
+        <button type="button" className="art-button" onClick={() => {
+          if (done) { progressRef.current = 0; setProgress(0); }
+          setPlaying(!playing || done);
+        }}>
+          {done ? label("↺ أعد المشي", "↺ Walk again") : playing ? label("❚❚ إيقاف", "❚❚ Pause") : label("▶ تابع المشي", "▶ Keep walking")}
+        </button>
+        <Options items={["1×", "2×", "4×"]} value={speed} onChange={setSpeed} name={label("سرعة المشي", "Walking speed")} />
+      </div>
+    </div>
+  );
+}

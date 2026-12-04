@@ -25,7 +25,8 @@ export type Artwork =
   | "voice"
   | "web"
   | "walking"
-  | "widget";
+  | "widget"
+  | "walksim";
 export type Story = {
   id: Artwork;
   text: Record<Language, { title: string; description: string; hint: string }>;
@@ -311,19 +312,6 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "Move today’s steps to see the goal.",
       ],
     ),
-    story(
-      "walking",
-      [
-        "سبورة المشي",
-        "اضغط القلم وامشِ، ومسارك يترسم على الخريطة. ارفع القلم للتنقّل بين الحروف بدون خط بينها، واحفظ صورة المسار بخلفية شفافة أو مع الخريطة.",
-        "ارسم بإصبعك، وارفع القلم بين الرسمات.",
-      ],
-      [
-        "Walking board",
-        "Tap the pen and walk, and your route draws on the map. Lift the pen to move between letters without a connecting line, then save the route image with a transparent background or the map.",
-        "Draw with your finger and lift the pen between strokes.",
-      ],
-    ),
   ],
   rhythm: [
     story(
@@ -363,6 +351,34 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
         "Athar widget",
         "Nutrition rings on your Home Screen, shortcuts to the camera and search, and workout sets you can log right from the widget without opening the app.",
         "Change the widget size and try the buttons.",
+      ],
+    ),
+  ],
+  drawing: [
+    story(
+      "walksim",
+      [
+        "شوفها وهي تترسم",
+        "محاكاة لمشوار على سبورة المشي: المشي يرسم شعار أثر خطوة بخطوة، والقلم يرتفع بين الخطوط عشان ما ينرسم خط بينها. المسافة والوقت يتحدّثون أول بأول.",
+        "شغّل المشي وغيّر السرعة.",
+      ],
+      [
+        "Watch it draw",
+        "A simulated walk on the walking board: each step draws the Athar sprout, and the pen lifts between strokes so no line joins them. Distance and time update as you go.",
+        "Play the walk and change the speed.",
+      ],
+    ),
+    story(
+      "walking",
+      [
+        "سبورة المشي",
+        "اضغط القلم وامشِ، ومسارك يترسم على الخريطة. ارفع القلم للتنقّل بين الحروف بدون خط بينها، واحفظ صورة المسار بخلفية شفافة أو مع الخريطة.",
+        "ارسم بإصبعك، وارفع القلم بين الرسمات.",
+      ],
+      [
+        "Walking board",
+        "Tap the pen and walk, and your route draws on the map. Lift the pen to move between letters without a connecting line, then save the route image with a transparent background or the map.",
+        "Draw with your finger and lift the pen between strokes.",
       ],
     ),
   ],
@@ -460,6 +476,10 @@ export const crystalCaptions: Record<Artwork, Record<Language, string>> = {
   walking: {
     ar: "ارسم بمشيك على الخريطة.",
     en: "Draw on the map as you walk.",
+  },
+  walksim: {
+    ar: "محاكاة مشي يرسم شعار أثر.",
+    en: "A simulated walk drawing the Athar sprout.",
   },
   widget: {
     ar: "أثر على شاشتك الرئيسية.",

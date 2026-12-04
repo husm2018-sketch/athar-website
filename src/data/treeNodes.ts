@@ -1,6 +1,6 @@
 import type { Language } from "../i18n/site";
 
-export type NodeId = "nutrition" | "training" | "ai" | "progress" | "rhythm";
+export type NodeId = "nutrition" | "training" | "ai" | "progress" | "rhythm" | "drawing";
 type Localized = {
   title: string;
   headline: string;
@@ -149,6 +149,24 @@ export const treeNodes: readonly TreeNode[] = [
         description:
           "A day boundary that fits your shifts, and fasting hours that suit your routine.",
         steps: ["Set your own day boundary.", "Follow your fasting window."],
+      },
+    },
+  },
+  {
+    id: "drawing",
+    route: "features/drawing",
+    text: {
+      ar: {
+        title: "سبورة المشي",
+        headline: "امشِ، وخلّ مشيك يرسم.",
+        description: "اضغط القلم وامشِ، ومسارك يترسم على الخريطة كرسمة تحفظها وتشاركها.",
+        steps: ["اضغط القلم وابدأ المشي.", "ارفع القلم للتنقّل بين الرسمات.", "احفظ صورة المسار."],
+      },
+      en: {
+        title: "Walking board",
+        headline: "Walk, and let your walk draw.",
+        description: "Tap the pen and walk, and your route draws on the map as a picture you can save and share.",
+        steps: ["Tap the pen and start walking.", "Lift the pen to move between drawings.", "Save your route image."],
       },
     },
   },

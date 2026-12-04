@@ -481,3 +481,13 @@ html[dir="rtl"] .icon-arrow {
 @media (prefers-reduced-motion: reduce) {
   .brand .brand-mark { transition: none; }
 }
+
+/* Soft cross-fade between pages (supported browsers), never a white flash. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: page-out .32s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: page-in .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes page-out { to { opacity: 0; filter: blur(4px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01s; }
+}

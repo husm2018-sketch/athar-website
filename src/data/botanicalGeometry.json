@@ -5,6 +5,7 @@
     "training": { "x": 565, "y": 285, "side": -1, "trunkY": 345 },
     "ai": { "x": 555, "y": 485, "side": -1, "trunkY": 550 },
     "progress": { "x": 835, "y": 545, "side": 1, "trunkY": 610 },
-    "rhythm": { "x": 790, "y": 680, "side": 1, "trunkY": 725 }
+    "rhythm": { "x": 790, "y": 680, "side": 1, "trunkY": 725 },
+    "drawing": { "x": 800, "y": 205, "side": 1, "trunkY": 262 }
   }
 }

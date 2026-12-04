@@ -2,10 +2,10 @@
 import { useState, type CSSProperties } from "react";
 import type { Language } from "../../i18n/site";
 import { TypedText } from "./TypedText";
-import { VoiceArt, WalkingArt, WebArt, WidgetArt } from "./AppArtwork";
+import { VoiceArt, WalkingArt, WalkSimArt, WebArt, WidgetArt } from "./AppArtwork";
 
-export type ExtraArtwork = "mealprep" | "science" | "ghost" | "weight" | "steps" | "voice" | "web" | "walking" | "widget";
-export const extraArtworks: readonly ExtraArtwork[] = ["mealprep", "science", "ghost", "weight", "steps", "voice", "web", "walking", "widget"];
+export type ExtraArtwork = "mealprep" | "science" | "ghost" | "weight" | "steps" | "voice" | "web" | "walking" | "widget" | "walksim";
+export const extraArtworks: readonly ExtraArtwork[] = ["mealprep", "science", "ghost", "weight", "steps", "voice", "web", "walking", "widget", "walksim"];
 
 type Props = { lang: Language };
 
@@ -301,6 +301,7 @@ export function ExtraArt({ kind, lang }: { kind: ExtraArtwork; lang: Language })
   if (kind === "web") return <WebArt lang={lang} />;
   if (kind === "walking") return <WalkingArt lang={lang} />;
   if (kind === "widget") return <WidgetArt lang={lang} />;
+  if (kind === "walksim") return <WalkSimArt lang={lang} />;
   return <StepsArt lang={lang} />;
 }
 
@@ -314,4 +315,5 @@ export const extraWhispers: Record<ExtraArtwork, Record<Language, string>> = {
   web: { ar: "إجابة معها مصادرها.", en: "Answers that show their sources." },
   walking: { ar: "مشيك يصير رسمة.", en: "Your walk becomes a drawing." },
   widget: { ar: "يومك من الشاشة الرئيسية.", en: "Your day, right on the Home Screen." },
+  walksim: { ar: "كل خطوة ترسم جزء.", en: "Every step draws a little more." },
 };

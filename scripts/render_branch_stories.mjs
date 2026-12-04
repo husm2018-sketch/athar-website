@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 const only=(process.env.ATHAR_STORIES||'').split(',').filter(Boolean);
-const groups = {nutrition:['meal','barcode','search','label','cycling','mealprep'],training:['plan','performance','fatigue','comparison','science','ghost'],ai:['chat','import','edit','voice','web'],progress:['progress','weight','steps','walking'],rhythm:['fasting','day','widget']};
+const groups = {nutrition:['meal','barcode','search','label','cycling','mealprep'],training:['plan','performance','fatigue','comparison','science','ghost'],ai:['chat','import','edit','voice','web'],progress:['progress','weight','steps'],rhythm:['fasting','day','widget'],drawing:['walksim','walking']};
 const base=process.env.ATHAR_PREVIEW_URL || 'http://127.0.0.1:61543/';
 await mkdir('assets/space/stories',{recursive:true});
 const browser=await chromium.launch();

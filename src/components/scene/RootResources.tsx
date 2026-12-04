@@ -79,6 +79,8 @@ function RootDocument({ lang, id, title }: { lang: Language; id: ResourceId; tit
       observer = new ResizeObserver(resize);
       observer.observe(doc.body);
       resize();
+      // Reveal only once the styled document is ready, so no blank frame shows.
+      requestAnimationFrame(() => { element.dataset.loaded = "true"; });
     };
     element.addEventListener("load", fit);
     if (element.contentDocument?.readyState === "complete") fit();
@@ -169,9 +171,6 @@ export function RootResources({ lang, group }: { lang: Language; group: NodeId |
         aria-expanded={Boolean(active === id)} onClick={event => choose(event, id)}>{t[key]}</a>)}
     </nav>
     {doc && <div className="root-document" ref={panel} tabIndex={-1} inert={!active}>
-      <button type="button" className="root-close" onClick={() => navigate(null)}>
-        ↑ {lang === "ar" ? "العودة للجذور" : "Back to roots"}
-      </button>
       <RootDocument key={doc[0]} id={doc[0]} title={t[doc[1]]} lang={lang} />
     </div>}
   </div>;

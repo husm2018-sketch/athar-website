@@ -138,6 +138,7 @@ def site_shell(page, title, description, content, *, schema=None):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
+  <style>html{{background:#0b0d10;color-scheme:dark}}@view-transition{{navigation:auto}}</style>
   <title>{escape(title)}</title>
   <meta name="description" content="{meta_description}">
   <link rel="canonical" href="{page.canonical()}">

@@ -9,7 +9,8 @@ const groups = {
   nutrition: ["meal", "barcode", "search", "label", "cycling", "mealprep"],
   training: ["plan", "performance", "fatigue", "comparison", "science", "ghost"],
   ai: ["chat", "import", "edit", "voice", "web"],
-  progress: ["progress", "weight", "steps", "walking"],
+  progress: ["progress", "weight", "steps"],
+  drawing: ["walksim", "walking"],
   rhythm: ["fasting", "day", "widget"],
 };
 
@@ -95,7 +96,7 @@ async function verifyBranchReturn(page) {
   await page.waitForTimeout(550);
   assert.match(await filter(), /blur\(0px\)/, "Hover reveals the picture");
   await page.mouse.move(10, 10);
-  await page.waitForTimeout(550);
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-story="label"] .branch-photo')).filter.includes("blur(3px)"), null, { timeout: 3000 }).catch(() => {});
   assert.match(await filter(), /blur\(3px\)/, "Leaving restores the blur");
   await page.locator('[data-story="label"]').click();
   await page.locator('.story-viewer[open] .art-label').waitFor();
@@ -140,7 +141,7 @@ async function verifyBranchReturn(page) {
   await page.waitForSelector('.orbital-scene[data-returning="false"]');
   assert.equal(await page.locator(".branch-canopy").count(), 0);
 
-  assert.equal(await page.locator(".tree-link:visible").count(), 5, "Sibling labels return after the bough has fully folded");
+  assert.equal(await page.locator(".tree-link:visible").count(), 6, "Sibling labels return after the bough has fully folded");
 
   // Browser history must use the same return, including a branch still growing.
   await page.locator('[data-node="progress"]').click();
@@ -345,10 +346,10 @@ async function main() {
     await staticPage.goto(url("ar/"));
     assert.equal(
       await staticPage.locator(".static-explorer article").count(),
-      24,
+      25,
     );
     console.log(
-      "PASS all 24 bilingual feature stories, same-document navigation, hover, history, keyboard, reload, sliders, comparison, axe, mobile layouts, reduced motion and fallbacks.",
+      "PASS all 25 bilingual feature stories, same-document navigation, hover, history, keyboard, reload, sliders, comparison, axe, mobile layouts, reduced motion and fallbacks.",
     );
   } finally {
     await browser.close();

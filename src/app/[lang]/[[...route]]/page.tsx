@@ -263,7 +263,6 @@ export default async function Page({ params }: Props) {
             initial={active}
             landing={
               <>
-                <p className="scene-kicker">{t.tagline}</p>
                 <h1>
                   {t.headline[0]}
                   <br />
@@ -276,10 +275,6 @@ export default async function Page({ params }: Props) {
                     {t.download}
                   </a>
                 </div>
-                <p className="explore-hint">
-                  <span aria-hidden="true">✳</span>
-                  {t.explore}
-                </p>
               </>
             }
           />
