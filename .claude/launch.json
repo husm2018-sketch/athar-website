@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "athar-premium-dev",
+      "url": "http://127.0.0.1:3210",
+      "port": 3210
+    }
+  ]
+}
