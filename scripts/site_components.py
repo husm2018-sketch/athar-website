@@ -156,8 +156,8 @@ def site_shell(page, title, description, content, *, schema=None):
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{escape(d['previewLabel'], quote=True)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="{page.asset('athar-favicon.png')}" type="image/png">
-  <link rel="apple-touch-icon" href="{page.asset('athar-favicon.png')}">
+  <link rel="icon" href="{page.asset('athar-favicon.png?v=2')}" type="image/png">
+  <link rel="apple-touch-icon" href="{page.asset('athar-favicon.png?v=2')}">
   <link rel="stylesheet" href="{page.asset('fonts/fonts.css')}">
   <link rel="stylesheet" href="{base}styles.css">
   {page_style}

@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 
 await mkdir("public", { recursive: true });
 await cp("assets", "public/assets", { recursive: true });
+await cp("favicon.ico", "public/favicon.ico");
 await Promise.all([
   cp(
     "node_modules/@fontsource-variable/manrope/LICENSE",

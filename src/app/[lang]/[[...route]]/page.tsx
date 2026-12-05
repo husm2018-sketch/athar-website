@@ -67,7 +67,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    icons: { icon: href("assets/athar-favicon.png"), apple: href("assets/athar-favicon.png") },
+    // The version query makes browsers drop the old purple logo they cached for this domain.
+    icons: {
+      icon: [
+        { url: href("favicon.ico"), sizes: "any" },
+        { url: href("assets/athar-favicon.png?v=2"), type: "image/png", sizes: "256x256" },
+      ],
+      apple: href("assets/athar-favicon.png?v=2"),
+    },
     alternates: {
       canonical: url,
       languages: {
