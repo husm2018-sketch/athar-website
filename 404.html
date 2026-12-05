@@ -1,21 +1,30 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#090a0b" />
-    <link rel="icon" type="image/png" href="https://husm2018-sketch.github.io/athar-website/assets/athar-icon.png" />
-    <link rel="stylesheet" href="https://husm2018-sketch.github.io/athar-website/styles.css" />
-    <title>الصفحة غير موجودة | أثر</title>
-  </head>
-  <body>
-    <main class="redirect-page">
-      <section class="redirect-card">
-        <h1>الصفحة غير موجودة</h1>
-        <p>ربما تغيّر الرابط أو كُتب بصورة غير صحيحة.</p><p lang="en" dir="ltr">This page couldn’t be found. Let’s get you back to Athar.</p>
-        <a class="button" href="https://husm2018-sketch.github.io/athar-website/">العودة إلى الصفحة الرئيسية</a>
-      <p style="margin-top:24px"><a href="https://husm2018-sketch.github.io/athar-website/en/" lang="en">English home ↗</a></p></section>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أثر — انتقل الموقع</title>
+<link rel="canonical" href="https://athargroup.online/">
+<script>
+  // The Athar website moved to athargroup.online. Every old page has the same
+  // path there, so keep the path, query and anchor and drop the repo prefix.
+  (function () {
+    var path = location.pathname.replace(/^\/athar-website(?=\/|$)/, '') || '/';
+    location.replace('https://athargroup.online' + path + location.search + location.hash);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://athargroup.online/"></noscript>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: #0a0a0b; color: #f5efe2; font: 17px/1.6 -apple-system, system-ui, sans-serif;
+         text-align: center; padding: 16px; box-sizing: border-box; }
+  a { color: #e8c875; }
+</style>
+</head>
+<body>
+  <p>انتقل موقع أثر إلى <a href="https://athargroup.online/">athargroup.online</a><br>
+  <span lang="en" dir="ltr">The Athar website moved to <a href="https://athargroup.online/en/">athargroup.online</a></span></p>
+</body>
 </html>
