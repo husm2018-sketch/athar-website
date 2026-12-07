@@ -3,8 +3,37 @@
   "configurations": [
     {
       "name": "athar-premium-dev",
-      "url": "http://127.0.0.1:3210",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3210",
+        "-H",
+        "127.0.0.1"
+      ],
       "port": 3210
+    },
+    {
+      "name": "athar-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/s/480276903068/scratchpad/serve.mjs",
+        "out",
+        "61543"
+      ],
+      "port": 61543
+    },
+    {
+      "name": "athar-baseline",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/s/480276903068/scratchpad/serve.mjs",
+        "/private/tmp/claude-501/s/480276903068/scratchpad/baseline/out",
+        "61545"
+      ],
+      "port": 61545
     }
   ]
 }

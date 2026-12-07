@@ -124,7 +124,8 @@ def site_shell(page, title, description, content, *, schema=None):
     schema = schema or {'@type': 'WebPage', 'name': title, 'description': description}
     schema = {'@context': 'https://schema.org', **schema, 'url': page.canonical(), 'inLanguage': page.lang}
     structured = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
-    social = f'{ORIGIN}assets/social/athar-{page.lang}.png'
+    # The same card as the landing page; bump v= when it is re-rendered.
+    social = f'{ORIGIN}assets/social/growth-{page.lang}.jpg?v=2'
     branding = f'<img class="brand-mark" src="{page.asset("athar-mark.webp")}" width="38" height="38" alt=""><span>{escape(d["brand"])}</span>'
     utility_links = ''.join(f'<a href="{page.path(slug)}">{escape(d[slug])}</a>' for slug in UTILITIES)
     marketing = page.slug in MARKETING
@@ -154,7 +155,7 @@ def site_shell(page, title, description, content, *, schema=None):
   <meta property="og:image" content="{social}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{escape(d['previewLabel'], quote=True)}">
+  <meta property="og:image:alt" content="{'مزايا أثر' if page.ar else 'Explore Athar features'}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{page.asset('athar-favicon.png?v=2')}" type="image/png">
   <link rel="apple-touch-icon" href="{page.asset('athar-favicon.png?v=2')}">

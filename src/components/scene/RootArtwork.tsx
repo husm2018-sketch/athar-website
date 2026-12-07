@@ -66,14 +66,66 @@ export function RootArtwork({ ids, active, group, hasDocument }: {
     const drawings = [...svg.querySelectorAll<SVGGElement>(".root-shoot")];
     const back = menu.parentElement?.querySelector(".root-close");
     const labels = [...menu.querySelectorAll("a")];
+    // Phones: the six links sit in three mirrored pairs either side of the
+    // trunk. Each root leaves its painted tip heading down and turns into its
+    // link. The outermost tip feeds the nearest pair and the innermost the
+    // deepest, so the roots fan out without crossing or passing under a label.
+    function drawPaired(box: DOMRect, world: DOMRect, scale: number, ends: DOMRect[]) {
+      const centre = world.left - box.left + 700 * scale;
+      const sides = ends.map(rect => rect.left + rect.width / 2 - box.left < centre ? -1 : 1);
+      let deepest = 0, top = Infinity;
+      ends.forEach((label, i) => {
+        const side = sides[i];
+        const rank = ends.filter((other, j) => sides[j] === side && other.top < label.top - 2).length;
+        const ownTips = tips.filter(tip => Math.sign(tip.x - 700) === side)
+          .sort((a, b) => side * (b.x - a.x));
+        const tip = ownTips[Math.min(rank, ownTips.length - 1)];
+        const x = world.left - box.left + tip.x * scale, y = world.top - box.top + tip.y * scale;
+        const ex = (side < 0 ? label.right : label.left) - box.left - side * 7;
+        const ey = label.top - box.top + label.height / 2;
+        const reach = Math.abs(ex - x);
+        // Lean outward a touch at first, the way a root splays from the crown.
+        const lean = side * Math.min(4, reach * .15);
+        const stem = `M${x} ${y} C${x + lean} ${y + (ey - y) * .5} ${ex - side * Math.min(30, reach * .95)} ${ey} ${ex} ${ey}`;
+        const root = drawings[i];
+        const core = root.querySelector<SVGPathElement>(".root-stem")!;
+        core.setAttribute("d", stem);
+        // Fine rootlets along the lower half, alternating to either side.
+        const length = core.getTotalLength();
+        const hair = [.42, .66, .86].map((at, n) => {
+          const p = core.getPointAtLength(length * at), q = core.getPointAtLength(length * at + 1);
+          const angle = Math.atan2(q.y - p.y, q.x - p.x);
+          const turn = (n % 2 ? -1 : 1) * side * .9 + .35;
+          const size = 7 - n * 1.4;
+          const tx = Math.cos(angle + turn) * size, ty = Math.abs(Math.sin(angle + turn) * size) + 2;
+          return `M${p.x} ${p.y} q${tx * .35} ${ty * .55} ${tx} ${ty}`;
+        }).join(" ");
+        root.querySelector(".root-hair")!.setAttribute("d", hair);
+        deepest = Math.max(deepest, ey);
+        top = Math.min(top, y);
+      });
+      // A fine taproot holds the centre line and fades below the last pair.
+      const tap = svg?.querySelector<SVGPathElement>(".root-tap");
+      const fade = svg?.querySelector<SVGLinearGradientElement>("#root-tap-fade");
+      if (tap && fade) {
+        const end = deepest + 46;
+        tap.setAttribute("d", `M${centre} ${top - 4} C${centre + 2} ${top + (end - top) * .35} ${centre - 2} ${top + (end - top) * .7} ${centre} ${end}`);
+        fade.setAttribute("y1", String(top));
+        fade.setAttribute("y2", String(end));
+      }
+    }
+
     // Work in CSS pixels. The actual trunk and actual links remain connected
-    // through camera moves, RTL layout, zoom, and font/viewport changes.
+    // through RTL layout, zoom, and font/viewport changes.
     function draw() {
-      if (!menu || !camera) return;
+      if (!menu || !camera || !svg) return;
       const box = menu.getBoundingClientRect();
       const world = camera.getBoundingClientRect();
       const scale = world.width / 1400;
       const ends = labels.map(link => link.getBoundingClientRect());
+      const paired = window.matchMedia("(max-width: 760px)").matches;
+      svg.dataset.layout = paired ? "paired" : "spread";
+      if (paired) return drawPaired(box, world, scale, ends);
       const ordered = [...ends].sort((a,b) => {
         const ax = a.left+a.width/2, bx = b.left+b.width/2;
         if (Math.abs(ax-bx)>2) return ax-bx;
@@ -90,19 +142,10 @@ export function RootArtwork({ ids, active, group, hasDocument }: {
         const dx = ex - x, dy = ey - y;
         const mx = x + dx * .56, my = y + dy * .57;
         const twist = (i % 2 ? 1 : -1) * 8;
-        let stem = `M${x} ${y} C${handleX} ${handleY} ${x + dx * .32} ${my - twist} ${mx} ${my}
+        const stem = `M${x} ${y} C${handleX} ${handleY} ${x + dx * .32} ${my - twist} ${mx} ${my}
           S${ex - twist} ${ey - dy * .28} ${ex} ${ey}`;
-        let hair = `M${mx} ${my} q${dx * .13} ${dy * .07} ${dx * .18 + twist} ${dy * .22}
+        const hair = `M${mx} ${my} q${dx * .13} ${dy * .07} ${dx * .18 + twist} ${dy * .22}
           t${dx * .07} ${dy * .13}`;
-        if (window.matchMedia("(max-width: 760px)").matches && i >= 2) {
-          // The deeper roots follow the centre aisle past the preceding row.
-          const side = Math.sign(ex - box.width / 2);
-          const aisle = box.width / 2 + side * (i >= 4 ? 5 : 16);
-          const turn = ey - 26;
-          stem = `M${x} ${y} C${handleX} ${handleY} ${aisle} ${turn - 38} ${aisle} ${turn}
-            C${aisle} ${turn + 21} ${ex} ${ey - 20} ${ex} ${ey}`;
-          hair = `M${aisle} ${turn} q${-side * 7} 15 ${-side * 4} 23`;
-        }
         const root = drawings[i];
         const core = root.querySelector<SVGPathElement>(".root-stem")!;
         core.setAttribute("d", stem);
@@ -132,30 +175,41 @@ export function RootArtwork({ ids, active, group, hasDocument }: {
         positionSprigs(extension, curve, extensionSprigs, box.width, i+6);
       });
     }
+    // The roots fold away whenever the camera leaves the overview, so they
+    // only need redrawing once it settles, never on every frame of a flight.
     let frame = 0;
-    const track = () => {
-      draw();
-      if (camera.getAnimations().some(animation => animation.playState === "running")) frame = requestAnimationFrame(track);
+    const update = (event?: Event) => {
+      if (event?.type === "transitionend" && event.target !== camera) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(draw);
     };
-    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(track); };
+    // Draw now, and again once the scene has placed its camera this frame
+    // (it runs after this effect; reduced motion moves it with no transition).
     draw();
-    const observer = new ResizeObserver(update);
+    update();
+    const observer = new ResizeObserver(() => update());
     observer.observe(menu);
     if (scene) observer.observe(scene);
     if (back) observer.observe(back);
     if (camera.parentElement) observer.observe(camera.parentElement);
     labels.forEach(link => observer.observe(link));
-    camera.addEventListener("transitionrun", update);
     camera.addEventListener("transitionend", update);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      camera.removeEventListener("transitionrun", update);
       camera.removeEventListener("transitionend", update);
     };
   }, [group, hasDocument]);
 
   return <svg ref={drawing} className="roots-drawing" aria-hidden="true">
+    <defs>
+      <linearGradient id="root-tap-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#c6c7ce" stopOpacity=".9" />
+        <stop offset=".72" stopColor="#c6c7ce" stopOpacity=".45" />
+        <stop offset="1" stopColor="#c6c7ce" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <path className="root-tap" pathLength={1} stroke="url(#root-tap-fade)" />
     {ids.map((id, index) => <g className="root-shoot" key={id}
       style={{ "--root-delay": `${index*34}ms` } as CSSProperties}>
       <path className="root-stem" pathLength={1} />

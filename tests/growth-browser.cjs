@@ -93,7 +93,8 @@ async function verifyBranchReturn(page) {
   const filter = () => picture.evaluate(el => getComputedStyle(el).filter);
   assert.match(await filter(), /blur\(3px\)/);
   await page.locator('[data-story="label"]').hover();
-  await page.waitForTimeout(550);
+  // Wait for the eased transition to land exactly on 0 rather than a fixed delay.
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-story="label"] .branch-photo')).filter.includes("blur(0px)"), null, { timeout: 3000 }).catch(() => {});
   assert.match(await filter(), /blur\(0px\)/, "Hover reveals the picture");
   await page.mouse.move(10, 10);
   await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-story="label"] .branch-photo')).filter.includes("blur(3px)"), null, { timeout: 3000 }).catch(() => {});
@@ -362,7 +363,7 @@ async function main() {
     const forced = await desktop.addStyleTag({ content:
       "html, body, body :not(iframe) { background-color: #181a1b !important; color: #e8e6e3 !important; }"
     });
-    for (const selector of [".tree-roots", ".growth-fallback", ".space-ground", ".intro-bough", ".site-bar"]) {
+    for (const selector of [".tree-roots", ".growth-fallback", ".space-ground", ".orbit-intro", ".site-bar"]) {
       assert.equal(await desktop.locator(selector).evaluate(el => getComputedStyle(el).backgroundColor),
         "rgba(0, 0, 0, 0)", `Forced dark mode covered ${selector}`);
     }

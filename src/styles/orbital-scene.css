@@ -295,9 +295,6 @@
   transition-duration: .86s;
   transition-timing-function: cubic-bezier(.45, 0, .55, 1);
 }
-.orbital-scene[data-returning="true"] .orbit-intro {
-  visibility: hidden;
-}
 .orbit-camera .branch-canopy[data-expanded="false"] .subbranch-node {
   pointer-events: none;
 }
@@ -419,20 +416,26 @@
 .subbranch-node:is(:hover,[aria-current],:focus-visible) { z-index: 4; }
 .orbit-intro {
   position: absolute;
-  left: 5%;
-  top: calc(73px + var(--stage-height) * .84);
+  left: clamp(28px, 5vw, 88px);
+  top: calc(73px + var(--stage-height) * .82);
   transform: translateY(-100%);
-  width: min(23%,310px);
+  width: min(24%, 320px);
   pointer-events: none;
+  transition: opacity .5s ease, translate .7s var(--flight), visibility 0s;
+}
+/* Fades rather than unmounting, so the page never shifts when a branch opens. */
+.orbit-intro[data-hidden="true"] {
+  opacity: 0;
+  translate: 0 -12px;
+  visibility: hidden;
+  transition: opacity .28s ease, translate .5s var(--flight), visibility 0s .28s;
 }
 .orbit-intro a { pointer-events: auto; }
 .orbit-intro h1 { font-size: 30px; line-height: 1.5; font-weight: 500; }
 .orbit-intro h1 em { font-style: normal; color: #d9ccd8; }
 .orbit-intro .scene-kicker { font-size: 11px; color: #c8bfcf; }
 .orbit-intro .scene-description { font-size: 13px; color: #c5bccb; }
-.orbit-intro .scene-actions { margin-top: 20px; }
-.orbit-intro .cta { font-size: 12px; min-height: 40px; background: #dbd0b6; }
-.orbit-intro .explore-hint { font-size: 12px; color: #c9becf; }
+.orbit-intro .scene-actions { margin-top: 22px; }
 .orbit-stage .back-link {
   position: absolute;
   left: 4%;
@@ -450,23 +453,13 @@
 .orbital-scene:not([data-active=""]) .starfield { transform: translateX(-3%) scale(1.04); }
 html[lang="ar"] .tree-roots .tree-link,
 html[lang="ar"] .crystal-title { direction: rtl; }
-@media (max-width: 760px) {
-  .orbital-scene { --stage-height: clamp(400px, 124vw, 660px); display:flex; flex-direction:column; }
-  .orbit-stage { position:relative; inset:auto; flex:none; order:-1; }
-  .orbital-scene:not([data-active=""]) { --stage-height: 510px; }
-  .tree-roots .tree-link[aria-current] { translate: 0 46px; }
-  .orbit-intro { order:-2; position:relative; transform:none; inset:auto; width:calc(100% - 44px); margin:0 auto; padding:18px 0 0; text-align:center; }
-  .orbit-intro h1 { font-size:32px; }
-  .orbit-intro .scene-actions { justify-content:center; }
-  .orbit-intro .explore-hint { display:none; }
-  .orbit-stage .back-link { bottom:16px; left:14px; }
-
-}
 @media (prefers-reduced-motion: reduce) {
   .orbital-scene * { animation:none !important; transition:none !important; }
 }
 
-.scene-reader-title { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* Wide screens keep the open section's name for assistive technology only;
+   phones show it above the bough (see the phone layout below). */
+.scene-branch-heading { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 .space-backdrop[data-idle="true"] :is(.starfield i, .meteor-field i, .aurora i, .horizon-mist, .firefly-field i) { animation-play-state: paused; }
 
@@ -671,27 +664,8 @@ body:has(#main-content .orbital-scene) .site-bar {
   position: absolute; top: 0; left: 0; width: 100%; background: transparent !important; border: 0;
 }
 .orbital-scene { padding-top: 73px; }
-.intro-bough {
-  position: absolute; inset: 0; width: 100%; height: 100%; fill: none;
-  stroke: #c2beaf; stroke-width: 1.4; stroke-linecap: round; pointer-events: none;
-}
-.orbit-intro { z-index: 1; text-align: right; }
-.orbit-intro h1 { display: inline-block; margin-block: 8px; }
-.orbit-intro .cta { color: #1a1811; }
-@media (max-width: 1000px) {
-  .orbital-scene { display: flex; flex-direction: column; }
-  .orbit-intro { order: -2; position: relative; inset: auto; transform: none; text-align: center;
-    width: calc(100% - 88px); max-width: 500px; margin: 0 auto; padding: 8px 0 0; }
-  .orbit-stage { order: -1; flex: none; }
-  .orbit-intro .scene-actions { justify-content: center; }
-}
+.orbit-intro { z-index: 1; text-align: start; }
 @media (max-width: 760px) { .orbital-scene { padding-top: 64px; } }
-
-@media (max-width: 760px) {
-  .underground { width: min(440px,100%); grid-template-columns: repeat(2, minmax(0,1fr)); padding: 22px 8px 0; row-gap: 14px; }
-  .underground a { font-size: 13px; max-width: 100%; }
-  .underground a:nth-of-type(even) { margin-top: 0; }
-}
 
 .viewer-art .feature-art { filter: grayscale(1) sepia(.38); }
 .viewer-viewport { border-color: #b8ae94; }
@@ -703,7 +677,7 @@ body:has(#main-content .orbital-scene) .site-bar {
 #main-content .orbital-scene :is(.orbit-stage,.orbit-camera,.tree-silhouette,.growth-fallback,.tree-roots,
 .tree-link,.tree-link span,.branch-canopy,.botanical-bough,.space-ground,.space-backdrop,.sky-window,.meteor-field,
 .starfield,.subbranch-node,.orbit-intro,.orbit-intro h1,.orbit-intro em,.orbit-intro p,.orbit-intro .scene-actions,
-.root-resources,.root-document,.underground,.underground a,.roots-drawing,.intro-bough,.crystal-title) {
+.root-resources,.root-document,.underground,.underground a,.roots-drawing,.crystal-title,.scene-branch-heading) {
   background-color: transparent !important;
 }
 #main-content .space-backdrop .night-glow { background-color: #07090e !important; }
@@ -716,8 +690,6 @@ body:has(#main-content .orbital-scene) .site-bar :is(div,nav,a,span) { backgroun
 .orbit-camera:not([data-ready]) { transition: none; }
 @media (min-width: 761px) { .tree-roots .tree-link[aria-current] { translate: 0 14px; } }
 
-#main-content .orbit-intro .cta { background-color: #dbd0b6 !important; color: #1a1811 !important; }
-#main-content .orbit-intro .cta svg { background-color: transparent !important; color: inherit !important; }
 #main-content .orbital-scene :is(.story-viewer,.viewer-content,.viewer-toolbar,.viewer-zoom,.viewer-copy,.viewer-art) { background-color: transparent !important; }
 #main-content .viewer-card { background-color: #191a18 !important; }
 
@@ -775,30 +747,13 @@ body:has(#main-content .orbital-scene) .site-bar :is(div,nav,a,span) { backgroun
   line-height: 1.85;
   color: #cfc8bb;
 }
-.orbit-intro .explore-hint span {
-  color: #e8c875;
-  animation: hint-spin 6s linear infinite;
-  display: inline-block;
-}
-@keyframes hint-spin { to { rotate: 360deg; } }
 
 /* Gold call-to-action with a light sweep */
-.orbital-scene .orbit-intro .cta,
 body:has(#main-content .orbital-scene) .header-action {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-#main-content .orbit-intro .cta {
-  min-height: 46px;
-  padding: 10px 22px;
-  font-size: 13px;
-  background-image: linear-gradient(135deg, #f8e6b4 0%, #e8c875 48%, #c9984a 100%) !important;
-  color: #1a140a !important;
-  box-shadow: 0 10px 30px -8px #e8c87566, inset 0 1px 0 #fff6, inset 0 -1px 0 #0002;
-  transition: transform .3s var(--flight), box-shadow .3s;
-}
-.orbit-intro .cta::after,
 body:has(#main-content .orbital-scene) .header-action::after {
   content: "";
   position: absolute;
@@ -808,12 +763,7 @@ body:has(#main-content .orbital-scene) .header-action::after {
   transform: translateX(-120%);
   transition: transform .8s var(--flight);
 }
-.orbit-intro .cta:hover::after,
 body:has(#main-content .orbital-scene) .header-action:hover::after { transform: translateX(120%); }
-#main-content .orbit-intro .cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 40px -8px #e8c87599, inset 0 1px 0 #fff6;
-}
 
 /* Header over the sky */
 body:has(#main-content .orbital-scene) .header-action {
@@ -885,13 +835,11 @@ body:has(#main-content .orbital-scene) .top-nav a:not(.header-action):hover { co
   .firefly-field i:nth-child(n + 13) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tree-silhouette::before,
-  .orbit-intro .explore-hint span { animation: none !important; }
+  .tree-silhouette::before { animation: none !important; }
 }
 .space-backdrop[data-idle="true"] ~ .orbit-stage .tree-silhouette::before { animation-play-state: paused; }
 
 /* ---------- Text-only download links ---------- */
-#main-content .orbit-intro .cta,
 body:has(#main-content .orbital-scene) .header-action {
   background: none !important;
   background-color: transparent !important;
@@ -910,11 +858,8 @@ body:has(#main-content .orbital-scene) .header-action {
   transform: none !important;
   transition: color .3s var(--flight);
 }
-#main-content .orbit-intro .cta { font-size: 15px; gap: 10px; }
-#main-content .orbit-intro .cta::before,
 body:has(#main-content .orbital-scene) .header-action::before { display: none; }
 /* A fine gold underline that draws in on hover. */
-#main-content .orbit-intro .cta::after,
 body:has(#main-content .orbital-scene) .header-action::after {
   content: "";
   position: absolute;
@@ -925,13 +870,9 @@ body:has(#main-content .orbital-scene) .header-action::after {
   transform: scaleX(0);
   transition: transform .5s var(--flight);
 }
-#main-content .orbit-intro .cta:hover::after,
-#main-content .orbit-intro .cta:focus-visible::after,
 body:has(#main-content .orbital-scene) .header-action:hover::after,
 body:has(#main-content .orbital-scene) .header-action:focus-visible::after { transform: scaleX(1); }
-#main-content .orbit-intro .cta:hover,
 body:has(#main-content .orbital-scene) .header-action:hover { color: #f6dfa4 !important; }
-#main-content .orbit-intro .cta svg,
 body:has(#main-content .orbital-scene) .header-action span { color: #e8c875 !important; }
 
 /* ---------- Headline ---------- */
@@ -1019,3 +960,219 @@ body:has(#main-content .orbital-scene) .header-action {
   line-height: inherit;
 }
 body:has(#main-content .orbital-scene) .header-action::after { bottom: -4px; }
+
+/* ---------- Introduction: kicker, headline, App Store badge ---------- */
+.orbit-intro .scene-kicker {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.orbit-intro h1 {
+  display: block;
+  margin: 0;
+  font-size: clamp(34px, 3vw, 46px);
+  line-height: 1.24;
+}
+.orbit-intro h1 :is(span, em) { display: block; }
+.orbit-intro .scene-description { max-width: 30ch; margin-top: 14px; }
+.orbit-intro .scene-actions { margin-top: 24px; gap: 0; }
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 52px;
+  padding: 8px 20px 8px 18px;
+  border: 1px solid #e8c8754d;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #ffffff12, #ffffff03) #0a0b0fb8;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #f7f2e8;
+  box-shadow: 0 14px 34px -18px #000, inset 0 1px 0 #ffffff17;
+  transition: border-color .3s, box-shadow .35s, translate .35s var(--flight);
+}
+.store-badge svg { width: 25px; height: 25px; flex: none; color: #f3e3bb; translate: 0 -1px; }
+.store-badge > span { display: grid; gap: 1px; line-height: 1.12; text-align: start; }
+.store-badge small { font-size: 10.5px; font-weight: 500; color: #cfc8bb; }
+.store-badge strong {
+  font-family: "Manrope Variable", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.store-badge:hover,
+.store-badge:focus-visible {
+  border-color: #e8c875b3;
+  translate: 0 -1px;
+  box-shadow: 0 16px 38px -16px #e8c87566, inset 0 1px 0 #ffffff1f;
+}
+#main-content .orbit-intro .store-badge { background-color: #0a0b0fb8 !important; }
+#main-content .orbit-intro .store-badge :is(span, small, strong, svg) { background-color: transparent !important; }
+
+/* ---------- Roots fold away while a branch is open ---------- */
+.underground a { transition: color .25s, text-shadow .25s, opacity .45s ease; }
+.roots-drawing { transition: opacity .35s ease; }
+.orbital-scene:is(:not([data-active=""]), [data-returning="true"]) .roots-drawing { opacity: 0; }
+.orbital-scene:is(:not([data-active=""]), [data-returning="true"]) .roots-drawing :is(.root-stem, .root-hair) {
+  stroke-dashoffset: 1;
+  transition-delay: 0s;
+  transition-duration: .4s;
+}
+.orbital-scene:is(:not([data-active=""]), [data-returning="true"]) .roots-drawing .root-sprig-bud {
+  opacity: 0;
+  transform: scale(.12);
+  transition-delay: 0s;
+}
+.orbital-scene:is(:not([data-active=""]), [data-returning="true"]) .underground a { opacity: .45; }
+
+/* ---------- Tablets and phones: the copy sits in the sky above the tree ---------- */
+@media (max-width: 1000px) {
+  .orbit-intro {
+    top: calc(73px + 22px);
+    left: 0;
+    right: 0;
+    width: min(540px, calc(100% - 44px));
+    margin-inline: auto;
+    transform: none;
+    text-align: center;
+  }
+  .orbit-intro .scene-kicker { justify-content: center; }
+  .orbit-intro .scene-kicker::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(270deg, transparent, #e8c875);
+    flex-shrink: 0;
+  }
+  .orbit-intro h1 span { display: inline; }
+  /* The second phrase wraps as one unit ("Lasting impact.", "لها أثر."). */
+  .orbit-intro h1 em { display: inline-block; }
+  .orbit-intro .scene-description { max-width: 34ch; margin-inline: auto; }
+  .orbit-intro .scene-actions { justify-content: center; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  /* One fixed-height stage for the overview and every branch, so opening a
+     branch only moves the camera, never the page. */
+  /* Tall enough for the copy plus a full-width tree, and never taller than
+     the visible screen, so the first view ends at the soil line. */
+  .orbital-scene { --stage-height: clamp(540px, min(calc(100svh - 64px), calc(240px + 110vw)), 780px); }
+  .orbit-intro { top: calc(64px + 12px); width: calc(100% - 40px); }
+  .orbit-intro .scene-kicker { margin-bottom: 10px; font-size: 12px; }
+  .orbit-intro h1 { font-size: clamp(27px, 8.2vw, 33px); line-height: 1.3; }
+  .orbit-intro .scene-description { margin-top: 8px; font-size: 13.5px; line-height: 1.75; }
+  .orbit-intro .scene-actions { margin-top: 16px; }
+  .store-badge { min-height: 48px; padding-block: 6px; border-radius: 14px; }
+  .store-badge strong { font-size: 17px; }
+
+  /* Branch names read as tappable chips on the tree. */
+  .tree-roots .tree-link { padding: 0; min-height: 0; line-height: 1; }
+  .tree-roots .tree-link span {
+    display: block;
+    padding: .5em .85em .55em;
+    border: calc(1px / var(--world-scale)) solid #e8c87538;
+    border-radius: 999px;
+    background: #090b10b3;
+    box-shadow: 0 calc(4px / var(--world-scale)) calc(14px / var(--world-scale)) -6px #000;
+    white-space: nowrap;
+  }
+  .tree-roots .tree-link:is(:hover, :focus-visible, [aria-current]) { text-decoration: none; }
+  .tree-roots .tree-link:is(:hover, :focus-visible, [aria-current]) span {
+    border-color: #e8c875aa;
+    background: #17140cd9;
+  }
+  #main-content .orbital-scene .tree-roots .tree-link span { background-color: #090b10b3 !important; }
+  #main-content .orbital-scene .tree-roots .tree-link[aria-current] span { background-color: #17140cd9 !important; }
+  .tree-roots .tree-link[aria-current] { translate: 0 calc(30px / var(--world-scale)); }
+
+  /* The open section's name and summary fill the sky above its bough. */
+  .scene-branch-heading {
+    z-index: 2;
+    top: calc(64px + 16px);
+    left: 0;
+    right: 0;
+    width: min(460px, calc(100% - 48px));
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    text-align: center;
+    pointer-events: none;
+    animation: heading-in .65s .2s var(--flight) both;
+  }
+  .scene-branch-heading h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f6dfa4;
+    text-shadow: 0 0 26px #e8c87533, 0 2px 14px #000;
+  }
+  .scene-branch-heading p {
+    max-width: 36ch;
+    margin: 6px auto 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #cfc8bb;
+  }
+  .orbit-camera { transition-duration: 1.2s; }
+  .orbit-camera .subbranch-node { width: 116px; height: 116px; }
+  .crystal-title { font-size: calc(var(--label-size, 18px) * .9); max-width: 146px; line-height: 1.3; text-wrap: balance; }
+  .orbit-stage .back-link {
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    width: max-content;
+    margin-inline: auto;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  /* Roots: three mirrored pairs either side of the taproot. The section
+     starts exactly at the soil line, so the gap to the first pair is fixed. */
+  .root-resources {
+    margin-top: calc(var(--root-top, var(--stage-height)) - var(--stage-height));
+    padding-bottom: 40px;
+  }
+  .underground {
+    width: min(420px, 100%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 76px;
+    row-gap: 10px;
+    padding: 74px 14px 0;
+  }
+  .underground a { max-width: 100%; padding: 10px 2px; font-size: 13.5px; }
+  .underground a:nth-of-type(odd) { justify-self: end; }
+  .underground a:nth-of-type(even) { justify-self: start; margin-top: 0; }
+  .underground a::before { top: calc(50% - 2px); left: auto; right: auto; }
+  .underground a:nth-of-type(odd)::before { inset-inline-end: -9px; }
+  .underground a:nth-of-type(even)::before { inset-inline-start: -9px; }
+  .roots-drawing[data-layout="paired"] .root-base-sprigs { display: none; }
+  .roots-drawing[data-layout="paired"] .root-stem { stroke-width: 1.5; }
+  .roots-drawing[data-layout="paired"] .root-hair { stroke-width: .7; }
+
+  /* Lighter sky: no blended, animated layers and no filtered 2800px tree. */
+  .aurora { display: none; }
+  .tree-silhouette .growth-fallback { filter: none; opacity: .9; }
+  .tree-silhouette::before { animation: none; }
+  .orbit-intro h1 em { animation: none; background-position: 35% 50%; }
+}
+@keyframes heading-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.root-tap {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1s var(--flight);
+}
+.roots-drawing:not([data-layout="paired"]) .root-tap { display: none; }
+.orbital-scene[data-active=""][data-returning="false"] .roots-drawing[data-grown="true"] .root-tap { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .root-tap { stroke-dashoffset: 0; } }

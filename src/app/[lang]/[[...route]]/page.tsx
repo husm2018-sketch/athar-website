@@ -58,8 +58,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? t.downloadIntro
         : t.intro);
   const url = origin + localized(lang, path);
+  // Bump the version whenever the card is re-rendered: link previews (Discord,
+  // WhatsApp, X) cache images by URL.
   const image = {
-    url: `${origin}assets/social/growth-${lang}.jpg`,
+    url: `${origin}assets/social/growth-${lang}.jpg?v=2`,
     width: 1200,
     height: 630,
     alt: t.branches,
@@ -270,16 +272,18 @@ export default async function Page({ params }: Props) {
             initial={active}
             landing={
               <>
+                <p className="scene-kicker">{t.tagline}</p>
                 <h1>
-                  {t.headline[0]}
-                  <br />
-                  <em>{t.headline[1]}</em>
+                  <span>{t.headline[0]}</span> <em>{t.headline[1]}</em>
                 </h1>
                 <p className="scene-description">{t.intro}</p>
                 <div className="scene-actions">
-                  <a className="cta" href={store}>
+                  <a className="store-badge" href={store}>
                     <Apple />
-                    {t.download}
+                    <span>
+                      <small>{t.storeLine}</small>
+                      <strong lang="en">App Store</strong>
+                    </span>
                   </a>
                 </div>
               </>

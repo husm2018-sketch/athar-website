@@ -18,10 +18,28 @@ import { featureStories } from "../../data/featureStories";
 import { copy, href, type Language } from "../../i18n/site";
 import { BranchCanopy } from "./BranchCanopy";
 import { SpaceBackdrop } from "./SpaceBackdrop";
-import { ports, groundLine } from "./botanicalGeometry";
+import { ports, groundLine, storyPoint } from "./botanicalGeometry";
 import { RootResources } from "./RootResources";
-import { IntroBough } from "./IntroBough";
 import { StoryViewer } from "./StoryViewer";
+
+// World-space box the camera keeps in view for the whole tree: the crown,
+// the six branch labels and the painted root tips.
+const treeBox = { left: 328, right: 1072, top: 95, bottom: 880 };
+
+// The open bough in its own coordinates (x grows away from the trunk): the
+// stem, the section label near its base, and every picture with its title
+// (pictures are 116 world px on phones, titles sit above them).
+function boughBox(count: number) {
+  const box = { near: 56, far: 660, top: -250, bottom: 60 };
+  for (let index = 0; index < count; index++) {
+    const { tip } = storyPoint(index, count, 1);
+    box.near = Math.min(box.near, tip.x - 90);
+    box.far = Math.max(box.far, tip.x + 90);
+    box.top = Math.min(box.top, tip.y - 166);
+    box.bottom = Math.max(box.bottom, tip.y + 18);
+  }
+  return box;
+}
 
 function readSelection(initial: NodeId | null) {
   const [raw, topic] = location.hash.slice(1).split("/");
@@ -72,6 +90,7 @@ export function GrowthScene({
   const selected = stories.find((item) => item.id === selection.topic);
   const ar = lang === "ar";
   const port = active ? ports[active] : null;
+  const count = stories.length;
 
   const changeSelection = useCallback((next: { group: NodeId | null; topic: string }) => {
     // Keep the bough mounted until it folds back into its attachment point.
@@ -92,20 +111,55 @@ export function GrowthScene({
     const viewport = stage.current;
     const world = camera.current;
     if (!viewport || !world) return;
+    const scene = viewport.closest<HTMLElement>(".orbital-scene");
     function frame() {
-      if (!viewport || !world) return;
+      if (!viewport || !world || !scene) return;
       const { width, height } = viewport.getBoundingClientRect();
       const mobile = width < 761;
-      const scale = port
-        ? Math.min((width - (mobile ? 30 : 100)) / (mobile ? 820 : 1340), height / 850)
-        : Math.min((width - 24) / 720, height / 900);
-      const cx = port ? port.x + port.side * (mobile ? 310 : 245) : 700;
-      const cy = port ? port.y - (mobile ? 155 : 105) : 450;
-      viewport.closest<HTMLElement>(".orbital-scene")?.style.setProperty("--root-top", `${height / 2 + (groundLine - cy) * scale}px`);
+      // Below 1001px the copy sits in the sky above the tree instead of beside it.
+      const stacked = width < 1001;
+      const top = viewport.getBoundingClientRect().top;
+      const reserved = (selector: string, edge: "top" | "bottom") => {
+        const element = scene.querySelector<HTMLElement>(selector);
+        if (!element || element.offsetParent === null) return 0;
+        const box = element.getBoundingClientRect();
+        return edge === "bottom" ? box.bottom - top : height - (box.top - top);
+      };
+      let scale: number, cx: number, cy: number;
+      if (port && mobile) {
+        // Frame the open bough between the section heading and the back control.
+        const above = Math.max(reserved(".scene-branch-heading", "bottom") + 14, 24);
+        const below = 76;
+        const box = boughBox(count);
+        const w = box.far - box.near, h = box.bottom - box.top;
+        scale = Math.min((width - 16) / w, (height - above - below) / h, 0.7);
+        cx = port.x + port.side * (box.near + w / 2);
+        cy = port.y + (box.top + h / 2) - ((above - below) / 2) / scale;
+      } else if (port) {
+        scale = Math.min((width - 100) / 1340, height / 850);
+        cx = port.x + port.side * 245;
+        cy = port.y - 105;
+      } else if (stacked) {
+        // Fit the whole tree into the sky below the introduction, standing on
+        // the bottom of the stage so any spare room opens up as sky.
+        const above = reserved(".orbit-intro", "bottom") + 14;
+        const below = mobile ? 10 : 24;
+        const w = treeBox.right - treeBox.left, h = treeBox.bottom - treeBox.top;
+        scale = Math.min((width - 12) / w, (height - above - below) / h);
+        cx = (treeBox.left + treeBox.right) / 2;
+        cy = treeBox.bottom - (height / 2 - below) / scale;
+      } else {
+        scale = Math.min((width - 24) / 720, height / 900);
+        cx = 700;
+        cy = 450;
+      }
+      // The roots only follow the overview tree. They fold away while a
+      // branch is open, so the section below keeps its place.
+      if (!port) scene.style.setProperty("--root-top", `${height / 2 + (groundLine - cy) * scale}px`);
       world.style.setProperty("--world-scale", String(scale));
       world.style.setProperty("--world-x", `${-cx * scale}px`);
       world.style.setProperty("--world-y", `${-cy * scale}px`);
-      world.style.setProperty("--label-size", `${Math.max(18, 12 / scale)}px`);
+      world.style.setProperty("--label-size", `${Math.max(18, (mobile ? 12.5 : 12) / scale)}px`);
     }
     frame();
     if (!world.dataset.ready) {
@@ -114,8 +168,12 @@ export function GrowthScene({
     }
     const observer = new ResizeObserver(frame);
     observer.observe(viewport);
+    for (const selector of [".orbit-intro", ".scene-branch-heading"]) {
+      const element = scene?.querySelector(selector);
+      if (element) observer.observe(element);
+    }
     return () => observer.disconnect();
-  }, [port]);
+  }, [port, count]);
 
   useEffect(() => {
     function restore() {
@@ -196,7 +254,12 @@ export function GrowthScene({
         } as CSSProperties
       }
     >
-      {active && node && <h1 className="scene-reader-title">{node.text[lang].title}</h1>}
+      {active && node && (
+        <div key={active} dir={ar ? "rtl" : "ltr"} className="scene-branch-heading">
+          <h1>{node.text[lang].title}</h1>
+          <p>{node.text[lang].description}</p>
+        </div>
+      )}
       <SpaceBackdrop />
       <div className="orbit-stage" ref={stage} data-phase={active ? "detail" : "overview"}>
         <div className="orbit-camera" ref={camera}>
@@ -261,12 +324,12 @@ export function GrowthScene({
           </a>
         )}
       </div>
-      {!active && (
-        <div dir={ar ? "rtl" : "ltr"} className="orbit-intro">
-          {landing}
-        </div>
-      )}
-      {!active && !returning && <IntroBough />}
+      {/* The introduction stays mounted and only fades, so opening a branch
+          never shifts the page under the reader's finger. */}
+      <div dir={ar ? "rtl" : "ltr"} className="orbit-intro"
+        data-hidden={Boolean(active) || returning} inert={Boolean(active) || returning}>
+        {landing}
+      </div>
       {selected && !returning && <StoryViewer key={selected.id} story={selected} lang={lang} source={viewerSource} onClose={closeViewer} />}
       <RootResources lang={lang} group={active} />
       <noscript>
