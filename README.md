@@ -19,7 +19,7 @@ python3 -m http.server 61543 --bind 127.0.0.1 --directory out
 - `scripts/render_branch_stories.mjs` يصدر صور الرسوم الموجودة في الموقع باللغتين إلى `assets/space/stories/`. شغّله بعد فتح خادم التطوير، أو حدّد `ATHAR_PREVIEW_URL`. ثم شغّل البناء لنقل الصور إلى المعاينة.
 - `src/components/scene/` يربط الشجرة والأغصان بروابط HTML. يحتوي `src/styles/orbital-scene.css` على حركة الكاميرا والسماء وظهور الصور. تتحرك الشهب الذهبية تلقائيًا وفق إعداد تقليل الحركة، ويظل دليل النصوص متاحًا عند تعطيل JavaScript.
 - `src/components/features/` يجمع رسوم المفاهيم التفاعلية وصور الوجبات المرسومة بـCSS وأمثلة التمارين. يحتفظ `content/{ar,en}/feature-guide.json` بدليل الاستخدام. تُوسم الرسوم باعتبارها توضيحات للمفهوم. تظهر الشروح بحركة كتابة تدعم العربية المتصلة وتخفيف الحركة.
-- `src/app/` يحتوي الصفحات والبيانات الوصفية وخريطة الموقع. `src/styles/growth.css` يحتوي الهوية والتخطيط واستجابة الجوال وتقليل الحركة. صور المشاركة في `assets/social/growth-*.jpg`، ويمكن إعادة إنشائها بتشغيل `node scripts/render_growth_social.mjs` أثناء المعاينة.
+- `src/app/` يحتوي الصفحات والبيانات الوصفية وخريطة الموقع. `src/styles/growth.css` يحتوي الهوية والتخطيط واستجابة الجوال وتقليل الحركة. صور المشاركة في `assets/social/growth-*.jpg` تُلتقط من الصفحة الرئيسية نفسها: شغّل `npm run build` واعرض `out/`، ثم `ATHAR_PREVIEW_URL=<العنوان> node scripts/render_growth_social.mjs` (يحتاج `sips` في macOS)، ثم أعد البناء. بعد كل إعادة التقاط ارفع رقم `?v=` في `src/app/[lang]/[[...route]]/page.tsx` و`scripts/site_components.py` حتى تجلب ديسكورد وواتساب الصورة الجديدة.
 
 ## التحقق والنشر
 

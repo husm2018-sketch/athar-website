@@ -1086,7 +1086,8 @@ body:has(#main-content .orbital-scene) .header-action::after { bottom: -4px; }
   }
   #main-content .orbital-scene .tree-roots .tree-link span { background-color: #090b10b3 !important; }
   #main-content .orbital-scene .tree-roots .tree-link[aria-current] span { background-color: #17140cd9 !important; }
-  .tree-roots .tree-link[aria-current] { translate: 0 calc(30px / var(--world-scale)); }
+  /* The open section sits just under its bough, below the nearest picture. */
+  .tree-roots .tree-link[aria-current] { translate: 0 calc(66px / var(--world-scale)); }
 
   /* The open section's name and summary fill the sky above its bough. */
   .scene-branch-heading {

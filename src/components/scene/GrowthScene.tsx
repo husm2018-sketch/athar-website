@@ -27,10 +27,10 @@ import { StoryViewer } from "./StoryViewer";
 const treeBox = { left: 328, right: 1072, top: 95, bottom: 880 };
 
 // The open bough in its own coordinates (x grows away from the trunk): the
-// stem, the section label near its base, and every picture with its title
+// stem, the section label under its base, and every picture with its title
 // (pictures are 116 world px on phones, titles sit above them).
 function boughBox(count: number) {
-  const box = { near: 56, far: 660, top: -250, bottom: 60 };
+  const box = { near: 56, far: 660, top: -250, bottom: 150 };
   for (let index = 0; index < count; index++) {
     const { tip } = storyPoint(index, count, 1);
     box.near = Math.min(box.near, tip.x - 90);
