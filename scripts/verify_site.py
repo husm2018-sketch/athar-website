@@ -93,7 +93,7 @@ def verify():
     for locale in ('ar', 'en'):
         groups = json.loads((ROOT / 'content' / locale / 'feature-guide.json').read_text())
         languages.append([topic['id'] for group in groups for topic in group['topics']])
-    assert languages[0] == languages[1] and len(languages[0]) == 49
+    assert languages[0] == languages[1] and len(languages[0]) == 48
     for script in ('script.js', 'product.js'):
         assert 'fetch(' not in (ROOT / script).read_text(), f'Unexpected marketing API in {script}'
     subprocess.run(['git', 'diff', '--quiet', '9453c6a', '--', 'coach-sharing'], cwd=ROOT, check=True)
@@ -102,7 +102,7 @@ def verify():
                          'support.html': 'support/', 'guidelines.html': 'health-methodology/'}.items():
         html = (ROOT / name).read_text()
         assert f'url=./{target}' in html and f'{ORIGIN}{target}' in html, f'{name} must redirect to {target}'
-    print(f'PASS: {len(expected)} pages, {checked} local references, 49 guide entries per language, original consent/redirect files and SEO metadata.')
+    print(f'PASS: {len(expected)} pages, {checked} local references, 48 guide entries per language, original consent/redirect files and SEO metadata.')
 
 
 if __name__ == '__main__':

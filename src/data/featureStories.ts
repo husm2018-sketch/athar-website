@@ -22,7 +22,6 @@ export type Artwork =
   | "ghost"
   | "weight"
   | "steps"
-  | "voice"
   | "web"
   | "walking"
   | "widget"
@@ -246,19 +245,6 @@ export const featureStories: Record<NodeId, readonly Story[]> = {
       ],
     ),
     story(
-      "voice",
-      [
-        "المساعد الصوتي",
-        "تكلّم براحتك وأثر يفهمك: أضف وجبة، أو صحّح كمية، أو سجّل مجموعة تمرين بصوتك. يعرض لك اللي فهمه عشان تراجعه قبل الحفظ.",
-        "اختر مثال واضغط المايك.",
-      ],
-      [
-        "Voice assistant",
-        "Just speak: add a meal, correct a portion, or log a workout set with your voice. Athar shows what it understood so you can review it before saving.",
-        "Pick an example and tap the mic.",
-      ],
-    ),
-    story(
       "web",
       [
         "البحث في الويب",
@@ -464,10 +450,6 @@ export const crystalCaptions: Record<Artwork, Record<Language, string>> = {
   steps: {
     ar: "خطوات اليوم من Apple Health.",
     en: "Today’s steps from Apple Health.",
-  },
-  voice: {
-    ar: "أضف أو صحّح بصوتك.",
-    en: "Add or correct by voice.",
   },
   web: {
     ar: "قارن المنتجات مع المصادر.",

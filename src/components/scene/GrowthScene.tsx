@@ -21,6 +21,7 @@ import { SpaceBackdrop } from "./SpaceBackdrop";
 import { ports, groundLine, storyPoint } from "./botanicalGeometry";
 import { RootResources } from "./RootResources";
 import { StoryViewer } from "./StoryViewer";
+import { UpcomingBranch } from "./UpcomingBranch";
 
 // World-space box the camera keeps in view for the whole tree: the crown,
 // the six branch labels and the painted root tips.
@@ -301,6 +302,7 @@ export function GrowthScene({
               </a>
             ))}
           </nav>
+          <UpcomingBranch lang={lang} hidden={branch !== null} />
           {branch && (
             <BranchCanopy
               key={branch}

@@ -8,7 +8,7 @@ const url = (path) => new URL(path, base).href;
 const groups = {
   nutrition: ["meal", "barcode", "search", "label", "cycling", "mealprep"],
   training: ["plan", "performance", "fatigue", "comparison", "science", "ghost"],
-  ai: ["chat", "import", "edit", "voice", "web"],
+  ai: ["chat", "import", "edit", "web"],
   progress: ["progress", "weight", "steps"],
   drawing: ["walksim", "walking"],
   rhythm: ["fasting", "day", "widget"],
@@ -347,10 +347,10 @@ async function main() {
     await staticPage.goto(url("ar/"));
     assert.equal(
       await staticPage.locator(".static-explorer article").count(),
-      25,
+      24,
     );
     console.log(
-      "PASS all 25 bilingual feature stories, same-document navigation, hover, history, keyboard, reload, sliders, comparison, axe, mobile layouts, reduced motion and fallbacks.",
+      "PASS all 24 bilingual feature stories, same-document navigation, hover, history, keyboard, reload, sliders, comparison, axe, mobile layouts, reduced motion and fallbacks.",
     );
   } finally {
     await browser.close();

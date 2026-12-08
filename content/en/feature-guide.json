@@ -205,11 +205,6 @@
         "id": "note-chat-search",
         "title": "Smart search in chat",
         "html": "<p class=\"feature-path\">Athar Chat → + → Smart search</p><p>Search for a product or meal from the chat tools. Choose a result and review its estimate and quantity before adding it.</p>"
-      },
-      {
-        "id": "note-chat-voice",
-        "title": "Voice messages",
-        "html": "<p class=\"feature-path\">Athar Chat → Microphone</p><p>Record your request with the microphone. Allow microphone access when prompted.</p>"
       }
     ]
   },

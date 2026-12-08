@@ -2,10 +2,10 @@
 import { useState, type CSSProperties } from "react";
 import type { Language } from "../../i18n/site";
 import { TypedText } from "./TypedText";
-import { VoiceArt, WalkingArt, WalkSimArt, WebArt, WidgetArt } from "./AppArtwork";
+import { WalkingArt, WalkSimArt, WebArt, WidgetArt } from "./AppArtwork";
 
-export type ExtraArtwork = "mealprep" | "science" | "ghost" | "weight" | "steps" | "voice" | "web" | "walking" | "widget" | "walksim";
-export const extraArtworks: readonly ExtraArtwork[] = ["mealprep", "science", "ghost", "weight", "steps", "voice", "web", "walking", "widget", "walksim"];
+export type ExtraArtwork = "mealprep" | "science" | "ghost" | "weight" | "steps" | "web" | "walking" | "widget" | "walksim";
+export const extraArtworks: readonly ExtraArtwork[] = ["mealprep", "science", "ghost", "weight", "steps", "web", "walking", "widget", "walksim"];
 
 type Props = { lang: Language };
 
@@ -297,7 +297,6 @@ export function ExtraArt({ kind, lang }: { kind: ExtraArtwork; lang: Language })
   if (kind === "science") return <ScienceArt lang={lang} />;
   if (kind === "ghost") return <GhostArt lang={lang} />;
   if (kind === "weight") return <WeightArt lang={lang} />;
-  if (kind === "voice") return <VoiceArt lang={lang} />;
   if (kind === "web") return <WebArt lang={lang} />;
   if (kind === "walking") return <WalkingArt lang={lang} />;
   if (kind === "widget") return <WidgetArt lang={lang} />;
@@ -311,7 +310,6 @@ export const extraWhispers: Record<ExtraArtwork, Record<Language, string>> = {
   ghost: { ar: "جلستك السابقة قدامك وأنت تسجّل.", en: "Your last session, right beside this one." },
   weight: { ar: "كل وزن تسجّله يوضّح الاتجاه.", en: "Every log makes the trend clearer." },
   steps: { ar: "خطواتك من Apple Health، قراءة فقط.", en: "Your steps from Apple Health, read-only." },
-  voice: { ar: "قلها بصوتك، وراجعها قبل الحفظ.", en: "Say it, then review before saving." },
   web: { ar: "إجابة معها مصادرها.", en: "Answers that show their sources." },
   walking: { ar: "مشيك يصير رسمة.", en: "Your walk becomes a drawing." },
   widget: { ar: "يومك من الشاشة الرئيسية.", en: "Your day, right on the Home Screen." },
